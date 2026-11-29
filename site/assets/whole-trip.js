@@ -7,48 +7,48 @@
   const foodSpots = {
     taiHing: {
       name: "Tai Hing", address: "Shop 51, 3/F, Shatin Plaza, 21-27 Sha Tin Centre Street",
-      dish: "char siu rice", xy: [22.383580, 114.189292], day: "may08", region: "hongkong1"
+      dish: "char siu rice", xy: [22.383580, 114.189292], day: "may09", region: "hongkong1"
     },
     paradise: {
       name: "Paradise Dynasty", address: "Shop A132, L1, New Town Plaza Phase III, Sha Tin",
-      dish: "soup dumplings", xy: [22.379528, 114.187542], day: "may08", region: "hongkong1"
+      dish: "soup dumplings", xy: [22.379528, 114.187542], day: "may09", region: "hongkong1"
     },
     linHeung: {
       name: "Lin Heung Lau", address: "Tung Ning Building, 249-253 Des Voeux Road Central, Sheung Wan",
-      dish: "cart-served dim sum", xy: [22.286684, 114.152294], day: "may09", region: "hongkong2", videoAt: 1115
+      dish: "cart-served dim sum", xy: [22.286684, 114.152294], day: "may10", region: "hongkong2", videoAt: 1115
     },
     lanCentral: {
       name: "Lan Fong Yuen (Central)", address: "2 Gage Street, Central",
       dish: "silk-stocking milk tea and Hong Kong French toast", xy: [22.282561, 114.153951],
-      day: "may09", region: "hongkong2", featured: true, videoAt: 211,
-      note: "The original stall from the video normally closes on Sundays. Go to the Tsim Sha Tsui branch on Monday instead.",
+      day: "may10", region: "hongkong2", featured: true, videoAt: 211,
+      note: "The original stall from the video normally closes on Sundays. Our Central visit is Monday; check opening hours.",
       alternative: "lanKowloon"
     },
     taiCheong: {
       name: "Tai Cheong Bakery", address: "35 Lyndhurst Terrace, Central",
-      dish: "egg tart", xy: [22.282594, 114.153615], day: "may09", region: "hongkong2"
+      dish: "egg tart", xy: [22.282594, 114.153615], day: "may10", region: "hongkong2"
     },
     yungKee: {
       name: "Yung Kee", address: "32-40 Wellington Street, Central",
-      dish: "roast goose", xy: [22.281580, 114.155567], day: "may09", region: "hongkong2"
+      dish: "roast goose", xy: [22.281580, 114.155567], day: "may10", region: "hongkong2"
     },
     lanKowloon: {
       name: "Lan Fong Yuen (Tsim Sha Tsui)", address: "Heath, basement of Chungking Mansions, 36-44 Nathan Road, Tsim Sha Tsui",
       dish: "silk-stocking milk tea and Hong Kong French toast", xy: [22.296487, 114.172468],
-      day: "may10", region: "hongkong3", featured: true, note: "This is the Monday stop. The video shows the original Central stall."
+      day: "may11", region: "hongkong3", featured: true, note: "This is the Tuesday Kowloon option. The video shows the original Central stall."
     },
     whampoa: {
       name: "NOC Whampoa", address: "Shop G42, Whampoa Garden Site 9, Tak Fung Street, Hung Hom",
-      dish: "coffee by the harbour", xy: [22.302067, 114.191089], day: "may10", region: "hongkong3"
+      dish: "coffee by the harbour", xy: [22.302067, 114.191089], day: "may11", region: "hongkong3"
     },
     makManKee: {
       name: "Mak Man Kee", address: "51 Parkes Street, Jordan",
-      dish: "shrimp wonton noodles", xy: [22.304666, 114.170564], day: "may10", region: "hongkong3", videoAt: 1851
+      dish: "shrimp wonton noodles", xy: [22.304666, 114.170564], day: "may11", region: "hongkong3", videoAt: 1851
     },
     hingKee: {
       name: "Hing Kee", address: "15 Temple Street, Yau Ma Tei",
       mapQuery: "Hing Kee Claypot Rice Temple Street Yau Ma Tei Hong Kong",
-      dish: "claypot rice", xy: [22.311360, 114.170107], day: "may10", region: "hongkong3"
+      dish: "claypot rice", xy: [22.311360, 114.170107], day: "may11", region: "hongkong3"
     }
   };
   const foodMapsUrl = spot => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.mapQuery || `${spot.name}, ${spot.address}, Hong Kong`)}`;
@@ -72,9 +72,11 @@
   const fujiBus = "https://bus.fujikyu.co.jp/en/lp/shinjuku-kawaguchiko/";
   const ogizawaBus = "https://visit-nagano.alpico.co.jp/timetable/omachi-ogizawa-nagano";
   const trailheadBus = "https://www2.tb-kumano.jp/en/transport/pdf/Tanabe-Hongu-Hosshinmon-oji-bus.pdf";
+  const osakaFlight = "https://mybooking.hkexpress.com/en-HK/flight-booking/select?SearchType=oneWay&Adults=3&Children=0&Infants=0&OriginStation=HKG&DestinationStation=KIX&DepartureDate=2027-05-12&currency=HKD";
+  const airportBags = "https://www.kansai-airport.or.jp/en/service/delivery/delivery-service";
   const days = [
     {
-      id: "may08", date: "Sat, May 8", short: "8 May", country: "Hong Kong", title: "Arrive in Hong Kong", tab: "Sha Tin", area: "hongkong1", sleep: "Sha Tin",
+      id: "may09", date: "Sun, May 9", short: "9 May", country: "Hong Kong", title: "Arrive in Hong Kong", tab: "Sha Tin", area: "hongkong1", sleep: "Sha Tin",
       items: [
         row("Afternoon", "Land in Hong Kong, airport bus or taxi to Sha Tin (1 h), check in"),
         row("16:00–18:30", "New Town Plaza: Midwest Vintage, snacks"),
@@ -83,24 +85,24 @@
       ],
       note: "Breakfast and lunch are before arrival or in transit; no Hong Kong restaurant planned before you land.",
       bookings: [
-        task("Book", "Sha Tin hotel, May 8–11 for three. Royal Park is the suggested base; add the breakfast rate.", "Royal Park Hotel", shaTinHotel)
+        task("Book", "Sha Tin hotel, May 9–12 for three. Royal Park is the suggested base; add the breakfast rate.", "Royal Park Hotel", shaTinHotel)
       ]
     },
     {
-      id: "may09", date: "Sun, May 9", short: "9 May", country: "Hong Kong", title: "Central and the Peak", tab: "Peak night", area: "hongkong2", sleep: "Sha Tin",
+      id: "may10", date: "Mon, May 10", short: "10 May", country: "Hong Kong", title: "Central and the Peak", tab: "Peak night", area: "hongkong2", sleep: "Sha Tin",
       items: [
         linkedRow("08:30–09:30", "Sit-down breakfast buffet at the suggested Sha Tin hotel.", "2+2 Café, Royal Park", shaTinBreakfast),
         row("09:30–10:30", "MTR to Central (40 min), walk to Sheung Wan"),
         row("10:30–12:30", "Sheung Wan: Select 18 vintage shop and the antique streets"),
         foodRow("12:30–14:00", "Lunch", "linHeung"),
         row("14:00–17:00", "PMQ: make a light-up neon sign at NEON DEPT (2 h) / Tai Kwun old police station"),
-        foodRow("17:00–18:00", "Snack", "taiCheong"),
+        foodRow("17:00–18:00", "Snack", "taiCheong", "lanCentral"),
         foodRow("18:00–19:30", "Dinner", "yungKee"),
         row("19:30–20:00", "Bus or tram up the Peak"),
         row("20:00–21:30", "The Peak at night: Sky Terrace (paid) / Peak Galleria rooftop (free)"),
         row("21:30–22:30", "Bus and MTR back to Sha Tin")
       ],
-      note: "The original Lan Fong Yuen normally closes on Sundays; get milk tea at its Tsim Sha Tsui branch on May 10. If it is foggy, move the Peak to May 10 night.",
+      note: "Try the original Lan Fong Yuen in Central if open. Its Tsim Sha Tsui branch is also an option on May 11. If it is foggy, move the Peak to May 11 night.",
       bookings: [
         task("Book", "Roast goose dinner for three around 18:00.", "Yung Kee reservations", "https://yungkee.com.hk/en/reservation/"),
         task("Optional", "Book ahead only if choosing the neon workshop instead of Tai Kwun.", "PMQ shop directory", "https://www.pmq.org.hk/shop/"),
@@ -108,7 +110,7 @@
       ]
     },
     {
-      id: "may10", date: "Mon, May 10", short: "10 May", country: "Hong Kong", title: "Basketball and Kowloon", tab: "Basketball", area: "hongkong3", sleep: "Sha Tin",
+      id: "may11", date: "Tue, May 11", short: "11 May", country: "Hong Kong", title: "Basketball and Kowloon", tab: "Basketball", area: "hongkong3", sleep: "Sha Tin",
       items: [
         linkedRow("07:30–08:30", "Sit-down breakfast buffet before basketball.", "2+2 Café, Royal Park", shaTinBreakfast),
         row("09:00–11:00", "Basketball at Yuen Wo Playground (bring a ball)"),
@@ -124,41 +126,36 @@
       bookings: [task("No advance booking", "Keep basketball, soup dumplings and the Kowloon food stops flexible. Allow for queues at dinner.")]
     },
     {
-      id: "may11", date: "Tue, May 11", short: "11 May", country: "Japan", title: "Hong Kong → Osaka", tab: "Osaka", area: "osaka", sleep: "Osaka (Tennoji)",
+      id: "may12", date: "Wed, May 12", short: "12 May", country: "Japan", title: "Hong Kong → Osaka", tab: "Osaka", area: "osaka", sleep: "Osaka (Tennoji)",
       items: [
-        row("05:00–06:00", "Taxi from Sha Tin to Hong Kong Airport (HKG)"),
-        linkedRow("06:00–07:30", "Clear security, then have a seated congee breakfast in Terminal 1 if there is time. Gate by 07:30.", "Tasty Congee & Noodle Wantun Shop", "https://www.hongkongairport.com/en/shop-dine/dining/tasty-congee-noodle-wantun-shop"),
-        linkedRow("08:00–12:45", "HK Express UO810: Hong Kong to Osaka Kansai. Departs 08:00 HKT, lands 12:45 JST (not booked)", "Book on HK Express", "https://mybooking.hkexpress.com/en-HK/flight-booking/select?SearchType=oneWay&Adults=3&Children=0&Infants=0&OriginStation=HKG&DestinationStation=KIX&DepartureDate=2027-05-11&currency=HKD"),
-        linkedRow("12:45–14:45", "Immigration, train to Tennoji, drop bags. Ask the hotel to forward the large suitcases before its courier cutoff", "Yamato luggage forwarding", "https://www.kuronekoyamato.co.jp/ytc/en/send/services/takkyubin/"),
-        row("14:45–15:00", "Walk to Shinsekai"),
-        linkedRow("15:00–15:50", "Late lunch: Osaka-style fried skewers; counter seating.", "Kushikatsu Daruma, Shinsekai Main Shop", "https://japantravel.navitime.com/en/area/jp/spot/02301-1900107/"),
-        row("15:50–16:40", "Walk around Shinsekai; try Tsutenkaku Tower Slider if the line is short"),
-        row("16:40–18:30", "Subway to Amerikamura: vintage shops (Flea Market BB / JAM / Three Star), coffee at LiLo"),
-        row("18:30–19:00", "Hozenji Yokocho: lantern alley and the moss-covered statue"),
-        linkedRow("19:00–20:15", "Sit-down dinner: okonomiyaki and teppan dishes. Takoyaki is an optional snack, not dinner.", "Chibo Dotonbori Building", chibo),
-        row("20:15–21:00", "Glico sign and canal walk once the neon is on"),
+        row("Around 07:30", "Taxi from Sha Tin to Hong Kong Airport (HKG)"),
+        linkedRow("Before boarding", "Sit-down congee breakfast in Terminal 1 if there is time after security. Plan lunch for the flight.", "Tasty Congee & Noodle Wantun Shop", "https://www.hongkongairport.com/en/shop-dine/dining/tasty-congee-noodle-wantun-shop"),
+        linkedRow("11:20–16:05", "HK Express UO898: Hong Kong to Osaka Kansai. Departs 11:20 HKT, lands 16:05 JST (not booked).", "Search May 12 on HK Express", osakaFlight),
+        linkedRow("After landing", "Clear immigration and collect bags, then send the big suitcases from Yamato at Terminal 1, 1F north. Continue by train to Tennoji and check in.", "Kansai Airport luggage counter", airportBags),
+        linkedRow("Around 19:30", "Sit-down okonomiyaki and teppan dinner in Dotonbori. Keep it flexible in case the flight or suitcase handoff runs late.", "Chibo Dotonbori Building", chibo),
+        row("After dinner", "Optional short walk: Hozenji alley, Glico sign and Dotonbori canal"),
         row("21:00–22:00", "Subway back to Tennoji, pack the hiking bag"),
         row("22:00", "Sleep")
       ],
-      note: "If we reach Tennoji after 16:00, skip Shinsekai and go straight to Namba. Airport breakfast is seated food-court dining; don't risk the gate for it.",
+      note: "With a 16:05 landing, dinner and a short walk are the plan. Shinsekai, the Tower Slider and Amerikamura are not scheduled. If arrival runs late, eat near Tennoji and skip Namba.",
       bookings: [
-        task("Book", "HK Express UO810 for three; compare the fare with the bags you need.", "HK Express May 11", "https://mybooking.hkexpress.com/en-HK/flight-booking/select?SearchType=oneWay&Adults=3&Children=0&Infants=0&OriginStation=HKG&DestinationStation=KIX&DepartureDate=2027-05-11&currency=HKD"),
-        task("Book", "Tennoji hotel May 11–12. Miyako City is the breakfast pick; confirm occupancy, bedding and the 07:00 breakfast start.", "Miyako City Osaka Tennoji", "https://en.miyakohotels.ne.jp/tennoji/"),
+        task("Book", "HK Express UO898 for three; compare the fare with the bags you need.", "HK Express May 12", osakaFlight),
+        task("Book", "Tennoji hotel May 12–13. Miyako City is the breakfast pick; confirm occupancy, bedding and the 07:00 breakfast start.", "Miyako City Osaka Tennoji", "https://en.miyakohotels.ne.jp/tennoji/"),
         task("Book", "Chibo dinner for three; avoid a prepaid booking you cannot move if the flight is late.", "Chibo reservations", "https://booking.ebica.jp/webrsv/search/e014054901/21812"),
-        task("Confirm", "Early Sha Tin taxi. Ask the Osaka hotel about suitcase forwarding and the coast hotel about receiving it before handing bags over.", "Luggage plan and cutoffs", "lessons/0002-kumano-sights-first.html#luggage")
+        task("Confirm", "Arrange the Sha Tin taxi. Confirm Kamenoi can hold the bags from May 14, then check airport courier timing. The Yamato counter does not require a reservation.", "Luggage plan and cutoffs", "lessons/0002-kumano-sights-first.html#luggage")
       ]
     },
     {
-      id: "may12", date: "Wed, May 12", short: "12 May", country: "Japan", title: "Kumano Day 1: Hongu & Yunomine", tab: "Kumano Day 1", tabDetail: "Hongu / Yunomine", area: "kumano1", sleep: "Yunomine",
+      id: "may13", date: "Thu, May 13", short: "13 May", country: "Japan", title: "Kumano Day 1: Hongu & Yunomine", tab: "Kumano Day 1", tabDetail: "Hongu / Yunomine", area: "kumano1", sleep: "Yunomine",
       items: [
         linkedRow("07:00–07:35", "Hotel breakfast buffet, then walk to Tennoji Station. Use packed food only if the required train leaves too early.", "Sky Restaurant Étoile", tennojiBreakfast),
-        linkedRow("Around 08:00–10:00", "Kuroshio train from Tennoji to Kii-Tanabe. Choose a weekday train that makes the trailhead bus", "JR West train reservations", "https://www.westjr.co.jp/global/en/ticket/overview/"),
+        linkedRow("07:59–10:00", "JR Kuroshio No. 1 from Tennoji to Kii-Tanabe. Reference weekday times only; recheck before booking.", "JR West train reservations", jrWest),
         linkedRow("10:00–10:30", "Pick up a lunchbox near Kii-Tanabe Station; eat before hiking. The current reference bus connection in Hongu leaves only 10 minutes.", "Ajizanmai bento shop", "https://www.tb-kumano.jp/en/cuisine_guide/12345/"),
-        linkedRow("Late morning", "Bus Kii-Tanabe to Hongu; protect the trailhead connection.", "Trailhead bus timetable", trailheadBus),
-        linkedRow("Around midday", "Bus Hongu to Hosshinmon trailhead", "Trailhead bus timetable", trailheadBus),
+        linkedRow("10:30–12:05", "Bus from Kii-Tanabe Station to Hongu Taisha-mae; recheck the 2027 connection.", "Trailhead bus timetable", trailheadBus),
+        linkedRow("12:15–12:30", "Change at Hongu Taisha-mae for the bus to Hosshinmon-oji trailhead.", "Trailhead bus timetable", trailheadBus),
         row("12:30–15:15", "Forest and village walk back down to Hongu (7.5 km, 2–3 h)"),
         row("15:15–16:30", "Hongu shrine and the giant torii gate"),
-        linkedRow("Around 16:40", "Bus to Yunomine. Confirm the connection and inn dinner cutoff", "Yunomine bus timetable", "https://www2.tb-kumano.jp/en/transport/pdf/Hongu-Kawayu-Yunomine-bus.pdf"),
+        linkedRow("16:40–16:59", "Bus from Hongu Taisha-mae to Yunomine Onsen. Confirm the connection and inn dinner cutoff.", "Yunomine bus timetable", "https://www2.tb-kumano.jp/en/transport/pdf/Hongu-Kawayu-Yunomine-bus.pdf"),
         row("17:00–18:00", "Onsen bath, rest"),
         linkedRow("18:00–19:30", "Sit-down seasonal ryokan dinner at the hot-spring inn.", "Ryokan Yunomineso dining and stay", yunomineStay),
         row("19:30–21:00", "Boil eggs in the village hot spring, walk around"),
@@ -166,14 +163,14 @@
       ],
       note: "Keep the packed lunch unless the 2027 buses leave a real sit-down lunch window without shortening the hike.",
       bookings: [
-        task("Book", "Kuroshio seats from Tennoji to Kii-Tanabe once the weekday timetable is out; protect the onward bus.", "JR West", jrWest),
-        task("Book", "Yunomineso May 12–13 for three, half board; verify three floor futons and request next day's lunchboxes.", "Request Yunomineso", yunomineStay),
+        task("Book", "Kuroshio seats from Tennoji to Kii-Tanabe. Standard sales open April 13 at 10:00 JST; recheck the weekday train and bus times.", "JR West", jrWest),
+        task("Book", "Yunomineso May 13–14 for three, half board; verify three floor futons and request next day's lunchboxes.", "Request Yunomineso", yunomineStay),
         task("Confirm", "Arrange station lunch pickup if available; recheck the Hongu and Yunomine buses and the inn's dinner cutoff.", "Trailhead bus timetable", trailheadBus),
         task("Optional", "Sit-down lunch near the heritage centre only if the bus schedule allows; check opening hours first.", "B&B Cafe’Hongu", "https://kumano-experience.com/cafe/")
       ]
     },
     {
-      id: "may13", date: "Thu, May 13", short: "13 May", country: "Japan", title: "Kumano Day 2: Ukegawa to Koguchi", tab: "Kumano Day 2", tabDetail: "Mountain lookout", area: "kumano2", sleep: "Koguchi",
+      id: "may14", date: "Fri, May 14", short: "14 May", country: "Japan", title: "Kumano Day 2: Ukegawa to Koguchi", tab: "Kumano Day 2", tabDetail: "Mountain lookout", area: "kumano2", sleep: "Koguchi",
       items: [
         row("06:30–07:00", "Wake up, pack"),
         linkedRow("07:00–07:45", "Sit-down Japanese breakfast at the inn, then collect the trail lunch.", "Ryokan Yunomineso", yunomineStay),
@@ -190,12 +187,12 @@
       ],
       note: "",
       bookings: [
-        task("Book first", "Koguchi Shizen-no-Ie May 13–14 for three. Select dinner, breakfast and hiking lunchbox; verify floor futons and ask about pre-dawn breakfast pickup.", "Request the trail lodge", koguchiStay),
+        task("Book first", "Koguchi Shizen-no-Ie May 14–15 for three. Select dinner, breakfast and hiking lunchbox; verify floor futons and ask about pre-dawn breakfast pickup.", "Request the trail lodge", koguchiStay),
         task("Book", "Taxi from Yunomine to the Ukegawa trailhead for three. Confirm pickup with the inn.", "Local taxi contacts", "https://www.tb-kumano.jp/en/transport/taxi/#chapter1")
       ]
     },
     {
-      id: "may14", date: "Fri, May 14", short: "14 May", country: "Japan", title: "Kumano Day 3: Nachi Falls & the coast", tab: "Kumano Day 3", tabDetail: "Nachi / Kii-Katsuura", area: "kumano3", sleep: "Kii-Katsuura",
+      id: "may15", date: "Sat, May 15", short: "15 May", country: "Japan", title: "Kumano Day 3: Nachi Falls & the coast", tab: "Kumano Day 3", tabDetail: "Nachi / Kii-Katsuura", area: "kumano3", sleep: "Kii-Katsuura",
       items: [
         linkedRow("05:00–06:00", "Early lodge breakfast if they can serve it; otherwise collect a packed breakfast the night before. Keep the 06:00 hike start.", "Koguchi Shizen-no-Ie", koguchiStay),
         row("06:00–08:45", "Start hiking: the long steep climb out of Koguchi"),
@@ -212,16 +209,16 @@
       ],
       note: "Choose the breakfast-only plan if you can't reliably make the hotel dinner cutoff. Check the alternative's hours, too, before starting the hike.",
       bookings: [
-        task("Book", "Kamenoi May 14–15 for three; request the third bed. Confirm dinner cutoff before selecting half board.", "Kamenoi rooms and plans", coastHotel),
-        task("Optional", "If skipping hotel dinner, check Friday hours for a sit-down local tuna dinner across from Kii-Katsuura Station.", "Bodai seafood restaurant", "https://s.tabelog.com/en/wakayama/A3005/A300502/30000523/"),
+        task("Book", "Kamenoi May 15–16 for three; request the third bed. Confirm dinner cutoff before selecting half board.", "Kamenoi rooms and plans", coastHotel),
+        task("Optional", "If skipping hotel dinner, check Saturday hours for a sit-down local tuna dinner across from Kii-Katsuura Station.", "Bodai seafood restaurant", "https://s.tabelog.com/en/wakayama/A3005/A300502/30000523/"),
         task("Confirm", "Arrange the pre-dawn breakfast and lunchbox with Koguchi. Confirm Kamenoi will accept the forwarded suitcases and check the last Nachi bus.", "Nachi bus timetable", "https://www2.tb-kumano.jp/en/transport/pdf/Nachi-Kii-Katsuura-bus.pdf")
       ]
     },
     {
-      id: "may15", date: "Sat, May 15", short: "15 May", country: "Japan", title: "Train day to Toyama", tab: "Toyama", area: "japan", sleep: "Toyama",
+      id: "may16", date: "Sun, May 16", short: "16 May", country: "Japan", title: "Train day to Toyama", tab: "Toyama", area: "japan", sleep: "Toyama",
       items: [
         linkedRow("07:00–08:00", "Sit-down hotel breakfast before the long train day.", "Kamenoi dining", coastDining),
-        linkedRow("Morning", "Nanki train from Kii-Katsuura to Nagoya; recheck Saturday departures", "Nanki reference timetable", "https://jr-group.jp/nanki-timetable/"),
+        linkedRow("Morning", "Nanki train from Kii-Katsuura to Nagoya; recheck Sunday departures.", "Nanki reference timetable", "https://jr-group.jp/nanki-timetable/"),
         linkedRow("Around 13:00", "Sit-down lunch at Nagoya Station: local miso pork cutlet. Leave a real lunch buffer when booking the next train.", "Yabaton, Nagoya Station ESCA", "https://japantravel.navitime.com/en/area/jp/spot/02301-4500225/"),
         row("13:30–16:45", "Train Nagoya → Tsuruga, then shinkansen to Toyama"),
         row("17:00–18:30", "Check in near Toyama Station, rest"),
@@ -236,12 +233,12 @@
       ]
     },
     {
-      id: "may16", date: "Sun, May 16", short: "16 May", country: "Japan", title: "Snow wall and the Alpine Route", tab: "Snow wall", area: "alpine", sleep: "Tokyo",
+      id: "may17", date: "Mon, May 17", short: "17 May", country: "Japan", title: "Snow wall and the Alpine Route", tab: "Snow wall", area: "alpine", sleep: "Tokyo",
       items: [
         linkedRow("Around 06:30", "Sit-down breakfast at the suggested hotel only if the confirmed train and Alpine ticket leave enough time. Otherwise eat the packed backup.", "Ricco Monte breakfast", "https://www.tokyuhotels.co.jp/en/toyama-e/eat/ricomonte/menu/139609/index.html"),
         row("Early morning", "Train Toyama → Tateyama, then cable car and mountain bus to Murodo. Set the start time around the booked cable car."),
         row("10:00–12:00", "Murodo: walk the snow wall"),
-        linkedRow("11:45–12:45", "Sit-down lunch at Murodo Terminal; check last order and allow for a Sunday queue.", "Restaurant Tateyama (not the standing soba counter)", "https://www.alpen-route.com/en/how-to-enjoy/food/"),
+        linkedRow("11:45–12:45", "Sit-down lunch at Murodo Terminal; check last order and leave time for queues.", "Restaurant Tateyama (not the standing soba counter)", "https://www.alpen-route.com/en/how-to-enjoy/food/"),
         row("13:00–16:00", "Tunnel bus, ropeway and cable car down to Kurobe Dam, walk across it, bus to Ogizawa"),
         linkedRow("Late afternoon", "Bus Ogizawa → Nagano. Verify the last usable bus, then leave enough time to eat.", "Alpico timetable", ogizawaBus),
         linkedRow("Around 18:30", "Sit-down dinner: Shinshu soba opposite Nagano Station.", "Sobatei Aburaya", "https://shokutabinagano.com/149/"),
@@ -252,11 +249,11 @@
       bookings: [
         task("Book", "Early west-to-east Alpine Route ticket from Tateyama toward Ogizawa. Check the 2027 sales date and snow-wall operation.", "Official Alpine Route web tickets", "https://tateyama-kurobe-webservice.jp/AlpenTour/html/VW001W0010.html?lang=en"),
         task("Confirm", "Ogizawa to Nagano bus is currently non-reserved. Check schedule and queue early; choose a flexible onward Tokyo train.", "Ogizawa bus timetable", ogizawaBus),
-        task("Book", "Tokyo hotel in Shinjuku. For the Fuji extension, book May 16–19 (three nights); otherwise match checkout to your flight. Choose flexible terms for the first night.", "Hotel Century Southern Tower", tokyoHotel)
+        task("Book", "Tokyo hotel in Shinjuku. For the Fuji extension, book May 17–20 (three nights); otherwise match checkout to your flight. Choose flexible terms for the first night.", "Hotel Century Southern Tower", tokyoHotel)
       ]
     },
     {
-      id: "may17", date: "Mon, May 17", short: "17 May", country: "Japan", title: "Old Tokyo and live sumo", tab: "Tokyo + sumo", area: "tokyo", sleep: "Tokyo",
+      id: "may18", date: "Tue, May 18", short: "18 May", country: "Japan", title: "Old Tokyo and live sumo", tab: "Tokyo + sumo", area: "tokyo", sleep: "Tokyo",
       items: [
         linkedRow("08:00–09:00", "Sit-down miso soup and rice-ball breakfast in Asakusa.", "MISOJYU Asakusa", "https://s.tabelog.com/en/tokyo/A1311/A131102/13223128/"),
         row("09:00–11:15", "Senso-ji and Nakamise; optional kitchenware browsing in Kappabashi"),
@@ -272,7 +269,7 @@
       ]
     },
     {
-      id: "may18", date: "Tue, May 18", short: "18 May", country: "Japan", title: "Mt. Fuji flower fields (proposed extension)", tab: "Fuji flowers", tabDetail: "Proposed extension", area: "fuji", sleep: "Tokyo if staying on",
+      id: "may19", date: "Wed, May 19", short: "19 May", country: "Japan", title: "Mt. Fuji flower fields (proposed extension)", tab: "Fuji flowers", tabDetail: "Proposed extension", area: "fuji", sleep: "Tokyo if staying on",
       items: [
         linkedRow("06:30–07:10", "Sit-down hotel breakfast by Shinjuku Station before the bus.", "Southern Tower Dining", tokyoBreakfast),
         linkedRow("Early morning", "Reserved highway bus from Shinjuku to Kawaguchiko. Connect by local bus to the flower festival near Lake Motosuko.", "Fujikyu bus information", fujiBus),
@@ -285,57 +282,57 @@
       note: "Only use this extension if your onward flight permits a full day. Check 2027 festival dates, live bloom conditions and Fuji visibility; keep Tokyo as the backup if flowers or weather disappoint.",
       bookings: [
         task("Book if extending", "Reserve round-trip Shinjuku–Kawaguchiko seats for three after confirming your flight dates. Check the festival shuttle separately.", "Fujikyu highway bus", fujiBus),
-        task("Confirm", "Check the 2027 festival dates, opening hours and admission before buying. The May 18 bloom is not guaranteed.", "Official festival information", fujiResort),
+        task("Confirm", "Check the 2027 festival dates, opening hours and admission before buying. The May 19 bloom is not guaranteed.", "Official festival information", fujiResort),
         task("Optional", "Reserve dinner after choosing the return bus, with a generous buffer or flexible terms.", "Tsunahachi reservations", tsunahachi)
       ]
     }
   ];
 
   const points = {
-    hk: { name: "Hong Kong / Sha Tin base", xy: [22.381, 114.188], day: "may08", type: "stay", label: "Hong Kong", region: "hongkong", detail: "May 8-11: three nights. Hotel not selected." },
-    hkg: { name: "Hong Kong airport (HKG)", xy: [22.308, 113.918], day: "may11", type: "stop", region: "hongkong", detail: "May 11: HK Express UO810 departs at 08:00 local time. Not booked." },
-    central: { name: "Central / Sheung Wan choices", xy: [22.283, 114.153], day: "may09", type: "optional", region: "hongkong" },
-    peak: { name: "The Peak after dark", xy: [22.271, 114.150], day: "may09", type: "stop", region: "hongkong" },
-    basketball: { name: "Yuen Wo basketball, Sha Tin", xy: [22.388, 114.195], day: "may10", type: "stop", region: "hongkong" },
-    river: { name: "Shing Mun River walk", xy: [22.3820, 114.1930], day: "may08", type: "stop", region: "hongkong1" },
-    mongkok: { name: "Mee & Gee vintage, Mong Kok", xy: [22.318142, 114.170678], day: "may10", type: "stop", region: "hongkong3" },
-    harbour: { name: "Tsim Sha Tsui harbour walk", xy: [22.2936, 114.1704], day: "may10", type: "stop", region: "hongkong3" },
-    kix: { name: "Kansai airport (KIX)", xy: [34.434, 135.244], day: "may11", type: "stop", region: "osakaAirport", detail: "HK Express UO810 lands at 12:45 Japan time. Not booked." },
-    osaka: { name: "Osaka / Tennoji overnight", xy: [34.646, 135.513], day: "may11", type: "stay", label: "Osaka", region: "osaka", detail: "May 11: one night near Tennoji Station for the early Kuroshio train." },
-    shinsekai: { name: "Shinsekai: kushikatsu and the Tower Slider", xy: [34.6525, 135.5063], day: "may11", type: "stop", region: "osaka", source: "https://www.tsutenkaku.co.jp/tour/tower-slider.html" },
-    amerikamura: { name: "Amerikamura vintage shops and LiLo coffee", xy: [34.6722, 135.4984], day: "may11", type: "stop", region: "osaka" },
-    namba: { name: "Namba: Hozenji alley and Dotonbori canal", xy: [34.6683, 135.5023], day: "may11", type: "stop", region: "osaka", detail: "See Hozenji alley first, then eat around Dotonbori and walk the canal after dark." },
-    hozenji: { name: "Hozenji Yokocho lantern alley", xy: [34.6677, 135.5023], day: "may11", type: "stop", region: "osaka", source: "https://osaka-info.jp/en/spot/hozenji-yokocho/" },
-    dotonbori: { name: "Dotonbori: okonomiyaki dinner and neon canal", xy: [34.6687, 135.5013], day: "may11", type: "stop", region: "osaka", source: "https://osaka-info.jp/en/spot/dotonbori/" },
-    tanabe: { name: "Kii-Tanabe: rail-to-bus connection", xy: [33.733, 135.384], day: "may12", type: "stop", region: "kumano" },
-    hosshinmon: { name: "Forest walk start: Hosshinmon area", xy: [33.8617, 135.7206], day: "may12", type: "stop", region: "kumano", detail: "Approximate trailhead-area pin, not a navigation coordinate." },
-    hongu: { name: "Hongu shrine / giant torii area", xy: [33.8409, 135.7736], day: "may12", type: "stop", label: "Kumano", region: "kumano", detail: "May 12-14 Kumano section: Yunomine -> Koguchi -> Nachi/coast, not one hotel." },
-    yunomine: { name: "Yunomine first-night area", xy: [33.8287, 135.7574], day: "may12", type: "stay", region: "kumano", detail: "May 12 night; Kawayu is the alternative if choosing Fujiya. Exact inn not booked." },
-    ukegawa: { name: "Ukegawa: mountain-day start", xy: [33.8215, 135.7887], day: "may13", type: "stop", region: "kumano" },
-    hyakken: { name: "Mountain lookout: Hyakken-gura", xy: [33.8005, 135.8204], day: "may13", type: "stop", region: "kumano", source: "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/kogumotori-goe/" },
-    koguchi: { name: "Koguchi trail overnight", xy: [33.7600, 135.8405], day: "may13", type: "stay", region: "kumano", detail: "May 13 night. Secure lodging for three; futons / shared facilities remain a comfort trade-off." },
-    nachi: { name: "Nachi shrine / red pagoda finish", xy: [33.6685, 135.8904], day: "may14", type: "stop", region: "kumano" },
-    falls: { name: "Nachi Falls", xy: [33.6725, 135.8890], day: "may14", type: "stop", region: "kumano", detail: "Admission time and exit transport must fit after the long crossing." },
-    katsuura: { name: "Kii-Katsuura coast overnight", xy: [33.6285, 135.9416], day: "may14", type: "stay", region: "kumano", detail: "May 14 night only; near the station for tomorrow's long rail journey." },
-    bagDrop: { name: "May 11 drop-off: Tennoji hotel area", xy: [34.646, 135.513], day: "may11", type: "stop", region: "luggage", detail: "Drop prepaid bags at your hotel front desk if it sends Yamato parcels. No Osaka hotel selected yet; this pin marks the station area, not a drop-off counter.", source: "https://www.kuronekoyamato.co.jp/ytc/en/send/services/takkyubin/" },
-    bagPickup: { name: "May 14 pickup: Kamenoi Hotel Nachi Katsuura Kumano Kodo", xy: [33.63357, 135.94310], day: "may14", type: "stop", region: "luggage", detail: "Proposed pickup at the front desk when checking in after Nachi Falls. 216-19 Katsuura, Nachikatsuura, Wakayama 649-5334. About 10 minutes on foot from JR Kii-Katsuura Station. The hotel must agree to receive the bags.", source: "https://kamenoi-hotels.com/en/nachikatsuura/access/" },
-    nagoya: { name: "Nagoya rail interchange", xy: [35.1709, 136.8815], day: "may15", type: "stop", region: "japan", detail: "Transfer, not a planned sightseeing stop." },
-    tsuruga: { name: "Tsuruga rail interchange", xy: [35.645, 136.076], day: "may15", type: "stop", region: "japan", detail: "Transfer, not another overnight." },
-    kanazawa: { name: "Kanazawa: pass through on the way to Toyama", xy: [36.578, 136.648], day: "may15", type: "optional", region: "japan", detail: "Kanazawa is about 20 minutes west of Toyama by bullet train. No sightseeing stop is planned.", source: "https://visitkanazawa.jp/en/" },
-    toyama: { name: "Toyama station overnight area", xy: [36.701, 137.213], day: "may15", type: "stay", label: "Toyama / Alpine", region: "alpine", detail: "May 15 night; early Alpine Route departure on May 16." },
-    tateyama: { name: "Tateyama station / cable-car connection", xy: [36.583, 137.445], day: "may16", type: "stop", region: "alpine" },
-    murodo: { name: "Snow corridor: Murodo", xy: [36.577, 137.595], day: "may16", type: "stop", region: "alpine" },
-    dam: { name: "Kurobe Dam / viewpoints", xy: [36.567, 137.663], day: "may16", type: "stop", region: "alpine" },
-    ogizawa: { name: "Ogizawa: Alpine Route exit", xy: [36.559, 137.760], day: "may16", type: "stop", region: "alpine" },
-    nagano: { name: "Nagano: transfer / overnight fallback", xy: [36.6433, 138.1886], day: "may16", type: "conditional", region: "japan", detail: "Sleep here if Tokyo connections do not work. This changes May 17's start." },
-    tokyo: { name: "Tokyo: conditional May 16 arrival", xy: [35.6812, 139.7671], day: "may17", type: "conditional", label: "Tokyo", region: "tokyo", detail: "May 16 overnight only if connections work; May 17 Tokyo activities planned. Hotel/onward travel TBC." },
-    asakusa: { name: "Asakusa: experience / Senso-ji", xy: [35.7148, 139.7967], day: "may17", type: "stop", region: "tokyo" },
-    kappabashi: { name: "Kappabashi food-replica / kitchenware choices", xy: [35.7145, 139.7882], day: "may17", type: "optional", region: "tokyo" },
-    akihabara: { name: "Optional Akihabara gaming shops", xy: [35.6984, 139.7731], day: "may17", type: "optional", region: "tokyo" },
-    ryogoku: { name: "Live sumo: Ryogoku Kokugikan", xy: [35.6969, 139.7936], day: "may17", type: "stop", region: "tokyo", source: sumo },
-    shinjuku: { name: "Shinjuku: highway bus terminal", xy: [35.6888, 139.7007], day: "may18", type: "stop", region: "fuji", source: fujiBus },
-    kawaguchiko: { name: "Kawaguchiko: transfer and lunch", xy: [35.4981, 138.7689], day: "may18", type: "stop", region: "fuji" },
-    motosuko: { name: "Pink moss flower fields: Fuji Motosuko Resort", xy: [35.44225, 138.60296], day: "may18", type: "stop", region: "fuji", source: fujiResort },
+    hk: { name: "Hong Kong / Sha Tin base", xy: [22.381, 114.188], day: "may09", type: "stay", label: "Hong Kong", region: "hongkong", detail: "May 9-12: three nights. Hotel not selected." },
+    hkg: { name: "Hong Kong airport (HKG)", xy: [22.308, 113.918], day: "may12", type: "stop", region: "hongkong", detail: "May 12: HK Express UO898 departs at 11:20 local time. Not booked." },
+    central: { name: "Central / Sheung Wan choices", xy: [22.283, 114.153], day: "may10", type: "optional", region: "hongkong" },
+    peak: { name: "The Peak after dark", xy: [22.271, 114.150], day: "may10", type: "stop", region: "hongkong" },
+    basketball: { name: "Yuen Wo basketball, Sha Tin", xy: [22.388, 114.195], day: "may11", type: "stop", region: "hongkong" },
+    river: { name: "Shing Mun River walk", xy: [22.3820, 114.1930], day: "may09", type: "stop", region: "hongkong1" },
+    mongkok: { name: "Mee & Gee vintage, Mong Kok", xy: [22.318142, 114.170678], day: "may11", type: "stop", region: "hongkong3" },
+    harbour: { name: "Tsim Sha Tsui harbour walk", xy: [22.2936, 114.1704], day: "may11", type: "stop", region: "hongkong3" },
+    kix: { name: "Kansai airport (KIX)", xy: [34.434, 135.244], day: "may12", type: "stop", region: "osakaAirport", detail: "HK Express UO898 lands at 16:05 Japan time. Not booked." },
+    osaka: { name: "Osaka / Tennoji overnight", xy: [34.646, 135.513], day: "may12", type: "stay", label: "Osaka", region: "osaka", detail: "May 12: one night near Tennoji Station for the early Kuroshio train." },
+    shinsekai: { name: "Shinsekai: kushikatsu and the Tower Slider", xy: [34.6525, 135.5063], day: "may12", type: "stop", region: "osaka", source: "https://www.tsutenkaku.co.jp/tour/tower-slider.html" },
+    amerikamura: { name: "Amerikamura vintage shops and LiLo coffee", xy: [34.6722, 135.4984], day: "may12", type: "stop", region: "osaka" },
+    namba: { name: "Namba: Hozenji alley and Dotonbori canal", xy: [34.6683, 135.5023], day: "may12", type: "stop", region: "osaka", detail: "See Hozenji alley first, then eat around Dotonbori and walk the canal after dark." },
+    hozenji: { name: "Hozenji Yokocho lantern alley", xy: [34.6677, 135.5023], day: "may12", type: "stop", region: "osaka", source: "https://osaka-info.jp/en/spot/hozenji-yokocho/" },
+    dotonbori: { name: "Dotonbori: okonomiyaki dinner and neon canal", xy: [34.6687, 135.5013], day: "may12", type: "stop", region: "osaka", source: "https://osaka-info.jp/en/spot/dotonbori/" },
+    tanabe: { name: "Kii-Tanabe: rail-to-bus connection", xy: [33.733, 135.384], day: "may13", type: "stop", region: "kumano" },
+    hosshinmon: { name: "Forest walk start: Hosshinmon area", xy: [33.8617, 135.7206], day: "may13", type: "stop", region: "kumano", detail: "Approximate trailhead-area pin, not a navigation coordinate." },
+    hongu: { name: "Hongu shrine / giant torii area", xy: [33.8409, 135.7736], day: "may13", type: "stop", label: "Kumano", region: "kumano", detail: "May 13-15 Kumano section: Yunomine -> Koguchi -> Nachi/coast, not one hotel." },
+    yunomine: { name: "Yunomine first-night area", xy: [33.8287, 135.7574], day: "may13", type: "stay", region: "kumano", detail: "May 13 night; Kawayu is the alternative if choosing Fujiya. Exact inn not booked." },
+    ukegawa: { name: "Ukegawa: mountain-day start", xy: [33.8215, 135.7887], day: "may14", type: "stop", region: "kumano" },
+    hyakken: { name: "Mountain lookout: Hyakken-gura", xy: [33.8005, 135.8204], day: "may14", type: "stop", region: "kumano", source: "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/kogumotori-goe/" },
+    koguchi: { name: "Koguchi trail overnight", xy: [33.7600, 135.8405], day: "may14", type: "stay", region: "kumano", detail: "May 14 night. Secure lodging for three; futons / shared facilities remain a comfort trade-off." },
+    nachi: { name: "Nachi shrine / red pagoda finish", xy: [33.6685, 135.8904], day: "may15", type: "stop", region: "kumano" },
+    falls: { name: "Nachi Falls", xy: [33.6725, 135.8890], day: "may15", type: "stop", region: "kumano", detail: "Admission time and exit transport must fit after the long crossing." },
+    katsuura: { name: "Kii-Katsuura coast overnight", xy: [33.6285, 135.9416], day: "may15", type: "stay", region: "kumano", detail: "May 15 night only; near the station for tomorrow's long rail journey." },
+    bagDrop: { name: "May 12 drop-off: Yamato at Kansai Airport", xy: [34.43576, 135.24527], day: "may12", type: "stop", region: "luggage", detail: "Terminal 1, 1F north, before security. No courier reservation needed. Ask for delivery on May 14 if Kamenoi approves holding the prepaid bags.", source: airportBags },
+    bagPickup: { name: "May 15 pickup: Kamenoi Hotel Nachi Katsuura Kumano Kodo", xy: [33.63357, 135.94310], day: "may15", type: "stop", region: "luggage", detail: "Pick up at reception after Nachi Falls if arranged. 216-19 Katsuura, Nachikatsuura, Wakayama 649-5334. The hotel accepts advance luggage; confirm the date and label each bag with your booking name and check-in date.", source: "https://kamenoi-hotels.com/en/nachikatsuura/faq/" },
+    nagoya: { name: "Nagoya rail interchange", xy: [35.1709, 136.8815], day: "may16", type: "stop", region: "japan", detail: "Transfer, not a planned sightseeing stop." },
+    tsuruga: { name: "Tsuruga rail interchange", xy: [35.645, 136.076], day: "may16", type: "stop", region: "japan", detail: "Transfer, not another overnight." },
+    kanazawa: { name: "Kanazawa: pass through on the way to Toyama", xy: [36.578, 136.648], day: "may16", type: "optional", region: "japan", detail: "Kanazawa is about 20 minutes west of Toyama by bullet train. No sightseeing stop is planned.", source: "https://visitkanazawa.jp/en/" },
+    toyama: { name: "Toyama station overnight area", xy: [36.701, 137.213], day: "may16", type: "stay", label: "Toyama / Alpine", region: "alpine", detail: "May 16 night; early Alpine Route departure on May 17." },
+    tateyama: { name: "Tateyama station / cable-car connection", xy: [36.583, 137.445], day: "may17", type: "stop", region: "alpine" },
+    murodo: { name: "Snow corridor: Murodo", xy: [36.577, 137.595], day: "may17", type: "stop", region: "alpine" },
+    dam: { name: "Kurobe Dam / viewpoints", xy: [36.567, 137.663], day: "may17", type: "stop", region: "alpine" },
+    ogizawa: { name: "Ogizawa: Alpine Route exit", xy: [36.559, 137.760], day: "may17", type: "stop", region: "alpine" },
+    nagano: { name: "Nagano: transfer / overnight fallback", xy: [36.6433, 138.1886], day: "may17", type: "conditional", region: "japan", detail: "Sleep here if Tokyo connections do not work. This changes May 18's start." },
+    tokyo: { name: "Tokyo: conditional May 17 arrival", xy: [35.6812, 139.7671], day: "may18", type: "conditional", label: "Tokyo", region: "tokyo", detail: "May 17 overnight only if connections work; May 18 Tokyo activities planned. Hotel/onward travel TBC." },
+    asakusa: { name: "Asakusa: experience / Senso-ji", xy: [35.7148, 139.7967], day: "may18", type: "stop", region: "tokyo" },
+    kappabashi: { name: "Kappabashi food-replica / kitchenware choices", xy: [35.7145, 139.7882], day: "may18", type: "optional", region: "tokyo" },
+    akihabara: { name: "Optional Akihabara gaming shops", xy: [35.6984, 139.7731], day: "may18", type: "optional", region: "tokyo" },
+    ryogoku: { name: "Live sumo: Ryogoku Kokugikan", xy: [35.6969, 139.7936], day: "may18", type: "stop", region: "tokyo", source: sumo },
+    shinjuku: { name: "Shinjuku: highway bus terminal", xy: [35.6888, 139.7007], day: "may19", type: "stop", region: "fuji", source: fujiBus },
+    kawaguchiko: { name: "Kawaguchiko: transfer and lunch", xy: [35.4981, 138.7689], day: "may19", type: "stop", region: "fuji" },
+    motosuko: { name: "Pink moss flower fields: Fuji Motosuko Resort", xy: [35.44225, 138.60296], day: "may19", type: "stop", region: "fuji", source: fujiResort },
     ...Object.fromEntries(Object.entries(foodSpots).map(([id, spot]) => [id, { ...spot, type: "food" }]))
   };
   const views = {
@@ -347,39 +344,39 @@
       description: "Pick a day to zoom in on its food options. The gold pin marks Lan Fong Yuen."
     },
     hongkong1: {
-      bounds: [[22.375, 114.181], [22.387, 114.197]], ids: ["hk", "taiHing", "paradise", "river"], day: "may08",
+      bounds: [[22.375, 114.181], [22.387, 114.197]], ids: ["hk", "taiHing", "paradise", "river"], day: "may09",
       title: "Hong Kong Day 1 \u00b7 Sha Tin",
       description: "Both dinner options are near the Sha Tin base: roast meats at Tai Hing or soup dumplings at Paradise Dynasty."
     },
     hongkong2: {
-      bounds: [[22.269, 114.145], [22.289, 114.161]], ids: ["linHeung", "lanCentral", "yungKee", "peak"], day: "may09",
+      bounds: [[22.269, 114.145], [22.289, 114.161]], ids: ["linHeung", "lanCentral", "yungKee", "peak"], day: "may10",
       title: "Hong Kong Day 2 \u00b7 Central and the Peak",
-      description: "Dim sum in Sheung Wan, an egg tart and roast goose in Central, then the Peak. Lan Fong Yuen's original stall is pinned but normally closes on Sundays."
+      description: "Monday: dim sum in Sheung Wan, the original Lan Fong Yuen or an egg tart in Central, roast goose, then the Peak."
     },
     hongkong3: {
-      bounds: [[22.290, 114.164], [22.322, 114.196]], ids: ["mongkok", "whampoa", "hingKee", "makManKee", "lanKowloon", "harbour"], day: "may10",
+      bounds: [[22.290, 114.164], [22.322, 114.196]], ids: ["mongkok", "whampoa", "hingKee", "makManKee", "lanKowloon", "harbour"], day: "may11",
       title: "Hong Kong Day 3 \u00b7 Kowloon food stops",
-      description: "After basketball and lunch in Sha Tin, head to Mong Kok for vintage shops. The gold pin is the Tsim Sha Tsui Lan Fong Yuen for Monday milk tea.",
+      description: "After basketball and lunch in Sha Tin on Tuesday, head to Mong Kok for vintage shops. The gold pin is the Tsim Sha Tsui Lan Fong Yuen.",
       directions: { lanKowloon: "right" }
     },
     osaka: {
       bounds: [[34.645, 135.493], [34.675, 135.522]], ids: ["osaka", "shinsekai", "amerikamura", "namba"],
-      title: "Japan Day 1 · Osaka · May 11",
-      description: "1 Tennoji (drop bags) → 2 Shinsekai (skewers + tower) → 3 Amerikamura (vintage + coffee) → 4 Namba (Hozenji alley + Dotonbori canal) → back to Tennoji.",
+      title: "Japan Day 1 · Osaka · May 12",
+      description: "Check in at Tennoji, then head to Namba for dinner and a short canal walk if time allows. Shinsekai and Amerikamura are optional reference stops, not part of the evening plan.",
       labels: { osaka: "Tennoji", shinsekai: "Shinsekai", amerikamura: "Amerikamura", namba: "Namba" },
       directions: { osaka: "left", shinsekai: "left", amerikamura: "right", namba: "right" }
     },
     luggage: {
-      bounds: [[33.50, 135.33], [34.78, 136.10]], ids: ["bagDrop", "bagPickup"],
-      title: "Suitcases · Osaka to Kii-Katsuura",
-      description: "1 · May 11: Drop off in Tennoji, Osaka (hotel not selected). 2 · May 14: Pick up at Kamenoi, our proposed hot-spring hotel near Kii-Katsuura Station. This is the plan for the bags; delivery and hotel acceptance are unconfirmed.",
-      labels: { bagDrop: "Drop-off · Tennoji", bagPickup: "Pickup · Kamenoi" },
+      bounds: [[33.50, 135.12], [34.57, 136.10]], ids: ["bagDrop", "bagPickup"],
+      title: "Suitcases · Kansai Airport to Kii-Katsuura",
+      description: "1 · May 12: Drop off at Yamato, Kansai Airport Terminal 1, 1F north. 2 · May 15: Pick up at Kamenoi. Ask for May 14 delivery if the hotel confirms it can hold the bags. No shipment is arranged.",
+      labels: { bagDrop: "Drop-off · Kansai Airport", bagPickup: "Pickup · Kamenoi" },
       directions: { bagDrop: "top", bagPickup: "bottom" }
     },
     osakaAirport: {
       bounds: [[34.402, 135.199], [34.677, 135.566]], ids: ["kix", "osaka"],
       title: "Japan Day 1 · Kansai Airport to Tennoji",
-      description: "12:45 JST arrival at Kansai Airport on HK Express UO810 (not booked). Then take the train to the Tennoji hotel area.",
+      description: "16:05 JST arrival on HK Express UO898 (not booked). Forward the suitcases at Kansai Airport, then take the train to Tennoji.",
       labels: { kix: "Kansai Airport", osaka: "Tennoji" },
       directions: { kix: "right", osaka: "left" }
     },
@@ -391,51 +388,48 @@
       directions: { katsuura: "left" }
     },
     kumano1: {
-      bounds: [[33.809, 135.694], [33.885, 135.805]], ids: ["hosshinmon", "hongu", "yunomine"], day: "may12",
+      bounds: [[33.809, 135.694], [33.885, 135.805]], ids: ["hosshinmon", "hongu", "yunomine"], day: "may13",
       title: "Kumano Day 1 · Hongu & Yunomine",
-      description: "May 12 · Bus to 1 Hosshinmon, then walk through the forest to 2 Hongu shrine and the giant gate. Take the bus to 3 Yunomine for hot springs and the night.",
+      description: "May 13 · Bus to 1 Hosshinmon, then walk through the forest to 2 Hongu shrine and the giant gate. Take the bus to 3 Yunomine for hot springs and the night.",
       labels: { hosshinmon: "Hosshinmon", hongu: "Hongu", yunomine: "Yunomine" },
       directions: { hosshinmon: "right", hongu: "right", yunomine: "left" }
     },
     kumano2: {
-      bounds: [[33.741, 135.733], [33.850, 135.875]], ids: ["yunomine", "ukegawa", "hyakken", "koguchi"], day: "may13",
+      bounds: [[33.741, 135.733], [33.850, 135.875]], ids: ["yunomine", "ukegawa", "hyakken", "koguchi"], day: "may14",
       title: "Kumano Day 2 · Ukegawa to Koguchi",
-      description: "May 13 · Taxi from 1 Yunomine to 2 Ukegawa. Hike via 3 Hyakken-gura (mountain lookout) to 4 Koguchi village for the night.",
+      description: "May 14 · Taxi from 1 Yunomine to 2 Ukegawa. Hike via 3 Hyakken-gura (mountain lookout) to 4 Koguchi village for the night.",
       labels: { yunomine: "Yunomine", ukegawa: "Ukegawa", hyakken: "Mountain lookout", koguchi: "Koguchi" },
       directions: { yunomine: "top", ukegawa: "right", hyakken: "left", koguchi: "left" }
     },
     kumano3: {
-      bounds: [[33.604, 135.811], [33.787, 135.972]], ids: ["koguchi", "nachi", "katsuura"], day: "may14",
+      bounds: [[33.604, 135.811], [33.787, 135.972]], ids: ["koguchi", "nachi", "katsuura"], day: "may15",
       title: "Kumano Day 3 · Nachi Falls & the coast",
-      description: "May 14 · Start in 1 Koguchi. Cross the mountains via the Funami lookout to 2 Nachi shrine, pagoda and waterfall (7–9 hours hiking). Bus to 3 Kii-Katsuura for the night.",
+      description: "May 15 · Start in 1 Koguchi. Cross the mountains via the Funami lookout to 2 Nachi shrine, pagoda and waterfall (7–9 hours hiking). Bus to 3 Kii-Katsuura for the night.",
       labels: { koguchi: "Koguchi", nachi: "Nachi shrine & falls", katsuura: "Kii-Katsuura" },
       directions: { nachi: "left", katsuura: "left" }
     },
     alpine: { bounds: [[36.49, 137.16], [36.74, 137.83]], ids: ["toyama", "tateyama", "murodo", "dam", "ogizawa"] },
-    tokyo: { bounds: [[35.673, 139.758], [35.729, 139.815]], ids: ["asakusa", "kappabashi", "ryogoku", "akihabara"], day: "may17", title: "Tokyo · Asakusa and Ryogoku", description: "Explore Asakusa for breakfast and lunch, watch sumo across the river in Ryogoku, then return to Asakusa for dinner." },
-    fuji: { bounds: [[35.42, 138.55], [35.73, 139.75]], ids: ["shinjuku", "kawaguchiko", "motosuko"], day: "may18", title: "Mt. Fuji flower fields · proposed May 18", description: "Highway bus from Shinjuku to Kawaguchiko, then local bus to the flower festival near Lake Motosuko. Return the same way." }
+    tokyo: { bounds: [[35.673, 139.758], [35.729, 139.815]], ids: ["asakusa", "kappabashi", "ryogoku", "akihabara"], day: "may18", title: "Tokyo · Asakusa and Ryogoku", description: "Explore Asakusa for breakfast and lunch, watch sumo across the river in Ryogoku, then return to Asakusa for dinner." },
+    fuji: { bounds: [[35.42, 138.55], [35.73, 139.75]], ids: ["shinjuku", "kawaguchiko", "motosuko"], day: "may19", title: "Mt. Fuji flower fields · proposed May 19", description: "Highway bus from Shinjuku to Kawaguchiko, then local bus to the flower festival near Lake Motosuko. Return the same way." }
   };
   const path = (...ids) => ids.map(id => points[id].xy);
   const legs = [
-    { day: "may18", kind: "conditional", regions: ["fuji"], coords: path("shinjuku", "kawaguchiko", "motosuko"), title: "Proposed Mt. Fuji day trip: reserved highway bus plus local bus. Schematic connection only." },
-    { day: "may11", kind: "flight", regions: ["hongkong"], coords: path("hkg", "kix"), title: "HK Express UO810: 08:00 HKT to 12:45 JST, not booked. Not an actual flight track." },
-    { day: "may11", kind: "rail", regions: ["osakaAirport"], coords: path("kix", "osaka"), title: "Kansai Airport to Tennoji by train. This line shows the connection, not the tracks." },
-    { day: "may11", kind: "walk", regions: ["osaka"], coords: path("osaka", "shinsekai"), title: "Walk from Tennoji to Shinsekai, about 15 minutes." },
-    { day: "may11", kind: "rail", regions: ["osaka"], coords: path("shinsekai", "amerikamura"), title: "Subway from Shinsekai to the Amerikamura area." },
-    { day: "may11", kind: "walk", regions: ["osaka"], coords: path("amerikamura", "namba"), title: "Walk to Hozenji alley and Dotonbori in Namba." },
-    { day: "may11", kind: "rail", regions: ["osaka"], coords: path("namba", "osaka"), title: "Subway back to Tennoji after dinner." },
-    { day: "may12", kind: "rail", regions: [], coords: [[34.646, 135.513], [34.232, 135.191], [33.870, 135.150], points.tanabe.xy, points.hosshinmon.xy], title: "Early train Tennoji to Kii-Tanabe, then buses via Hongu to the trailhead. Recheck the weekday 2027 timetable." },
-    { day: "may12", kind: "walk", regions: ["kumano", "kumano1"], coords: path("hosshinmon", "hongu"), title: "Forest walk: 7-7.5 km / 2-3 h. Corridor only, not the actual trail geometry." },
-    { day: "may12", kind: "rail", regions: ["kumano", "kumano1"], coords: path("hongu", "yunomine"), title: "Hongu -> Yunomine: bus/taxi, not another mountain walk." },
-    { day: "may13", kind: "rail", regions: ["kumano", "kumano2"], coords: path("yunomine", "ukegawa"), title: "Morning bus/prearranged taxi to Ukegawa." },
-    { day: "may13", kind: "walk", regions: ["kumano", "kumano2"], coords: path("ukegawa", "hyakken", "koguchi"), title: "Mountain-panorama hike: about 13 km / 4.5-6 h. Schematic corridor, not GPS guidance." },
-    { day: "may14", kind: "walk", regions: ["kumano", "kumano3"], coords: path("koguchi", "nachi"), title: "Full mountain crossing: about 14 km / 7-9 h before extra sightseeing. Not a road or an easy escape route." },
-    { day: "may14", kind: "rail", regions: ["kumano", "kumano3"], coords: path("nachi", "katsuura"), title: "Nachi -> Kii-Katsuura coast: bus or prearranged taxi." },
-    { day: "may15", kind: "rail", regions: ["alpine"], coords: [points.katsuura.xy, [33.725, 135.992], [34.059, 136.10], [34.578, 136.527], points.nagoya.xy, [35.314, 136.29], points.tsuruga.xy, [36.062, 136.223], [36.578, 136.648], points.toyama.xy], title: "Full travel day: coast -> Nagoya -> Tsuruga -> Toyama, about 8-10+ h with connections. Not a confirmed timetable." },
-    { day: "may16", kind: "rail", regions: ["alpine"], coords: path("toyama", "tateyama", "murodo", "dam", "ogizawa"), title: "Alpine Route: multiple train/cable-car/bus/ropeway segments, roughly 7-8 h with sightseeing." },
-    { day: "may16", kind: "conditional", regions: ["alpine", "tokyo"], coords: path("ogizawa", "nagano", "tokyo"), title: "Conditional onward bus/rail via Nagano to Tokyo. Nagano overnight is the fallback." },
-    { day: "may09", kind: "rail", regions: ["hongkong"], coords: path("hk", "central"), title: "MTR from Sha Tin to Central; schematic connection only." },
-    { day: "may09", kind: "rail", regions: ["hongkong", "hongkong2"], coords: path("central", "peak"), title: "Bus or tram to the Peak; schematic connection only." }
+    { day: "may19", kind: "conditional", regions: ["fuji"], coords: path("shinjuku", "kawaguchiko", "motosuko"), title: "Proposed Mt. Fuji day trip: reserved highway bus plus local bus. Schematic connection only." },
+    { day: "may12", kind: "flight", regions: ["hongkong"], coords: path("hkg", "kix"), title: "HK Express UO898: 11:20 HKT to 16:05 JST, not booked. Not an actual flight track." },
+    { day: "may12", kind: "rail", regions: ["osakaAirport"], coords: path("kix", "osaka"), title: "Kansai Airport to Tennoji by train. This line shows the connection, not the tracks." },
+    { day: "may12", kind: "rail", regions: ["osaka"], coords: path("osaka", "namba"), title: "Subway between Tennoji and Namba for dinner and the canal walk." },
+    { day: "may13", kind: "rail", regions: [], coords: [[34.646, 135.513], [34.232, 135.191], [33.870, 135.150], points.tanabe.xy, points.hosshinmon.xy], title: "Early train Tennoji to Kii-Tanabe, then buses via Hongu to the trailhead. Recheck the weekday 2027 timetable." },
+    { day: "may13", kind: "walk", regions: ["kumano", "kumano1"], coords: path("hosshinmon", "hongu"), title: "Forest walk: 7-7.5 km / 2-3 h. Corridor only, not the actual trail geometry." },
+    { day: "may13", kind: "rail", regions: ["kumano", "kumano1"], coords: path("hongu", "yunomine"), title: "Hongu -> Yunomine: bus/taxi, not another mountain walk." },
+    { day: "may14", kind: "rail", regions: ["kumano", "kumano2"], coords: path("yunomine", "ukegawa"), title: "Morning bus/prearranged taxi to Ukegawa." },
+    { day: "may14", kind: "walk", regions: ["kumano", "kumano2"], coords: path("ukegawa", "hyakken", "koguchi"), title: "Mountain-panorama hike: about 13 km / 4.5-6 h. Schematic corridor, not GPS guidance." },
+    { day: "may15", kind: "walk", regions: ["kumano", "kumano3"], coords: path("koguchi", "nachi"), title: "Full mountain crossing: about 14 km / 7-9 h before extra sightseeing. Not a road or an easy escape route." },
+    { day: "may15", kind: "rail", regions: ["kumano", "kumano3"], coords: path("nachi", "katsuura"), title: "Nachi -> Kii-Katsuura coast: bus or prearranged taxi." },
+    { day: "may16", kind: "rail", regions: ["alpine"], coords: [points.katsuura.xy, [33.725, 135.992], [34.059, 136.10], [34.578, 136.527], points.nagoya.xy, [35.314, 136.29], points.tsuruga.xy, [36.062, 136.223], [36.578, 136.648], points.toyama.xy], title: "Full travel day: coast -> Nagoya -> Tsuruga -> Toyama, about 8-10+ h with connections. Not a confirmed timetable." },
+    { day: "may17", kind: "rail", regions: ["alpine"], coords: path("toyama", "tateyama", "murodo", "dam", "ogizawa"), title: "Alpine Route: multiple train/cable-car/bus/ropeway segments, roughly 7-8 h with sightseeing." },
+    { day: "may17", kind: "conditional", regions: ["alpine", "tokyo"], coords: path("ogizawa", "nagano", "tokyo"), title: "Conditional onward bus/rail via Nagano to Tokyo. Nagano overnight is the fallback." },
+    { day: "may10", kind: "rail", regions: ["hongkong"], coords: path("hk", "central"), title: "MTR from Sha Tin to Central; schematic connection only." },
+    { day: "may10", kind: "rail", regions: ["hongkong", "hongkong2"], coords: path("central", "peak"), title: "Bus or tram to the Peak; schematic connection only." }
   ];
 
   const esc = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -459,12 +453,12 @@
     </table>`;
   }
   const plainDay = day => `${day.date.toUpperCase()}, 2027 - ${day.title}\nOvernight: ${day.sleep}\n${day.items.map(item => `- ${item.time} ${item.text}${mealChoices(item, spot => `${spot.dish} at ${spot.name} (${foodMapsUrl(spot)})`)}${item.options.length ? ` ${item.options.map(option => `<${option}>`).join(" ")}` : ""}${item.proposed ? " [PROPOSED ADDITION]" : ""}${item.link ? ` ${item.link.label}: ${item.link.url}` : ""}`).join("\n")}${day.note ? `\nNote: ${day.note}` : ""}\nWhat to book:\n${day.bookings.map(item => `- ${item.status}: ${item.text}${item.url ? ` ${item.label}: ${new URL(item.url, location.href).href}` : ""}`).join("\n")}`;
-  const wholeText = () => `HONG KONG + JAPAN | MAY 8-17, 2027 + OPTIONAL MAY 18\nNothing is booked yet. Hong Kong time in Hong Kong, Japan time in Japan (+1 hour).\nSlashes are choices, not several meals.\n\n${["Hong Kong", "Japan"].map(country => `${country.toUpperCase()}\n\n${days.filter(day => day.country === country).map(plainDay).join("\n\n")}`).join("\n\n")}\n\nMap: ${new URL("./", location.href).href}\n`;
+  const wholeText = () => `HONG KONG + JAPAN | MAY 9-18, 2027 + OPTIONAL MAY 19\nNothing is booked yet. Hong Kong time in Hong Kong, Japan time in Japan (+1 hour).\nSlashes are choices, not several meals.\n\n${["Hong Kong", "Japan"].map(country => `${country.toUpperCase()}\n\n${days.filter(day => day.country === country).map(plainDay).join("\n\n")}`).join("\n\n")}\n\nMap: ${new URL("./", location.href).href}\n`;
   const params = new URLSearchParams(location.search);
   const linkedView = params.get("map");
   const linkedDay = dayById(params.get("day"));
   let currentView = linkedView && Object.prototype.hasOwnProperty.call(views, linkedView) ? linkedView : linkedDay?.area || "all";
-  let selectedDay = linkedDay?.id || views[currentView].day || "may11";
+  let selectedDay = linkedDay?.id || views[currentView].day || "may12";
   let map;
   let markerLayer;
   const routeLayers = [];
@@ -472,7 +466,7 @@
   const panel = document.querySelector("[data-day-panel]");
 
   picker.innerHTML = days.map(day => `<button type="button" data-day="${day.id}" aria-pressed="false">${esc(day.date.split(", ")[0])} ${esc(day.short)}<span>${esc(day.tab)}</span>${day.tabDetail ? `<small>${esc(day.tabDetail)}</small>` : ""}</button>`).join("");
-  const overnightStops = [["hk", "May 8-10"], ["osaka", "May 11"], ["yunomine", "May 12"], ["koguchi", "May 13"], ["katsuura", "May 14"], ["toyama", "May 15"], ["tokyo", "From May 16 if connections work"]];
+  const overnightStops = [["hk", "May 9-11"], ["osaka", "May 12"], ["yunomine", "May 13"], ["koguchi", "May 14"], ["katsuura", "May 15"], ["toyama", "May 16"], ["tokyo", "From May 17 if connections work"]];
   const overnightNames = { hk: "Sha Tin", osaka: "Osaka", yunomine: "Yunomine", koguchi: "Koguchi", katsuura: "Kii-Katsuura", toyama: "Toyama", tokyo: "Tokyo / Nagano" };
   document.querySelector("[data-trip-spine]").innerHTML = overnightStops.map(([id, date]) => `<li><button type="button" data-point="${id}">${esc(overnightNames[id])}<small>${esc(date)}</small></button></li>`).join("");
   document.querySelector("[data-stop-directory]").innerHTML = Object.entries(points).map(([id, point]) => `<button type="button" data-point="${id}">${esc(point.name)}</button>`).join("");
