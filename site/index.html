@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Hong Kong to Japan: the whole trip</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/teach.css">
+  <link rel="stylesheet" href="assets/whole-trip.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="assets/whole-trip.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="intro">
+      <h1>Hong Kong to Japan.<br>The whole trip.</h1>
+      <p>May 8&ndash;17, 2027, with a proposed Mt. Fuji day on May 18. Pick a day to see the route, meals and what to book.</p>
+    </div>
+    <nav class="utility" aria-label="Related guides">
+      <a href="lessons/0002-kumano-sights-first.html">Full Kumano trail &amp; Sophia and Sam's Reels</a>
+      <a href="#alps-photos">Alps photos &amp; Reels</a>
+    </nav>
+  </header>
+
+  <div class="trip-toolbar">
+    <p class="caption">Nothing is booked yet. Times are what to aim for when booking. Hong Kong time in Hong Kong, Japan time in Japan (+1 hour).</p>
+    <div class="copy-actions">
+      <button type="button" class="primary-action" data-copy="all">Copy whole plan</button>
+      <button type="button" class="quiet-action" data-download>Download .txt</button>
+    </div>
+  </div>
+  <p class="copy-status caption" role="status" data-copy-status></p>
+  <div class="manual-copy" data-manual-copy hidden>
+    <label for="copy-buffer">Clipboard access was blocked. Copy the selected text instead:</label>
+    <textarea id="copy-buffer" readonly rows="10"></textarea>
+  </div>
+
+  <section aria-labelledby="route-heading">
+    <h2 id="route-heading">The trip map</h2>
+    <div class="view-controls trip-views" aria-label="Map regions">
+      <button type="button" data-view="all" aria-pressed="true">Whole trip</button>
+      <button type="button" data-view="japan" aria-pressed="false">Japan</button>
+      <button type="button" data-view="hongkong" aria-pressed="false">Hong Kong</button>
+      <button type="button" data-view="osaka" aria-pressed="false">Osaka Day 1</button>
+      <button type="button" data-view="osakaAirport" aria-pressed="false">Osaka airport transfer</button>
+      <button type="button" data-view="kumano" aria-pressed="false">Kumano overview</button>
+      <button type="button" data-view="luggage" aria-pressed="false">Luggage drop-off &amp; pickup</button>
+      <button type="button" data-view="alpine" aria-pressed="false">Alpine Route</button>
+      <button type="button" data-view="tokyo" aria-pressed="false">Tokyo</button>
+      <button type="button" data-view="fuji" aria-pressed="false">Fuji flowers</button>
+    </div>
+    <nav class="view-controls region-day-views" data-hongkong-views aria-label="Hong Kong day maps" hidden>
+      <button type="button" data-view="hongkong1" aria-pressed="false">May 8 &middot; Sha Tin</button>
+      <button type="button" data-view="hongkong2" aria-pressed="false">May 9 &middot; Central</button>
+      <button type="button" data-view="hongkong3" aria-pressed="false">May 10 &middot; Kowloon</button>
+      <a class="quiet-action" href="https://www.youtube.com/watch?v=hDgSm6v_rs4" target="_blank" rel="noopener noreferrer">Watch the Hong Kong food video</a>
+    </nav>
+    <nav class="view-controls region-day-views" data-kumano-views aria-label="Kumano day maps" hidden>
+      <button type="button" data-view="kumano1" aria-pressed="false">Day 1 · Hongu</button>
+      <button type="button" data-view="kumano2" aria-pressed="false">Day 2 · Koguchi</button>
+      <button type="button" data-view="kumano3" aria-pressed="false">Day 3 · Nachi</button>
+      <a class="quiet-action" href="lessons/0002-kumano-sights-first.html">See the full Kumano trail</a>
+    </nav>
+    <div class="trip-map-shell">
+      <p class="day-map-description caption" data-map-description hidden></p>
+      <div id="trip-map" aria-label="Interactive map of the Hong Kong and Japan trip"></div>
+      <p class="map-error" role="status" data-map-error hidden></p>
+      <div class="trip-legend" aria-label="Map legend">
+        <span><i class="route-key flight" aria-hidden="true"></i>Flight</span>
+        <span><i class="route-key rail" aria-hidden="true"></i>Train / bus / taxi</span>
+        <span><i class="route-key walk" aria-hidden="true"></i>Walk</span>
+        <span><i class="route-key conditional" aria-hidden="true"></i>Conditional / fallback</span>
+        <span><i class="stop-key" aria-hidden="true"></i>Overnight area</span>
+        <span class="food-legend"><i class="map-dot food" aria-hidden="true">F</i>Food option</span>
+        <span class="food-legend"><i class="map-dot food featured" aria-hidden="true">F</i>Lan Fong Yuen</span>
+      </div>
+    </div>
+    <p class="caption map-disclaimer">Numbered pins show the visit order in each day view. Lines show connections, not trails or navigation tracks. Overnight pins show areas, not booked hotels.</p>
+    <ol class="trip-spine" aria-label="Overnight sequence" data-trip-spine></ol>
+    <details class="stop-directory">
+      <summary>All mapped stops</summary>
+      <div data-stop-directory></div>
+    </details>
+  </section>
+
+  <section id="day-plan" class="plan-section" aria-labelledby="plan-heading">
+    <div class="plan-heading">
+      <h2 id="plan-heading">Day by day</h2>
+      <p class="caption">Restaurant links copy with the table. Find reservations underneath. Times and hours are provisional; sit-down meals take priority except where the flight, trail or transfer makes one impractical.</p>
+    </div>
+    <nav class="day-picker" aria-label="Choose itinerary day" data-day-picker></nav>
+    <div class="day-layout">
+      <article class="selected-day" aria-labelledby="day-title" data-day-panel></article>
+      <aside class="trip-edit" aria-labelledby="osaka-heading">
+        <h2 id="osaka-heading">Osaka follows these reels</h2>
+        <ul class="reel-list">
+          <li><a href="https://www.instagram.com/reel/Df_yemxhslm/" target="_blank" rel="noopener noreferrer">Baby-octopus takoyaki at Odoridako, Dotonbori</a><br><span class="caption">japan.food.map · 98.6K likes</span></li>
+          <li><a href="https://www.instagram.com/reel/CvMsbCqtN9n/" target="_blank" rel="noopener noreferrer">Street food, Shinsekai, Dotonbori at night</a><br><span class="caption">benrich__ · 17.8K likes</span></li>
+          <li><a href="https://www.instagram.com/reel/Da20wAUBVoE/" target="_blank" rel="noopener noreferrer">The lantern alley and moss temple, Hozenji</a><br><span class="caption">joeykaotyk · 17.6K likes</span></li>
+          <li><a href="https://www.instagram.com/reel/CxseSMXSzcB/" target="_blank" rel="noopener noreferrer">A day in Osaka: Shinsekai, Amerikamura thrift shops, LiLo coffee</a><br><span class="caption">2boredfish · 6K likes</span></li>
+          <li><a href="https://www.instagram.com/reel/Da_FcmBslTE/" target="_blank" rel="noopener noreferrer">Flea Market BB vintage shop, Amerikamura</a><br><span class="caption">shaylin.collabs · 5.1K likes</span></li>
+          <li><a href="https://www.instagram.com/reel/DN_76d4ErwY/" target="_blank" rel="noopener noreferrer">Dotonbori food list: Wanaka, Daruma, Chibo</a><br><span class="caption">amanda.exploring · 4.7K likes</span></li>
+        </ul>
+        <p class="caption">Like counts read on Instagram on 24 Nov 2026.</p>
+        <button type="button" class="quiet-action" data-day="may11">Show May 11</button>
+      </aside>
+    </div>
+  </section>
+
+  <details class="all-plan">
+    <summary>Show the full plan together: Hong Kong, then Japan</summary>
+    <div data-all-days></div>
+  </details>
+
+  <section id="alps-photos" class="alps-photos" aria-labelledby="alps-photo-heading">
+    <h2 id="alps-photo-heading">Japanese Alps: beyond the snow wall</h2>
+    <p><strong>Keep Sunday, May 16 for the snow wall and the west-to-east crossing.</strong> This is a scenic transport day, not another hike. The operator budgets <a href="https://www.alpen-route.com/en/how-to-enjoy/sightseeing/from-toyama/">7&ndash;8 hours from Toyama to Ogizawa</a>, with about 2&ndash;3 hours at stops. Getting to Tokyo takes longer.</p>
+    <p><strong>What you actually do after the wall:</strong> Grab lunch at the summit station (Murodo), take the tunnel bus, step outside at Daikanbo if visibility is good, ride the ropeway and a cable car down, walk across Kurobe Dam, then take the electric bus to Ogizawa. The ropeway and dam are the two stops I'd prioritize. The short snow tunnel is a bonus if open.</p>
+    <p><strong>Where Kanazawa fits:</strong> Your Saturday train from Tsuruga passes through Kanazawa before Toyama. A proper visit would need another day or a swap. With the snow wall and Fuji both priorities, keep going to Toyama this time.</p>
+    <p><strong>Start here:</strong> <a href="https://www.instagram.com/reel/DZpF5qUS_Ph/">Alpine Route Reel from May 17, 2026</a>, one day later in the season than our planned crossing. Every Reel in this section is from a visit the creator dated to May, not just a post uploaded in May.</p>
+    <div class="alps-crossing">
+      <article>
+        <h3>Snow tunnel &middot; Daikanbo</h3>
+        <p>A short walk through the snow at the ropeway transfer, separate from the main snow wall. Check whether it opens for your date.</p>
+        <p class="caption"><a href="https://www.alpen-route.com/en/how-to-enjoy/sightseeing/from-toyama/">See the operator's snow tunnel photo</a></p>
+      </article>
+      <article>
+        <h3>Ropeway across the valley</h3>
+        <p>Seven minutes from Daikanbo to Kurobedaira. <a href="https://www.instagram.com/reel/DYmgSZoyIo3/">May 2026 crossing Reel: snowy Murodo to Kurobe Dam</a>.</p>
+      </article>
+      <article>
+        <h3>Reservoir views &middot; Kurobe Dam</h3>
+        <p>Walk across the dam. <a href="https://www.instagram.com/reel/DKlfA0pyGds/">Watch Kurobe Dam on May 8, 2025</a>. The summer water release isn't a May attraction.</p>
+      </article>
+    </div>
+    <p class="caption">Expect snow around Murodo rather than an open-water reflection at Mikurigaike Pond. Check 2027 openings and onward buses.</p>
+
+    <h3 class="alps-extra-heading">If the dates leave room for an extra day</h3>
+    <p><strong>After Fuji, my next pick would be Kanazawa for food and culture.</strong> Choose Kamikochi instead for a valley walk. Neither is included in the current itinerary.</p>
+    <div class="alps-extras">
+      <article>
+        <div><h4>Seafood, gardens and old streets &middot; Kanazawa</h4>
+          <p>Omicho Market, Kenrokuen Garden and Higashi Chaya. Easiest extra day before the crossing; sleep in Toyama afterward.</p>
+          <p class="caption"><a href="https://www.instagram.com/reel/DekCEhcyf5u/">Kenrokuen Garden Reel &middot; May 2026</a> &middot; Photo: <a href="https://visitkanazawa.jp/en/">Visit Kanazawa</a></p></div>
+      </article>
+      <article>
+        <div><h4>Clear river and snowy peaks &middot; Kamikochi</h4>
+          <p>Taisho Pond to Kappa Bridge is an easy valley walk. Give it a day after the crossing and base in Matsumoto.</p>
+          <p class="caption"><a href="https://www.instagram.com/reel/DZabEdZhjJv/">Kamikochi Reel &middot; May 2026</a> &middot; Photo: <a href="https://www.kamikochi.org/thingstodo/walking">Kamikochi Resort Hotel Association</a></p></div>
+      </article>
+      <article>
+        <div><h4>Thatched-roof village &middot; Shirakawa-go</h4>
+          <p>Tour a farmhouse and walk up to the lookout. Worth seeing without snow, but choose it instead of Kanazawa rather than trying to do both in one day.</p>
+          <p class="caption"><a href="https://www.instagram.com/reel/DJy6AaqSEzh/">Village Reel &middot; May 18, 2025</a> &middot; Photo: <a href="https://shirakawa-go.gr.jp/en/highlights/">Shirakawa-go Tourism Association</a></p></div>
+      </article>
+      <article>
+        <div><h4>Old merchant streets and Hida beef &middot; Takayama</h4>
+          <p>Best as an overnight. With more time, pair it with a hot-spring soak and the <a href="https://shinhotaka-ropeway.jp/en/">Shinhotaka Ropeway</a>.</p>
+          <p class="caption"><a href="https://www.instagram.com/reel/DItcpTCtLoe/">Takayama Reel &middot; May 2024</a> &middot; Photo: <a href="https://www.hida.jp/english/touristattractions/takayamacity/historyandculture/4000153.html">Hida Takayama Tourism</a></p></div>
+      </article>
+    </div>
+    <p class="caption">The official photo links may show other seasons. For May conditions, watch the dated Reels.</p>
+  </section>
+
+  <section class="sources-section" aria-labelledby="source-heading">
+    <h2 id="source-heading">Sources &amp; booking checks</h2>
+    <p class="caption">This guide keeps the May 8&ndash;17 plan and shows May 18 as a proposed extension. It does not make bookings.</p>
+    <ul class="trip-sources">
+      <li><a href="https://mybooking.hkexpress.com/en-HK/flight-booking/select?SearchType=oneWay&amp;Adults=3&amp;Children=0&amp;Infants=0&amp;OriginStation=HKG&amp;DestinationStation=KIX&amp;DepartureDate=2027-05-11&amp;currency=HKD" target="_blank" rel="noopener noreferrer">May 11 flight: HK Express UO810, 08:00 HKT to 12:45 JST (not booked)</a></li>
+      <li><a href="https://osaka-info.jp/en/spot/dotonbori/" target="_blank" rel="noopener noreferrer">Osaka tourism: Dotonbori</a> &middot; <a href="https://osaka-info.jp/en/spot/hozenji-yokocho/" target="_blank" rel="noopener noreferrer">Hozenji alley</a> &middot; <a href="https://www.tsutenkaku.co.jp/tour/tower-slider.html" target="_blank" rel="noopener noreferrer">Tower Slider eligibility and current hours</a></li>
+      <li><a href="https://www.tb-kumano.jp/en/transport/bus/" target="_blank" rel="noopener noreferrer">Kumano bus network</a> &middot; <a href="https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/kogumotori-goe/" target="_blank" rel="noopener noreferrer">Mountain-lookout hike</a> &middot; <a href="https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/ogumotori-goe/" target="_blank" rel="noopener noreferrer">Full Nachi crossing</a></li>
+      <li><a href="https://www2.tb-kumano.jp/en/transport/pdf/Tanabe-Hongu-Hosshinmon-oji-bus.pdf" target="_blank" rel="noopener noreferrer">Trailhead bus timetable</a> &middot; <a href="https://www2.tb-kumano.jp/en/transport/pdf/Nachi-Kii-Katsuura-bus.pdf" target="_blank" rel="noopener noreferrer">Nachi bus timetable</a> &middot; <a href="https://jr-group.jp/kuroshio-timetable/" target="_blank" rel="noopener noreferrer">Kuroshio trains</a> &middot; <a href="https://jr-group.jp/nanki-timetable/" target="_blank" rel="noopener noreferrer">Nanki trains</a></li>
+      <li><a href="https://alpen-route.com/en/how-to-enjoy/sightseeing/from-toyama/" target="_blank" rel="noopener noreferrer">Official Alpine Route</a> &middot; <a href="lessons/0002-kumano-sights-first.html#stays">Kumano hotels by night</a> &middot; <a href="lessons/0002-kumano-sights-first.html#luggage">Kumano luggage transfer</a></li>
+    </ul>
+    <p class="caption">Nothing booked. Reconfirm May 2027 flights, train/bus connections, trail openings, meals and admission hours. The final Kumano stage is 7&ndash;9 hours hiking before sightseeing; the Koguchi stay still has an unresolved three-raised-bed requirement. No onward flight from Tokyo is assumed.</p>
+  </section>
+</main>
+</body>
+</html>
