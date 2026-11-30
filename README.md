@@ -1,8 +1,8 @@
 # Hong Kong and Japan trip guide
 
-This is a standalone snapshot of the itinerary and Kumano trail guide. It does
-not sync to TREK. Official photos remain on their source sites rather than being
-copied into this public snapshot.
+This is a standalone snapshot of the itinerary and its lessons. It does not
+sync to TREK. Official photos stay on their source sites; the Alpine lesson
+includes freely licensed photos with dates, credits and licence links.
 
 ## Publish
 
@@ -25,6 +25,10 @@ transfer (`?map=toyamaTransfer`), the May 17 Alpine crossing (`?map=alpine`)
 and the onward connections to Tokyo (`?map=alpineOnward`). Select a ride
 in the sequence to zoom to its stops. The rail times illustrate a reference
 timetable; they are not confirmed May 2027 departures.
+
+The [Alpine photo lesson](https://riescheung.github.io/hk-japan-trip-2027/#alps-photos)
+shows the sights in crossing order, with May footage and off-route detours
+separated from the same-day plan.
 
 ## Preview
 

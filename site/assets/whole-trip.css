@@ -36,6 +36,7 @@
 .ride-total { margin-bottom: 6px; font-size: 14px; }
 .ride-total strong { font-size: 16px; }
 .ride-caveat { margin-bottom: 10px; }
+.ride-photos { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
 .ride-instruction { margin-bottom: 3px; }
 .ride-steps { padding: 0; margin: 0; list-style: none; }
 .ride-steps li { border-top: 1px solid var(--edge); }
@@ -141,21 +142,36 @@ summary { cursor: pointer; }
 .full-day { margin-block: 30px; break-inside: avoid; }
 .full-day .timeline li { padding-block: 6px; }
 .alps-photos { margin-block-start: 42px; padding-block-start: 22px; border-block-start: 1px solid var(--edge); scroll-margin-top: 16px; }
-.alps-photos > p { max-width: 78ch; }
-.alps-crossing { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 20px; margin-block: 18px 12px; }
-.alps-photos article { min-width: 0; }
-.alps-photos article > a { display: block; }
-.alps-photos img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--wash); }
-.alps-crossing img { aspect-ratio: 16 / 10; object-fit: cover; }
-.alps-crossing h3 { margin-block: 10px 4px; }
+.alps-hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 24px 42px; }
+.alps-hero h2 { font-size: clamp(29px, 3.7vw, 49px); margin-block-end: 9px; }
+.alps-date { color: var(--muted); font-size: 14px; }
+.alps-lead { font-size: 18px; }
+.alps-links, .alps-index { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.alps-links a, .alps-index a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+.alps-links a { font-weight: 650; }
+.alps-index { margin-block: 26px 0; padding-inline: 14px; background: var(--wash); border-radius: 6px; }
+.alps-photos figure { margin: 0; min-width: 0; }
+.alps-photos figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--sea); }
+.alps-photos figcaption { margin-block-start: 6px; color: var(--muted); font-size: 13px; }
+.alps-stage { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; gap: 14px 42px; padding-block: 24px; border-block-end: 1px solid var(--edge); scroll-margin-block-start: 16px; }
+.alps-stage h3, .alps-may-notes h3, .alps-extra-heading { font: 500 23px/1.25 Georgia, "Times New Roman", serif; text-wrap: balance; }
+.alps-stage ul { margin: 0; padding-inline-start: 19px; }
+.alps-stage li { margin-block-end: 8px; }
+.alps-stage li:last-child { margin-block-end: 0; }
+.alps-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.alps-gallery figure img { aspect-ratio: 4 / 3; object-fit: cover; }
+.alps-gallery-single { grid-template-columns: minmax(0, 340px); }
+.alps-gallery-single figure img { aspect-ratio: 4 / 3; object-position: 50% 22%; }
+.alps-may-notes { margin-block-start: 24px; padding: 16px; background: var(--wash); border-radius: 6px; }
+.alps-may-notes ul { padding-inline-start: 19px; margin-block: 0 12px; }
+.alps-may-notes li { margin-block-end: 5px; }
+.alps-may-notes p:last-child { margin: 0; }
 .alps-photos article p { margin-block: 0 6px; font-size: 14px; }
-.alps-photos article .caption { font-size: 13px; }
+.alps-photos article p.caption { font-size: 13px; }
 .alps-extra-heading { margin-block: 26px 6px; }
 .alps-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr)); gap: 18px 28px; margin-block: 16px 12px; }
 .alps-extras article { padding-block-start: 12px; border-block-start: 1px solid var(--edge); }
 .alps-extras h4 { margin-block: 0 5px; }
-.alps-extras img { aspect-ratio: 4 / 3; object-fit: cover; }
-.alps-extras img[src$="alps-shirakawa.webp"] { aspect-ratio: auto; }
 .sources-section { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--edge); }
 .trip-sources { padding-inline-start: 20px; font-size: 14px; }
 .trip-sources li { margin-bottom: 10px; }
@@ -182,6 +198,8 @@ summary { cursor: pointer; }
 .leaflet-control-attribution { font-size: 10px; }
 @media (max-width: 960px) {
   .trip-toolbar, .plan-heading { display: block; }
+  .alps-hero, .alps-stage { grid-template-columns: minmax(0, 1fr); }
+  .alps-hero figure { max-width: 680px; }
   .copy-actions { margin-top: 12px; }
   .day-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .trip-edit { padding-top: 24px; border-top: 1px solid var(--edge); }
@@ -189,6 +207,7 @@ summary { cursor: pointer; }
 }
 @media (max-width: 600px) {
   .route-choice nav { grid-template-columns: minmax(0, 1fr); }
+  .alps-gallery { grid-template-columns: minmax(0, 1fr); }
   #trip-map { height: 390px; }
   .travel-views:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   [data-alternate-maps]:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -717,6 +717,7 @@
         <button type="button" class="primary-action" data-copy-table="rows">Copy time + activities</button>
         <button type="button" class="quiet-action" data-copy-table="full">Copy table + bookings</button>
         <button type="button" class="quiet-action" data-return="${day.area}">${travelViews[day.area] ? "Show rides on map" : skipAlps && id === "may17" ? "Show option maps" : "Show area map"}</button>
+        ${day.area === "alpine" ? '<a class="quiet-action" href="#alps-photos">See Alpine sights &amp; photos</a>' : ""}
       </div>
       <p class="caption day-copy-status" role="status" data-table-status></p>
       ${dayTable(day)}
@@ -771,6 +772,7 @@
     if (!view.rides) return;
     rideGuide.innerHTML = `<h3 id="ride-heading">Ride by ride</h3>
       <p class="ride-total"><strong>${esc(view.total)}</strong><br>${esc(view.breakdown)}</p>
+      ${view === travelViews.alpine ? '<p class="ride-photos"><a href="#alps-photos">See what each stop looks like</a></p>' : ""}
       <p class="caption ride-caveat">${esc(view.caveat)}</p>
       ${map ? '<p class="caption ride-instruction">Select a leg to zoom to its stops. Select the route tab again to reset.</p>' : ""}
       <ol class="ride-steps">${view.rides.map((ride, i) => `<li>
