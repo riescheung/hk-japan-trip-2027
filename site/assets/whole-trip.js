@@ -72,12 +72,17 @@
   const jrWest = "https://www.westjr.co.jp/global/en/ticket/overview/";
   const nankiTimetable = "https://jr-group.jp/nanki-timetable/";
   const toyamaTimetable = "https://jr-group.jp/shirasagi-timetable/";
+  const nozomiInfo = "https://www.japan-guide.com/e/e3302.html";
+  const smartEx = "https://smart-ex.jp/en/";
   const alpineTransport = "https://www.alpen-route.com/en/transportation/";
   const alpineCourse = "https://www.alpen-route.com/en/how-to-enjoy/sightseeing/from-toyama/";
   const hokuriku = "https://www.jreast.co.jp/en/multi/routemaps/hokurikushinkansen.html";
   const sumo = "https://sumo.or.jp/EnTicket/year_schedule";
   const fujiResort = "https://www.fujimotosuko-resort.jp/en/";
   const fujiBus = "https://bus.fujikyu.co.jp/en/lp/shinjuku-kawaguchiko/";
+  const lakeGuide = "https://www.japan-guide.com/e/e6906.html";
+  const harajukuGuide = "https://www.gotokyo.org/en/destinations/western-tokyo/harajuku/index.html";
+  const kamakuraGuide = "https://www.japan-guide.com/e/e3115.html";
   const ogizawaBus = "https://visit-nagano.alpico.co.jp/timetable/omachi-ogizawa-nagano";
   const trailheadBus = "https://www2.tb-kumano.jp/en/transport/pdf/Tanabe-Hongu-Hosshinmon-oji-bus.pdf";
   const osakaFlight = "https://mybooking.hkexpress.com/en-HK/flight-booking/select?SearchType=oneWay&Adults=3&Children=0&Infants=0&OriginStation=HKG&DestinationStation=KIX&DepartureDate=2027-05-12&currency=HKD";
@@ -87,7 +92,10 @@
     shirasagi: { window: "13:48\u201315:26", duration: "1 h 38 min" },
     tsurugi: { window: "15:41\u201317:03", duration: "1 h 22 min" }
   };
-  const days = [
+  const params = new URLSearchParams(location.search);
+  const skipAlps = params.get("route") === "skip-alps";
+  const fujiDay = skipAlps ? "may17" : "may19";
+  const originalDays = [
     {
       id: "may09", date: "Sun, May 9", short: "9 May", country: "Hong Kong", title: "Arrive in Hong Kong", tab: "Sha Tin", area: "hongkong1", sleep: "Sha Tin",
       items: [
@@ -306,6 +314,45 @@
     }
   ];
 
+  const alternateDays = {
+    may16: {
+      title: "Kii-Katsuura straight to Tokyo", tab: "Train to Tokyo", area: "directTokyo", sleep: "Tokyo (Shinjuku)",
+      items: [
+        linkedRow("07:00\u201308:00", "Sit-down breakfast at Kamenoi.", "Kamenoi dining", coastDining),
+        linkedRow("Around 08:30", "Take your suitcases and walk about 10 minutes to JR Kii-Katsuura Station.", "Hotel access", coastAccess),
+        linkedRow(toyamaSample.nanki.window, `Sample train: Nanki limited express to Nagoya (${toyamaSample.nanki.duration}). These are reference times, not confirmed May 2027 departures.`, "Nanki reference timetable", nankiTimetable),
+        linkedRow("Midday", "Change trains at Nagoya. Allow 45\u201360 minutes for lunch and the platform change. Try Yabaton miso pork cutlet if the line is short; grab an ekiben if it isn't.", "Yabaton, Nagoya Station ESCA", "https://japantravel.navitime.com/en/area/jp/spot/02301-4500225/"),
+        linkedRow("Early afternoon", "Nozomi Shinkansen from Nagoya to Tokyo Station (about 1 h 40 min). Aim to arrive around 15:00\u201315:30.", "Nagoya to Tokyo travel times", nozomiInfo),
+        row("Mid-afternoon", "JR Chuo Rapid to Shinjuku (about 15 min), then check in. Allow around 7 hours from Kamenoi to your Tokyo hotel."),
+        row("Evening", "Easy dinner near the hotel and a short Shinjuku walk if you have energy.")
+      ],
+      bookings: [
+        task("Book", "Reserve the Nanki to Nagoya after confirming the May 2027 timetable.", "JR West train booking", jrWest),
+        task("Book", "Reserve the Nozomi to Tokyo with a lunch buffer in Nagoya. Check the oversized-baggage rules for your suitcases.", "SmartEX", smartEx),
+        task("Book", "Stay near Shinjuku Station from May 16. Match checkout to your onward flight. No night in Toyama is needed.", "Suggested Shinjuku hotel", tokyoHotel)
+      ]
+    },
+    may17: {
+      title: "Fuji if clear, Tokyo or Kamakura otherwise", tab: "Fuji or Tokyo", tabDetail: "Pick one", area: "fuji", sleep: "Tokyo (same hotel)",
+      items: [
+        linkedRow("Fuji: morning", "If Fuji is visible, take the direct bus from Busta Shinjuku to Kawaguchiko (about 1 h 45 min each way, traffic permitting).", "Fujikyu highway bus", fujiBus),
+        linkedRow("Fuji: late morning", "Take the Red Line bus to Oishi Park for a short lakeside walk and Fuji views. Swap this for the Motosuko pink flower fields only if the festival is open and bloom reports are good.", "Lake Kawaguchiko and Oishi Park", lakeGuide),
+        linkedRow("Fuji: lunch", "Sit down for hoto noodles near Kawaguchiko Station. Leave time for the return bus to Shinjuku.", "Houtou Fudou, Kawaguchiko Station branch", "https://www.houtou-fudou.jp/english.html"),
+        linkedRow("Tokyo backup", "If Fuji is cloudy or you're tired, start at Meiji Shrine, have lunch in Omotesando, then browse Cat Street on the way to Shibuya Crossing.", "GO TOKYO: Harajuku and Omotesando", harajukuGuide),
+        linkedRow("Kamakura option", "If you'd rather see the coast, take a Zushi-bound JR train from Shinjuku (about 1 hour) and the Enoden to Hase. Visit the Great Buddha and Hasedera, then have lunch nearby.", "Kamakura transport and sights", kamakuraGuide),
+        row("Evening", "Return to the same Tokyo hotel. May 18 stays reserved for Asakusa and sumo.")
+      ],
+      note: "Pick one plan, not all three. Keep the Tokyo backup flexible, and skip the extra flower shuttle if the festival is closed or past peak.",
+      bookings: [
+        task("For Fuji", "Check visibility and the bus change policy. Reserve round-trip seats for three and allow a traffic buffer.", "Fujikyu highway bus", fujiBus),
+        task("Optional", "Check the May 2027 festival dates, live blooms and the last shuttle back to Kawaguchiko before choosing the flower fields.", "Official Shibazakura festival", fujiResort)
+      ]
+    }
+  };
+  const days = skipAlps
+    ? originalDays.filter(day => day.id !== "may19").map(day => ({ ...day, ...alternateDays[day.id] }))
+    : originalDays;
+
   const points = {
     hk: { name: "Hong Kong / Sha Tin base", xy: [22.381, 114.188], day: "may09", type: "stay", label: "Hong Kong", region: "hongkong", detail: "May 9-12: three nights. Hotel not selected." },
     hkg: { name: "Hong Kong airport (HKG)", xy: [22.308, 113.918], day: "may12", type: "stop", region: "hongkong", detail: "May 12: HK Express UO898 departs at 11:20 local time. Not booked." },
@@ -336,9 +383,9 @@
     katsuura: { name: "Kii-Katsuura Station / coast overnight area", xy: [33.62815, 135.94142], day: "may15", type: "stay", region: "kumano", detail: "Kamenoi is a 10-minute walk away. Start the May 16 rail journey here." },
     bagDrop: { name: "May 12 drop-off: Yamato at Kansai Airport", xy: [34.43576, 135.24527], day: "may12", type: "stop", region: "luggage", detail: "Terminal 1, 1F north, before security. No courier reservation needed. Ask for delivery on May 14 if Kamenoi approves holding the prepaid bags.", source: airportBags },
     bagPickup: { name: "May 15 pickup: Kamenoi Hotel Nachi Katsuura Kumano Kodo", xy: [33.63357, 135.94310], day: "may15", type: "stop", region: "luggage", detail: "Pick up at reception after Nachi Falls if arranged. 216-19 Katsuura, Nachikatsuura, Wakayama 649-5334. The hotel accepts advance luggage; confirm the date and label each bag with your booking name and check-in date.", source: "https://kamenoi-hotels.com/en/nachikatsuura/faq/" },
-    nagoya: { name: "Nagoya Station", xy: [35.1709, 136.8815], day: "may16", type: "stop", region: "toyamaTransfer", detail: "Lunch and change from the Nanki to the Shirasagi. No sightseeing stop." },
+    nagoya: { name: "Nagoya Station", xy: [35.1709, 136.8815], day: "may16", type: "stop", region: skipAlps ? "directTokyo" : "toyamaTransfer", detail: `Lunch and change from the Nanki to the ${skipAlps ? "Nozomi for Tokyo" : "Shirasagi for Tsuruga"}. No sightseeing stop.` },
     tsuruga: { name: "Tsuruga Station", xy: [35.645, 136.076], day: "may16", type: "stop", region: "toyamaTransfer", detail: "Change from the Shirasagi to the Tsurugi Shinkansen. No overnight." },
-    kanazawa: { name: "Kanazawa: pass through on the way to Toyama", xy: [36.578, 136.648], day: "may16", type: "optional", region: "japan", detail: "Kanazawa is about 20 minutes west of Toyama by bullet train. No sightseeing stop is planned.", source: "https://visitkanazawa.jp/en/" },
+    kanazawa: { name: "Kanazawa: pass through on the way to Toyama", xy: [36.578, 136.648], day: "may16", type: "optional", region: "toyamaTransfer", detail: "Kanazawa is about 20 minutes west of Toyama by bullet train. No sightseeing stop is planned.", source: "https://visitkanazawa.jp/en/" },
     toyama: { name: "JR Toyama Station", xy: [36.701, 137.213], day: "may16", type: "stay", label: "Toyama / Alpine", region: "toyamaTransfer", detail: "End of the May 16 train day. Sleep near the station. The May 17 train leaves from Dentetsu Toyama next door." },
     toyamaExcel: { name: "Toyama Excel Hotel Tokyu", xy: [36.69967, 137.21256], day: "may16", type: "optional", region: "toyamaTransfer", detail: "Suggested May 16 hotel, a 3-minute walk from JR Toyama Station.", source: toyamaHotel },
     dentetsuToyama: { name: "Dentetsu Toyama Station", xy: [36.70081, 137.21400], day: "may17", type: "stop", region: "alpine", detail: "Start at this local railway station next to JR Toyama. Don't board a Shinkansen." },
@@ -351,18 +398,53 @@
     dam: { name: "Kurobe Dam / bus terminal", xy: [36.567, 137.663], day: "may17", type: "stop", region: "alpine", detail: "Cross the dam, see the lake and take the Kanden Tunnel Electric Bus." },
     ogizawa: { name: "Ogizawa Station", xy: [36.559, 137.760], day: "may17", type: "stop", region: "alpine", detail: "End of the Alpine Route. The bus to Nagano is a separate ride." },
     nagano: { name: "Nagano Station", xy: [36.6433, 138.1886], day: "may17", type: "conditional", region: "alpineOnward", detail: "Change from the bus to the Shinkansen. Sleep here if you get in too late for Tokyo." },
-    tokyo: { name: "Tokyo: conditional May 17 arrival", xy: [35.6812, 139.7671], day: "may18", type: "conditional", label: "Tokyo", region: "tokyo", detail: "May 17 overnight only if connections work; May 18 Tokyo activities planned. Hotel/onward travel TBC." },
+    tokyo: { name: "Tokyo Station", xy: [35.6812, 139.7671], day: skipAlps ? "may16" : "may18", type: skipAlps ? "stop" : "conditional", label: "Tokyo", region: skipAlps ? "directTokyo" : "tokyo", detail: skipAlps ? "Arrive May 16 on the Nozomi from Nagoya. Take the JR Chuo Rapid to Shinjuku for the hotel." : "May 17 overnight only if connections work; May 18 Tokyo activities planned. Hotel/onward travel TBC." },
     asakusa: { name: "Asakusa: experience / Senso-ji", xy: [35.7148, 139.7967], day: "may18", type: "stop", region: "tokyo" },
     kappabashi: { name: "Kappabashi food-replica / kitchenware choices", xy: [35.7145, 139.7882], day: "may18", type: "optional", region: "tokyo" },
     akihabara: { name: "Optional Akihabara gaming shops", xy: [35.6984, 139.7731], day: "may18", type: "optional", region: "tokyo" },
     ryogoku: { name: "Live sumo: Ryogoku Kokugikan", xy: [35.6969, 139.7936], day: "may18", type: "stop", region: "tokyo", source: sumo },
-    shinjuku: { name: "Shinjuku: highway bus terminal", xy: [35.6888, 139.7007], day: "may19", type: "stop", region: "fuji", source: fujiBus },
-    shinjukuRail: { name: "JR Shinjuku Station", xy: [35.6908, 139.7005], day: "may17", type: "stay", region: "alpineOnward", detail: "Planned hotel area for May 17 onward if the connections work.", source: tokyoHotel, sourceLabel: "Suggested Shinjuku hotel" },
-    kawaguchiko: { name: "Kawaguchiko: transfer and lunch", xy: [35.4981, 138.7689], day: "may19", type: "stop", region: "fuji" },
-    motosuko: { name: "Pink moss flower fields: Fuji Motosuko Resort", xy: [35.44225, 138.60296], day: "may19", type: "stop", region: "fuji", source: fujiResort },
+    shinjuku: { name: "Busta Shinjuku: Fuji highway bus", xy: [35.6888, 139.7007], day: fujiDay, type: "stop", region: "fuji", source: fujiBus },
+    shinjukuRail: { name: "JR Shinjuku Station", xy: [35.6908, 139.7005], day: skipAlps ? "may16" : "may17", type: "stay", label: "Tokyo", region: skipAlps ? "directTokyo" : "alpineOnward", detail: skipAlps ? "Suggested hotel area from May 16. Keep the same base for May 17 and sumo." : "Planned hotel area for May 17 onward if the connections work.", source: tokyoHotel, sourceLabel: "Suggested Shinjuku hotel" },
+    kawaguchiko: { name: "Kawaguchiko Station: transfer and lunch", xy: [35.4981, 138.7689], day: fujiDay, type: "stop", region: "fuji", detail: skipAlps ? "Choose the Red Line bus to Oishi Park or the flower shuttle. Return buses to Shinjuku leave here." : "Change here for the bus to Motosuko. Return here for lunch and the bus to Shinjuku." },
+    motosuko: { name: "Pink moss flower fields: Fuji Motosuko Resort", xy: [35.44225, 138.60296], day: fujiDay, type: skipAlps ? "optional" : "stop", region: "fuji", detail: "Visit only if 2027 dates, bloom reports and return shuttle times work.", source: fujiResort },
+    ...(skipAlps ? {
+      oishi: { name: "Oishi Park: north shore of Lake Kawaguchiko", xy: [35.5226, 138.7457], day: "may17", type: "stop", region: "fuji", detail: "Red Line bus from Kawaguchiko Station. Short lakeside walk with Fuji views if clear.", source: lakeGuide, sourceLabel: "Lake Kawaguchiko guide" },
+      meiji: { name: "Meiji Jingu shrine", xy: [35.6764, 139.6993], day: "may17", type: "stop", region: "westTokyo", detail: "Start here from Harajuku Station. This is the easy Tokyo backup.", source: harajukuGuide },
+      omotesando: { name: "Omotesando lunch area", xy: [35.6678, 139.7085], day: "may17", type: "stop", region: "westTokyo", detail: "Sit-down lunch. Then browse shops on Cat Street towards Shibuya." },
+      catStreet: { name: "Cat Street shops", xy: [35.6642, 139.7046], day: "may17", type: "stop", region: "westTokyo" },
+      shibuya: { name: "Shibuya Crossing", xy: [35.6595, 139.7006], day: "may17", type: "stop", region: "westTokyo", detail: "End here or get dinner before taking the train back to Shinjuku." },
+      kamakuraStation: { name: "Kamakura Station", xy: [35.3191, 139.5506], day: "may17", type: "stop", region: "kamakura", detail: "Change here from JR to the Enoden for Hase.", source: kamakuraGuide, sourceLabel: "Kamakura transport guide" },
+      hase: { name: "Hase: Great Buddha and Hasedera", xy: [35.3113, 139.5368], day: "may17", type: "stop", region: "kamakura", detail: "Get off the Enoden at Hase. Walk to the Great Buddha, Hasedera temple and lunch nearby." }
+    } : {}),
     ...Object.fromEntries(Object.entries(foodSpots).map(([id, spot]) => [id, { ...spot, type: "food" }]))
   };
-  const travelViews = {
+  const nankiRide = {
+    from: "katsuura", to: "nagoya", kind: "rail", service: "Nanki limited express", ...toyamaSample.nanki,
+    via: [[33.725, 135.992], [34.071, 136.19], [34.578, 136.527], [34.734, 136.51]]
+  };
+  const walkFromKamenoi = { from: "bagPickup", to: "katsuura", kind: "walk", service: "Walk to the station", duration: "10 min" };
+  const chuoRide = { from: "tokyo", to: "shinjukuRail", kind: "rail", service: "JR Chuo Rapid", duration: "~15 min", note: "For a hotel near Shinjuku Station." };
+  const travelViews = skipAlps ? {
+    directTokyo: {
+      bounds: [[33.57, 135.72], [35.79, 139.95]], ids: ["katsuura", "nagoya", "tokyo"], day: "may16",
+      title: "May 16 \u00b7 Kumano coast straight to Tokyo",
+      description: "After your Kamenoi night, change trains at Nagoya instead of heading to Toyama. Stay in Shinjuku from May 16.",
+      labels: { bagPickup: "Kamenoi", katsuura: "Kii-Katsuura", nagoya: "Nagoya", tokyo: "Tokyo Station", shinjukuRail: "JR Shinjuku" },
+      directions: { katsuura: "top", nagoya: "top", tokyo: "bottom" },
+      total: "About 7 h from Kamenoi to your Shinjuku hotel",
+      breakdown: "About 6\u20136.5 h to Tokyo Station with lunch in Nagoya. Add the hotel walks, the change at Tokyo and the short Shinjuku train.",
+      caveat: "Nanki times are a reference example. Check May 2027 departures before booking.",
+      sources: [["Nanki timetable reference", nankiTimetable], ["Nozomi travel times", nozomiInfo], ["Book Shinkansen on SmartEX", smartEx]],
+      rides: [
+        walkFromKamenoi,
+        { ...nankiRide, note: "Nagoya: allow 45\u201360 min for lunch and the change to the Shinkansen." },
+        { from: "nagoya", to: "tokyo", kind: "rail", service: "Nozomi Shinkansen", duration: "~1 h 40 min",
+          via: [[34.765, 137.382], [34.705, 137.734], [34.972, 138.389], [35.126, 138.911], [35.508, 139.617]],
+          note: "Aim for a 15:00\u201315:30 arrival, depending on the Nagoya connection." },
+        chuoRide
+      ]
+    }
+  } : {
     toyamaTransfer: {
       bounds: [[33.57, 135.72], [36.76, 137.39]], ids: ["katsuura", "nagoya", "tsuruga", "toyama"], day: "may16",
       title: "May 16 \u00b7 Kumano coast to Toyama",
@@ -374,10 +456,8 @@
       caveat: "Example from the October 2026 timetable, not confirmed May 2027 departures.",
       sources: [["Nanki reference", nankiTimetable], ["Shirasagi & Tsurugi reference", toyamaTimetable]],
       rides: [
-        { from: "bagPickup", to: "katsuura", kind: "walk", service: "Walk to the station", duration: "10 min" },
-        { from: "katsuura", to: "nagoya", kind: "rail", service: "Nanki limited express", ...toyamaSample.nanki,
-          via: [[33.725, 135.992], [34.071, 136.19], [34.578, 136.527], [34.734, 136.51]],
-          note: "Nagoya: 67 min for lunch and the platform change. Try Yabaton if the line is short." },
+        walkFromKamenoi,
+        { ...nankiRide, note: "Nagoya: 67 min for lunch and the platform change. Try Yabaton if the line is short." },
         { from: "nagoya", to: "tsuruga", kind: "rail", service: "Shirasagi limited express", ...toyamaSample.shirasagi,
           via: [[35.314, 136.29]], note: "Stay aboard at Maibara. This example leaves 15 min at Tsuruga to change to the Shinkansen." },
         { from: "tsuruga", to: "toyama", kind: "rail", service: "Tsurugi Shinkansen", ...toyamaSample.tsurugi,
@@ -422,13 +502,13 @@
           via: [[36.501, 137.861]], note: "Bus seats are currently first-come, first-served." },
         { from: "nagano", to: "tokyo", kind: "rail", service: "Hokuriku Shinkansen", duration: "80\u2013100 min",
           via: [[36.342, 138.635], [36.322, 139.013], [35.906, 139.624]] },
-        { from: "tokyo", to: "shinjukuRail", kind: "rail", service: "JR Chuo Rapid", duration: "~15 min", note: "For a hotel near Shinjuku Station." }
+        chuoRide
       ]
     }
   };
   const views = {
-    all: { bounds: [[21.7, 113.3], [37.2, 140.4]], ids: ["hk", "osaka", "hongu", "toyama", "tokyo"] },
-    japan: { bounds: [[33.45, 134.95], [37.05, 140.15]], ids: ["osaka", "hongu", "nagoya", "tsuruga", "kanazawa", "toyama", "murodo", "nagano", "tokyo"] },
+    all: { bounds: [[21.7, 113.3], [37.2, 140.4]], ids: skipAlps ? ["hk", "osaka", "hongu", "shinjukuRail"] : ["hk", "osaka", "hongu", "toyama", "tokyo"] },
+    japan: { bounds: [[33.45, 134.95], [37.05, 140.15]], ids: skipAlps ? ["osaka", "hongu", "katsuura", "nagoya", "shinjukuRail"] : ["osaka", "hongu", "nagoya", "tsuruga", "kanazawa", "toyama", "murodo", "nagano", "tokyo"] },
     hongkong: {
       bounds: [[22.24, 113.89], [22.42, 114.24]], ids: ["hk", "hkg", "central", "peak", "basketball", "whampoa"],
       title: "Hong Kong overview",
@@ -508,14 +588,49 @@
     },
     ...travelViews,
     tokyo: { bounds: [[35.673, 139.758], [35.729, 139.815]], ids: ["asakusa", "kappabashi", "ryogoku", "akihabara"], day: "may18", title: "Tokyo · Asakusa and Ryogoku", description: "Explore Asakusa for breakfast and lunch, watch sumo across the river in Ryogoku, then return to Asakusa for dinner." },
-    fuji: { bounds: [[35.42, 138.55], [35.73, 139.75]], ids: ["shinjuku", "kawaguchiko", "motosuko"], day: "may19", title: "Mt. Fuji flower fields · proposed May 19", description: "Highway bus from Shinjuku to Kawaguchiko, then local bus to the flower festival near Lake Motosuko. Return the same way." }
+    fuji: skipAlps ? {
+      bounds: [[35.42, 138.55], [35.73, 139.75]], ids: ["shinjuku", "kawaguchiko", "oishi", "motosuko"], day: "may17",
+      title: "May 17 \u00b7 Fuji if clear",
+      description: "About 1 h 45 min each way by highway bus from Shinjuku to Kawaguchiko. Choose the lakeside at Oishi Park or swap it for the pink flower fields if the festival is open and the flowers are in bloom.",
+      labels: { shinjuku: "Busta Shinjuku", kawaguchiko: "Kawaguchiko", oishi: "Oishi Park", motosuko: "Pink flowers (optional)" },
+      directions: { shinjuku: "top", kawaguchiko: "right", oishi: "left", motosuko: "bottom" }, marks: { motosuko: "?" }
+    } : {
+      bounds: [[35.42, 138.55], [35.73, 139.75]], ids: ["shinjuku", "kawaguchiko", "motosuko"], day: "may19",
+      title: "Mt. Fuji flower fields \u00b7 proposed May 19",
+      description: "Highway bus from Shinjuku to Kawaguchiko, then local bus to the flower festival near Lake Motosuko. Return the same way."
+    },
+    ...(skipAlps ? {
+      westTokyo: {
+        bounds: [[35.654, 139.693], [35.681, 139.715]], ids: ["meiji", "omotesando", "catStreet", "shibuya"], day: "may17",
+        title: "May 17 \u00b7 Easy Tokyo backup",
+        description: "Take the JR train from Shinjuku to Harajuku. Walk from Meiji Shrine via lunch in Omotesando and Cat Street shops to Shibuya Crossing.",
+        labels: { meiji: "Meiji Shrine", omotesando: "Omotesando", catStreet: "Cat Street", shibuya: "Shibuya Crossing" },
+        directions: { meiji: "top", omotesando: "top", catStreet: "left", shibuya: "bottom" }
+      },
+      kamakura: {
+        bounds: [[35.288, 139.48], [35.727, 139.758]], ids: ["shinjukuRail", "kamakuraStation", "hase"], day: "may17",
+        title: "May 17 \u00b7 Kamakura coast and temples",
+        description: "Take a Zushi-bound JR train from Shinjuku to Kamakura (about 1 hour), then the Enoden to Hase. Walk to the Great Buddha and Hasedera, have lunch and return to Shinjuku.",
+        labels: { shinjukuRail: "JR Shinjuku", kamakuraStation: "Kamakura Station", hase: "Hase sights" },
+        directions: { shinjukuRail: "top", kamakuraStation: "right", hase: "left" }
+      }
+    } : {})
   };
   const path = (...ids) => ids.map(id => points[id].xy);
   const travelLegs = Object.entries(travelViews).flatMap(([region, view]) => view.rides.map((ride, index) => ({
     ...ride, index, day: view.day, regions: [region], coords: [points[ride.from].xy, ...(ride.via || []), points[ride.to].xy]
   })));
   const legs = [
-    { day: "may19", kind: "conditional", regions: ["fuji"], coords: path("shinjuku", "kawaguchiko", "motosuko"), title: "Proposed Mt. Fuji day trip: reserved highway bus plus local bus. Schematic connection only." },
+    ...(skipAlps ? [
+      { day: "may17", kind: "rail", regions: ["fuji"], coords: path("shinjuku", "kawaguchiko"), title: "Fujikyu highway bus: about 1 h 45 min each way, traffic permitting." },
+      { day: "may17", kind: "rail", regions: ["fuji"], coords: path("kawaguchiko", "oishi"), title: "Red Line bus to Oishi Park on the north shore." },
+      { day: "may17", kind: "conditional", regions: ["fuji"], coords: path("kawaguchiko", "motosuko"), title: "Optional shuttle to the Fuji Shibazakura Festival. Check dates, blooms and the last return bus." },
+      { day: "may17", kind: "walk", regions: ["westTokyo"], coords: path("meiji", "omotesando", "catStreet", "shibuya"), title: "Walk from Meiji Shrine to Shibuya Crossing via Omotesando and Cat Street." },
+      { day: "may17", kind: "rail", regions: ["kamakura"], coords: path("shinjukuRail", "kamakuraStation"), title: "JR Shonan-Shinjuku Line: about 1 hour each way on a Zushi-bound train." },
+      { day: "may17", kind: "rail", regions: ["kamakura"], coords: path("kamakuraStation", "hase"), title: "Enoden local train to Hase for the Great Buddha and Hasedera." }
+    ].map(leg => ({ ...leg, detailOnly: true })) : [
+      { day: "may19", kind: "conditional", regions: ["fuji"], coords: path("shinjuku", "kawaguchiko", "motosuko"), title: "Proposed Mt. Fuji day trip: reserved highway bus plus local bus. Schematic connection only." }
+    ]),
     { day: "may12", kind: "flight", regions: ["hongkong"], coords: path("hkg", "kix"), title: "HK Express UO898: 11:20 HKT to 16:05 JST, not booked. Not an actual flight track." },
     { day: "may12", kind: "rail", regions: ["osakaAirport"], coords: path("kix", "osaka"), title: "Kansai Airport to Tennoji by train. This line shows the connection, not the tracks." },
     { day: "may12", kind: "rail", regions: ["osaka"], coords: path("osaka", "namba"), title: "Subway between Tennoji and Namba for dinner and the canal walk." },
@@ -553,11 +668,12 @@
     </table>`;
   }
   const plainDay = day => `${day.date.toUpperCase()}, 2027 - ${day.title}\nOvernight: ${day.sleep}\n${day.items.map(item => `- ${item.time} ${item.text}${mealChoices(item, spot => `${spot.dish} at ${spot.name} (${foodMapsUrl(spot)})`)}${item.options.length ? ` ${item.options.map(option => `<${option}>`).join(" ")}` : ""}${item.proposed ? " [PROPOSED ADDITION]" : ""}${item.link ? ` ${item.link.label}: ${item.link.url}` : ""}`).join("\n")}${day.note ? `\nNote: ${day.note}` : ""}\nWhat to book:\n${day.bookings.map(item => `- ${item.status}: ${item.text}${item.url ? ` ${item.label}: ${new URL(item.url, location.href).href}` : ""}`).join("\n")}`;
-  const wholeText = () => `HONG KONG + JAPAN | MAY 9-18, 2027 + OPTIONAL MAY 19\nThis guide does not track bookings. Hong Kong time in Hong Kong, Japan time in Japan (+1 hour).\nSlashes are choices, not several meals.\n\n${["Hong Kong", "Japan"].map(country => `${country.toUpperCase()}\n\n${days.filter(day => day.country === country).map(plainDay).join("\n\n")}`).join("\n\n")}\n\nMap: ${new URL("./", location.href).href}\n`;
-  const params = new URLSearchParams(location.search);
+  const routeName = skipAlps ? "Skip the Alps" : "Keep the Alps";
+  const routeUrl = new URL(skipAlps ? "?route=skip-alps#trip-route" : "./", location.href);
+  const wholeText = () => `HONG KONG + JAPAN | MAY 9-18, 2027${skipAlps ? "" : " + OPTIONAL MAY 19"}\nRoute: ${routeName}\nThis guide does not track bookings. Hong Kong time in Hong Kong, Japan time in Japan (+1 hour).\nSlashes are choices, not several meals.\n\n${["Hong Kong", "Japan"].map(country => `${country.toUpperCase()}\n\n${days.filter(day => day.country === country).map(plainDay).join("\n\n")}`).join("\n\n")}\n\nMap: ${routeUrl.href}\n`;
   const linkedView = params.get("map");
   const linkedDay = dayById(params.get("day"));
-  let currentView = linkedView && Object.prototype.hasOwnProperty.call(views, linkedView) ? linkedView : linkedDay?.area || "all";
+  let currentView = Object.hasOwn(views, linkedView) ? linkedView : linkedDay?.area || (skipAlps ? "directTokyo" : "all");
   let selectedDay = linkedDay?.id || views[currentView].day || "may12";
   let map;
   let markerLayer;
@@ -565,12 +681,28 @@
   const picker = document.querySelector("[data-day-picker]");
   const panel = document.querySelector("[data-day-panel]");
   const rideGuide = document.querySelector("[data-ride-guide]");
+  const alternateMaps = document.querySelector("[data-alternate-maps]");
+  const alternateViewNames = new Set([...alternateMaps.querySelectorAll("[data-view]")].map(button => button.dataset.view));
+
+  if (skipAlps) {
+    document.querySelector("[data-trip-intro]").textContent = "May 9\u201318, 2027 via Tokyo on May 16. Choose Fuji, an easy Tokyo day or Kamakura on May 17. No extra day needed for Fuji.";
+    document.querySelector('[data-route="alps"]').removeAttribute("aria-current");
+    document.querySelector('[data-route="skip-alps"]').setAttribute("aria-current", "page");
+    const routeMapButton = document.querySelector("[data-travel-group]");
+    routeMapButton.dataset.view = "directTokyo";
+    routeMapButton.textContent = "Tokyo-first route";
+    document.querySelector("[data-fuji-view]").textContent = "Fuji day trip";
+  }
 
   picker.innerHTML = days.map(day => `<button type="button" data-day="${day.id}" aria-pressed="false">${esc(day.date.split(", ")[0])} ${esc(day.short)}<span>${esc(day.tab)}</span>${day.tabDetail ? `<small>${esc(day.tabDetail)}</small>` : ""}</button>`).join("");
-  const overnightStops = [["hk", "May 9-11"], ["osaka", "May 12"], ["yunomine", "May 13"], ["koguchi", "May 14"], ["katsuura", "May 15"], ["toyama", "May 16"], ["tokyo", "From May 17 if connections work"]];
-  const overnightNames = { hk: "Sha Tin", osaka: "Osaka", yunomine: "Yunomine", koguchi: "Koguchi", katsuura: "Kii-Katsuura", toyama: "Toyama", tokyo: "Tokyo / Nagano" };
+  const overnightStops = [
+    ["hk", "May 9-11"], ["osaka", "May 12"], ["yunomine", "May 13"], ["koguchi", "May 14"], ["katsuura", "May 15"],
+    ...(skipAlps ? [["shinjukuRail", "From May 16"]] : [["toyama", "May 16"], ["tokyo", "From May 17 if connections work"]])
+  ];
+  const overnightNames = { hk: "Sha Tin", osaka: "Osaka", yunomine: "Yunomine", koguchi: "Koguchi", katsuura: "Kii-Katsuura", toyama: "Toyama", tokyo: "Tokyo / Nagano", shinjukuRail: "Tokyo (Shinjuku)" };
   document.querySelector("[data-trip-spine]").innerHTML = overnightStops.map(([id, date]) => `<li><button type="button" data-point="${id}">${esc(overnightNames[id])}<small>${esc(date)}</small></button></li>`).join("");
-  document.querySelector("[data-stop-directory]").innerHTML = Object.entries(points).map(([id, point]) => `<button type="button" data-point="${id}">${esc(point.name)}</button>`).join("");
+  document.querySelector("[data-stop-directory]").innerHTML = Object.entries(points).filter(([, point]) => Object.hasOwn(views, point.region))
+    .map(([id, point]) => `<button type="button" data-point="${id}">${esc(point.name)}</button>`).join("");
   document.querySelector("[data-all-days]").innerHTML = ["Hong Kong", "Japan"].map(country => `<h2>${country}</h2>${days.filter(day => day.country === country).map(day => `<article class="full-day"><p class="day-date">${esc(day.date)}, 2027</p><h3>${esc(day.title)}</h3><p class="caption">Overnight: ${esc(day.sleep)}</p>${timeline(day)}${day.note ? `<p class="day-note">${esc(day.note)}</p>` : ""}${bookingList(day)}</article>`).join("")}`).join("");
 
   function selectDay(id, { zoom = true, focus = false } = {}) {
@@ -584,7 +716,7 @@
       <div class="day-copy-actions">
         <button type="button" class="primary-action" data-copy-table="rows">Copy time + activities</button>
         <button type="button" class="quiet-action" data-copy-table="full">Copy table + bookings</button>
-        <button type="button" class="quiet-action" data-return="${day.area}">${travelViews[day.area] ? "Show rides on map" : "Show area map"}</button>
+        <button type="button" class="quiet-action" data-return="${day.area}">${travelViews[day.area] ? "Show rides on map" : skipAlps && id === "may17" ? "Show option maps" : "Show area map"}</button>
       </div>
       <p class="caption day-copy-status" role="status" data-table-status></p>
       ${dayTable(day)}
@@ -601,16 +733,18 @@
     const view = views[name];
     if (!view) return;
     const comparingStays = name === "kumanoStays";
+    const showingAlternateMaps = skipAlps && alternateViewNames.has(name);
     currentView = name;
     document.querySelectorAll("[data-view]").forEach(button => {
       const active = button.dataset.view === name
         || (button.dataset.view === "hongkong" && name.startsWith("hongkong"))
-        || (button.hasAttribute("data-travel-group") && !!view.rides);
+        || (button.hasAttribute("data-travel-group") && (showingAlternateMaps || !!view.rides));
       button.setAttribute("aria-pressed", String(active));
     });
     document.querySelector("[data-hongkong-views]").hidden = !name.startsWith("hongkong");
     document.querySelector("[data-kumano-views]").hidden = !name.startsWith("kumano");
-    document.querySelector("[data-travel-views]").hidden = !view.rides;
+    document.querySelector("[data-travel-views]").hidden = skipAlps || !view.rides;
+    alternateMaps.hidden = !showingAlternateMaps;
     document.querySelector("#route-heading").textContent = view.title || "The trip map";
     const description = document.querySelector("[data-map-description]");
     description.hidden = !view.description;
@@ -625,7 +759,8 @@
     const ids = extraStop && !view.ids.includes(extraStop) ? [...view.ids, extraStop] : view.ids;
     renderMarkers(name, ids);
     routeLayers.forEach(({ leg, layer }) => {
-      const visible = name === "all" || (name === "japan" && leg.kind !== "flight" && !leg.regions.includes("hongkong")) || leg.regions.includes(name);
+      const overview = !leg.detailOnly && (name === "all" || (name === "japan" && leg.kind !== "flight" && !leg.regions.includes("hongkong")));
+      const visible = overview || leg.regions.includes(name);
       if (visible) layer.addTo(map); else layer.remove();
     });
     map.fitBounds(view.bounds, { padding: [34, 34], animate: false });
@@ -659,7 +794,8 @@
       const pointDay = name === "kumanoStays" ? point.day : view.day || point.day;
       if (!food) visitNumber++;
       const rideStop = stopOrder.indexOf(id);
-      const label = view.marks?.[id] ?? (rideStop >= 0 ? String(rideStop + 1) : food ? "F" : point.type === "stay" && !view.labels ? String(overnightStops.findIndex(([key]) => key === id) + 1) : point.type === "conditional" ? "?" : String(visitNumber));
+      const overnightIndex = overnightStops.findIndex(([key]) => key === id);
+      const label = view.marks?.[id] ?? (rideStop >= 0 ? String(rideStop + 1) : food ? "F" : overnightIndex >= 0 && point.type === "stay" && !view.labels ? String(overnightIndex + 1) : point.type === "conditional" ? "?" : String(visitNumber));
       const markerType = `${point.type}${food?.featured ? " featured" : ""}`;
       const marker = L.marker(point.xy, {
         icon: L.divIcon({ className: "trip-marker", html: `<span class="map-dot ${markerType}" aria-hidden="true">${esc(label)}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] }),
@@ -775,7 +911,7 @@
     try {
       await navigator.clipboard.writeText(text);
       document.querySelector("[data-manual-copy]").hidden = true;
-      status.textContent = `Copied all ${days.length} days and their booking checklists.`;
+      status.textContent = `Copied all ${days.length} days and booking checklists for ${routeName}.`;
     } catch {
       const fallback = document.querySelector("[data-manual-copy]");
       fallback.hidden = false;
@@ -831,7 +967,7 @@
       const mapDay = views[view.dataset.view]?.day;
       if (mapDay) selectDay(mapDay, { zoom: false });
     }
-    if (day) selectDay(day.dataset.day, { focus: true });
+    if (day) selectDay(day.dataset.day, { focus: true, zoom: !day.closest(".leaflet-popup") });
     if (point) openPoint(point.dataset.point);
     if (ride) openRide(Number(ride.dataset.rideIndex));
     if (copy) copyPlan();
@@ -839,13 +975,14 @@
     if (returnToMap) {
       if (returnToMap.dataset.return) showView(returnToMap.dataset.return);
       document.querySelector("#route-heading").scrollIntoView({ block: "start", behavior: "instant" });
-      document.querySelector(`[data-view="${currentView}"]`).focus({ preventScroll: true });
+      const controls = alternateMaps.hidden ? document : alternateMaps;
+      controls.querySelector(`[data-view="${currentView}"]`)?.focus({ preventScroll: true });
     }
     if (event.target.closest("[data-download]")) {
       const url = URL.createObjectURL(new Blob([wholeText()], { type: "text/plain;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = "hong-kong-japan-may-2027.txt";
+      link.download = `hong-kong-japan-may-2027${skipAlps ? "-skip-alps" : ""}.txt`;
       document.body.append(link);
       link.click();
       link.remove();

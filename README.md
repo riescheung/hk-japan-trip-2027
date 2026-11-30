@@ -15,6 +15,11 @@ the workflow again.
 
 ## Travel maps
 
+Choose **Keep the Alps** or **Skip the Alps** at the top of the guide. The
+[direct Tokyo route](https://riescheung.github.io/hk-japan-trip-2027/?route=skip-alps#trip-route)
+keeps the Kumano stays and May 18 sumo, goes to Tokyo on May 16 and offers
+three May 17 options. Copy and download use the route currently on screen.
+
 The **Toyama & Alpine Route** map has separate views for the May 16 rail
 transfer (`?map=toyamaTransfer`), the May 17 Alpine crossing (`?map=alpine`)
 and the onward connections to Tokyo (`?map=alpineOnward`). Select a ride

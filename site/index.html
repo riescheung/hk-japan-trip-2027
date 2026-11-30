@@ -8,22 +8,37 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="assets/teach.css">
-  <link rel="stylesheet" href="assets/whole-trip.css?v=alpine-rides">
+  <link rel="stylesheet" href="assets/whole-trip.css?v=tokyo-alternative">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script defer src="assets/whole-trip.js?v=alpine-rides"></script>
+  <script defer src="assets/whole-trip.js?v=tokyo-alternative"></script>
 </head>
 <body>
 <main>
   <header>
     <div class="intro">
       <h1>Hong Kong to Japan.<br>The whole trip.</h1>
-      <p>May 9&ndash;18, 2027, with a proposed Mt. Fuji day on May 19. Pick a day to see the route, meals and what to book.</p>
+      <p data-trip-intro>May 9&ndash;18, 2027, with a proposed Mt. Fuji day on May 19. Pick a route, then a day to see meals and what to book.</p>
     </div>
     <nav class="utility" aria-label="Related guides">
       <a href="lessons/0002-kumano-sights-first.html">Full Kumano trail &amp; Sophia and Sam's Reels</a>
       <a href="#alps-photos">Alps photos &amp; Reels</a>
     </nav>
   </header>
+
+  <section class="route-choice" id="trip-route" aria-labelledby="trip-route-heading">
+    <h2 id="trip-route-heading">After Kumano: which route?</h2>
+    <nav aria-label="Choose the post-Kumano route">
+      <a href="?route=alps&amp;map=toyamaTransfer#trip-route" data-route="alps" aria-current="page">
+        <strong>Keep the Alps</strong>
+        <span>May 16: sleep in Toyama. May 17: Snow Wall, Kurobe Dam, then Tokyo.</span>
+      </a>
+      <a href="?route=skip-alps#trip-route" data-route="skip-alps">
+        <strong>Skip the Alps</strong>
+        <span>May 16: straight to Tokyo. May 17: Fuji if clear, Tokyo or Kamakura instead.</span>
+      </a>
+    </nav>
+    <p class="caption">Both routes keep Kamenoi on May 15 and Asakusa + sumo on May 18.</p>
+  </section>
 
   <div class="trip-toolbar">
     <p class="caption">This guide does not track bookings. Times are planning targets. Hong Kong time in Hong Kong, Japan time in Japan (+1 hour).</p>
@@ -50,7 +65,7 @@
       <button type="button" data-view="luggage" aria-pressed="false">Luggage drop-off &amp; pickup</button>
       <button type="button" data-view="toyamaTransfer" data-travel-group aria-pressed="false">Toyama &amp; Alpine Route</button>
       <button type="button" data-view="tokyo" aria-pressed="false">Tokyo</button>
-      <button type="button" data-view="fuji" aria-pressed="false">Fuji flowers</button>
+      <button type="button" data-view="fuji" data-fuji-view aria-pressed="false">Fuji flowers</button>
     </div>
     <nav class="view-controls region-day-views" data-hongkong-views aria-label="Hong Kong day maps" hidden>
       <button type="button" data-view="hongkong1" aria-pressed="false">May 9 &middot; Sha Tin</button>
@@ -69,6 +84,12 @@
       <button type="button" data-view="toyamaTransfer" aria-pressed="false"><span>May 16</span> Trains to Toyama</button>
       <button type="button" data-view="alpine" aria-pressed="false"><span>May 17</span> Snow Wall &amp; crossing</button>
       <button type="button" data-view="alpineOnward" aria-pressed="false"><span>May 17</span> Onward to Tokyo</button>
+    </nav>
+    <nav class="view-controls region-day-views travel-views" id="tokyo-route-maps" data-alternate-maps aria-label="Direct Tokyo route maps" hidden>
+      <button type="button" data-view="directTokyo" aria-pressed="false"><span>May 16</span> Trains to Tokyo</button>
+      <button type="button" data-view="fuji" aria-pressed="false"><span>May 17</span> Fuji if clear</button>
+      <button type="button" data-view="westTokyo" aria-pressed="false"><span>May 17</span> Tokyo backup</button>
+      <button type="button" data-view="kamakura" aria-pressed="false"><span>May 17</span> Kamakura option</button>
     </nav>
     <div class="trip-map-shell" id="map-panel">
       <p class="day-map-description caption" data-map-description hidden></p>
@@ -136,7 +157,7 @@
 
   <section id="alps-photos" class="alps-photos" aria-labelledby="alps-photo-heading">
     <h2 id="alps-photo-heading">Japanese Alps: beyond the snow wall</h2>
-    <p><strong>Worth it for the mountain crossing, not just a Snow Wall photo.</strong> Keeping the Alps means a <a href="?map=toyamaTransfer#travel-maps">train day to Toyama</a> and a separate <a href="?map=alpine#travel-maps">Snow Wall, ropeway and dam day</a>. For more time in Tokyo, take the Nanki to Nagoya on May 16, then the <a href="https://www.japan-guide.com/e/e3302.html">Nozomi to Tokyo (about 1 h 40 min)</a>. That keeps May 17 free without changing the Kumano stays or May 18 sumo plan.</p>
+    <p><strong>Worth it for the mountain crossing, not just a Snow Wall photo.</strong> Keeping the Alps means a <a href="?map=toyamaTransfer#travel-maps">train day to Toyama</a> and a separate <a href="?map=alpine#travel-maps">Snow Wall, ropeway and dam day</a>. The <a href="?route=skip-alps#trip-route">Skip the Alps route</a> takes the Nozomi from Nagoya to Tokyo instead and frees May 17.</p>
     <p><strong>What you actually do after the wall:</strong> Grab lunch at the summit station (Murodo), take the tunnel bus, step outside at Daikanbo if visibility is good, ride the ropeway and a cable car down, walk across Kurobe Dam, then take the electric bus to Ogizawa. The ropeway and dam are the two stops I'd prioritize. The short snow tunnel is a bonus if open.</p>
     <p><strong>Where Kanazawa fits:</strong> Your Sunday train from Tsuruga passes through Kanazawa before Toyama. A proper visit would need another day or a swap. With the snow wall and Fuji both priorities, keep going to Toyama this time.</p>
     <p><strong>Start here:</strong> <a href="https://www.instagram.com/reel/DZpF5qUS_Ph/">Alpine Route Reel from May 17, 2026</a>, the same calendar date as our planned crossing. Every Reel in this section is from a visit the creator dated to May, not just a post uploaded in May.</p>
@@ -186,7 +207,7 @@
 
   <section class="sources-section" aria-labelledby="source-heading">
     <h2 id="source-heading">Sources &amp; booking checks</h2>
-    <p class="caption">This guide keeps the May 9&ndash;18 plan and shows May 19 as a proposed extension. It does not make bookings.</p>
+    <p class="caption">The Alps route shows May 19 as a proposed extension. On the direct Tokyo route, Fuji is an option on May 17 instead. The guide does not make bookings.</p>
     <ul class="trip-sources">
       <li><a href="https://mybooking.hkexpress.com/en-HK/flight-booking/select?SearchType=oneWay&amp;Adults=3&amp;Children=0&amp;Infants=0&amp;OriginStation=HKG&amp;DestinationStation=KIX&amp;DepartureDate=2027-05-12&amp;currency=HKD" target="_blank" rel="noopener noreferrer">May 12 flight: HK Express UO898, 11:20 HKT to 16:05 JST (not booked)</a></li>
       <li><a href="https://osaka-info.jp/en/spot/dotonbori/" target="_blank" rel="noopener noreferrer">Osaka tourism: Dotonbori</a> &middot; <a href="https://osaka-info.jp/en/spot/hozenji-yokocho/" target="_blank" rel="noopener noreferrer">Hozenji alley</a> &middot; <a href="https://www.tsutenkaku.co.jp/tour/tower-slider.html" target="_blank" rel="noopener noreferrer">Tower Slider eligibility and current hours</a></li>
