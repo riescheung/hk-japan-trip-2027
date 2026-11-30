@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="assets/teach.css">
-  <link rel="stylesheet" href="assets/whole-trip.css?v=koguchi-stays">
+  <link rel="stylesheet" href="assets/whole-trip.css?v=alpine-rides">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script defer src="assets/whole-trip.js?v=koguchi-stays"></script>
+  <script defer src="assets/whole-trip.js?v=alpine-rides"></script>
 </head>
 <body>
 <main>
@@ -26,7 +26,7 @@
   </header>
 
   <div class="trip-toolbar">
-    <p class="caption">Nothing is booked yet. Times are what to aim for when booking. Hong Kong time in Hong Kong, Japan time in Japan (+1 hour).</p>
+    <p class="caption">This guide does not track bookings. Times are planning targets. Hong Kong time in Hong Kong, Japan time in Japan (+1 hour).</p>
     <div class="copy-actions">
       <button type="button" class="primary-action" data-copy="all">Copy whole plan</button>
       <button type="button" class="quiet-action" data-download>Download .txt</button>
@@ -48,7 +48,7 @@
       <button type="button" data-view="osakaAirport" aria-pressed="false">Osaka airport transfer</button>
       <button type="button" data-view="kumano" aria-pressed="false">Kumano overview</button>
       <button type="button" data-view="luggage" aria-pressed="false">Luggage drop-off &amp; pickup</button>
-      <button type="button" data-view="alpine" aria-pressed="false">Alpine Route</button>
+      <button type="button" data-view="toyamaTransfer" data-travel-group aria-pressed="false">Toyama &amp; Alpine Route</button>
       <button type="button" data-view="tokyo" aria-pressed="false">Tokyo</button>
       <button type="button" data-view="fuji" aria-pressed="false">Fuji flowers</button>
     </div>
@@ -65,6 +65,11 @@
       <button type="button" data-view="kumanoStays" aria-pressed="false">Compare Koguchi stays</button>
       <a class="quiet-action" href="lessons/0002-kumano-sights-first.html">See the full Kumano trail</a>
     </nav>
+    <nav class="view-controls region-day-views travel-views" id="travel-maps" data-travel-views aria-label="Toyama to Tokyo route maps" hidden>
+      <button type="button" data-view="toyamaTransfer" aria-pressed="false"><span>May 16</span> Trains to Toyama</button>
+      <button type="button" data-view="alpine" aria-pressed="false"><span>May 17</span> Snow Wall &amp; crossing</button>
+      <button type="button" data-view="alpineOnward" aria-pressed="false"><span>May 17</span> Onward to Tokyo</button>
+    </nav>
     <div class="trip-map-shell" id="map-panel">
       <p class="day-map-description caption" data-map-description hidden></p>
       <div class="day-map-description koguchi-comparison" data-koguchi-comparison hidden>
@@ -76,11 +81,15 @@
         </ul>
         <p class="caption">Walking estimates from Google Maps, not straight-line distances. Select a pin for details.</p>
       </div>
-      <div id="trip-map" aria-label="Interactive map of the Hong Kong and Japan trip"></div>
+      <div class="map-ride-layout">
+        <div id="trip-map" aria-label="Interactive map of the Hong Kong and Japan trip"></div>
+        <aside class="ride-guide" data-ride-guide aria-labelledby="ride-heading" hidden></aside>
+      </div>
       <p class="map-error" role="status" data-map-error hidden></p>
       <div class="trip-legend" aria-label="Map legend">
         <span><i class="route-key flight" aria-hidden="true"></i>Flight</span>
         <span><i class="route-key rail" aria-hidden="true"></i>Train / bus / taxi</span>
+        <span class="cable-legend"><i class="route-key cable" aria-hidden="true"></i>Cable car / ropeway</span>
         <span><i class="route-key walk" aria-hidden="true"></i>Walk</span>
         <span><i class="route-key conditional" aria-hidden="true"></i>Conditional / fallback</span>
         <span><i class="stop-key" aria-hidden="true"></i>Overnight area</span>
@@ -127,7 +136,7 @@
 
   <section id="alps-photos" class="alps-photos" aria-labelledby="alps-photo-heading">
     <h2 id="alps-photo-heading">Japanese Alps: beyond the snow wall</h2>
-    <p><strong>Keep Monday, May 17 for the snow wall and the west-to-east crossing.</strong> This is a scenic transport day, not another hike. The operator budgets <a href="https://www.alpen-route.com/en/how-to-enjoy/sightseeing/from-toyama/">7&ndash;8 hours from Toyama to Ogizawa</a>, with about 2&ndash;3 hours at stops. Getting to Tokyo takes longer.</p>
+    <p><strong>Worth it for the mountain crossing, not just a Snow Wall photo.</strong> Keeping the Alps means a <a href="?map=toyamaTransfer#travel-maps">train day to Toyama</a> and a separate <a href="?map=alpine#travel-maps">Snow Wall, ropeway and dam day</a>. For more time in Tokyo, take the Nanki to Nagoya on May 16, then the <a href="https://www.japan-guide.com/e/e3302.html">Nozomi to Tokyo (about 1 h 40 min)</a>. That keeps May 17 free without changing the Kumano stays or May 18 sumo plan.</p>
     <p><strong>What you actually do after the wall:</strong> Grab lunch at the summit station (Murodo), take the tunnel bus, step outside at Daikanbo if visibility is good, ride the ropeway and a cable car down, walk across Kurobe Dam, then take the electric bus to Ogizawa. The ropeway and dam are the two stops I'd prioritize. The short snow tunnel is a bonus if open.</p>
     <p><strong>Where Kanazawa fits:</strong> Your Sunday train from Tsuruga passes through Kanazawa before Toyama. A proper visit would need another day or a swap. With the snow wall and Fuji both priorities, keep going to Toyama this time.</p>
     <p><strong>Start here:</strong> <a href="https://www.instagram.com/reel/DZpF5qUS_Ph/">Alpine Route Reel from May 17, 2026</a>, the same calendar date as our planned crossing. Every Reel in this section is from a visit the creator dated to May, not just a post uploaded in May.</p>

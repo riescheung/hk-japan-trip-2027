@@ -11,6 +11,8 @@
 .trip-views { margin-block: 16px 12px; }
 .region-day-views { margin-block: 0 12px; }
 .region-day-views[hidden] { display: none; }
+.travel-views { scroll-margin-top: 12px; }
+.travel-views button span { display: block; font-size: 12px; font-weight: 650; }
 .trip-map-shell { overflow: hidden; border: 1px solid var(--edge); border-radius: 12px; background: var(--sea); scroll-margin-top: 12px; }
 [data-map-view="kumanoStays"] { margin-bottom: 12px; }
 .day-map-description { max-width: none; margin: 0; padding: 10px 16px; color: var(--ink); background: var(--surface); border-bottom: 1px solid var(--edge); }
@@ -19,6 +21,29 @@
 .koguchi-comparison li { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
 .koguchi-comparison li strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
 #trip-map { width: 100%; height: clamp(420px, 57vh, 650px); background: var(--sea); font: inherit; z-index: 0; }
+.ride-guide { --ride-number-width: 36px; min-width: 0; padding: 16px; background: var(--surface); border-top: 1px solid var(--edge); }
+.ride-guide h3 { margin-bottom: 6px; }
+.ride-total { margin-bottom: 6px; font-size: 14px; }
+.ride-total strong { font-size: 16px; }
+.ride-caveat { margin-bottom: 10px; }
+.ride-instruction { margin-bottom: 3px; }
+.ride-steps { padding: 0; margin: 0; list-style: none; }
+.ride-steps li { border-top: 1px solid var(--edge); }
+.ride-leg { display: grid; grid-template-columns: var(--ride-number-width) minmax(0, 1fr) auto; align-items: start; gap: 8px; width: 100%; min-height: 44px; padding: 8px 4px; border: 0; background: transparent; color: var(--ink); font-size: 14px; text-align: start; }
+.ride-leg:hover:not(:disabled) { background: var(--wash); }
+.ride-leg:focus-visible { outline-offset: -2px; }
+.ride-leg:disabled { cursor: default; opacity: 1; }
+.ride-numbers { margin-top: 2px; color: var(--compare); font-size: 12px; font-weight: 650; white-space: nowrap; }
+.ride-endpoints, .ride-time span, .ride-note { display: block; color: var(--muted); font-size: 13px; }
+.ride-time { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ride-note { margin: -4px 4px 8px calc(var(--ride-number-width) + 12px); }
+.ride-sources { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 0; padding-top: 8px; border-top: 1px solid var(--edge); }
+.ride-sources a { display: inline-block; padding-block: 6px; }
+@media (min-width: 961px) {
+  .map-ride-layout:has(.ride-guide:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .map-ride-layout:has(.ride-guide:not([hidden])) #trip-map { height: auto; min-height: 460px; }
+  .ride-guide { border-top: 0; border-inline-start: 1px solid var(--edge); }
+}
 .trip-legend { display: flex; gap: 12px 24px; flex-wrap: wrap; padding: 12px 16px; background: var(--surface); font-size: 12px; }
 .trip-legend span { display: inline-flex; gap: 8px; align-items: center; }
 [data-map-view="osaka"] .leaflet-tile-pane, [data-map-view="osakaAirport"] .leaflet-tile-pane,
@@ -27,7 +52,11 @@
 [data-map-view^="kumano"] .trip-legend span:has(.flight, .conditional),
 [data-map-view="osakaAirport"] .trip-legend span:has(.flight, .conditional, .walk) { display: none; }
 [data-map-view="luggage"] .trip-legend, [data-map-view="kumanoStays"] .trip-legend { display: none; }
-.trip-legend .food-legend { display: none; }
+.trip-legend .food-legend, .trip-legend .cable-legend { display: none; }
+[data-map-view="alpine"] .trip-legend .cable-legend { display: inline-flex; }
+[data-map-view="toyamaTransfer"] .trip-legend span:has(.flight, .conditional),
+[data-map-view="alpine"] .trip-legend span:has(.flight, .conditional, .stop-key),
+[data-map-view="alpineOnward"] .trip-legend span:has(.flight, .walk, .conditional) { display: none; }
 [data-map-view^="hongkong"] .food-legend { display: inline-flex; }
 [data-map-view^="hongkong"]:not([data-map-view="hongkong"]) .trip-legend span:has(.flight, .conditional, .walk),
 [data-map-view="hongkong"] .trip-legend span:has(.featured),
@@ -38,6 +67,7 @@
 .route-key { width: 27px; border-top: 3px solid var(--compare); }
 .route-key.flight { border-color: var(--focus); border-top-style: dashed; }
 .route-key.walk { border-color: var(--ours); }
+.route-key.cable { border-color: var(--focus); }
 .route-key.conditional { border-color: var(--route); border-top-style: dashed; }
 .stop-key { width: 13px; height: 13px; background: var(--ours); border: 1px solid var(--surface); border-radius: 3px; }
 .map-disclaimer { margin-block: 10px 18px; max-width: 100ch; }
@@ -146,6 +176,11 @@ summary { cursor: pointer; }
 }
 @media (max-width: 600px) {
   #trip-map { height: 390px; }
+  .travel-views:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .travel-views button { padding: 8px 6px; font-size: 12px; text-align: start; }
+  .map-ride-layout:has(.ride-guide:not([hidden])) #trip-map { height: 340px; }
+  .ride-guide { --ride-number-width: 30px; padding: 12px; }
+  .ride-leg { font-size: 13px; }
   [data-map-view^="hongkong"]:has(.leaflet-popup) .leaflet-control-zoom { visibility: hidden; }
   .trip-views { gap: 6px; }
   .trip-views button { padding: 8px 11px; font-size: 13px; }

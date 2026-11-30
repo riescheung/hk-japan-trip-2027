@@ -13,6 +13,14 @@ Only `site/` is deployed. The deployment job links to the public site.
 To update the site, edit the snapshot under `site/`, push the changes, and run
 the workflow again.
 
+## Travel maps
+
+The **Toyama & Alpine Route** map has separate views for the May 16 rail
+transfer (`?map=toyamaTransfer`), the May 17 Alpine crossing (`?map=alpine`)
+and the onward connections to Tokyo (`?map=alpineOnward`). Select a ride
+in the sequence to zoom to its stops. The rail times illustrate a reference
+timetable; they are not confirmed May 2027 departures.
+
 ## Preview
 
 Run `python3 -m http.server 8796 --bind 127.0.0.1 --directory site` and open
