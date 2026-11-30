@@ -1,8 +1,10 @@
 # Hong Kong and Japan trip guide
 
 This is a standalone snapshot of the itinerary and its lessons. It does not
-sync to TREK. Official photos stay on their source sites; the Alpine lesson
-includes freely licensed photos with dates, credits and licence links.
+sync to TREK. The day planner and Alpine lesson use freely licensed photos
+with credits and licence links. The day planner labels reference images
+that show a dish or area rather than the exact venue. Its new photos are
+resized to WebP for the web.
 
 ## Publish
 
@@ -31,6 +33,15 @@ timetable; they are not confirmed May 2027 departures.
 The [Alpine photo lesson](https://riescheung.github.io/hk-japan-trip-2027/#alps-photos)
 shows the sights in crossing order, with May footage and off-route detours
 separated from the same-day plan.
+
+## Day by day
+
+Pick a date to see its map and a Date / Time / Meals & Activities table.
+Long travel days have map views for separate legs. Select a map pin or open
+an activity row for its photo, practical details and mapped stop when
+available. The copy controls still export the compact table and links for
+Google Docs. Select a date and share the address to link directly to it,
+for example `?route=kamikochi&day=may17#day-plan`.
 
 ## Preview
 

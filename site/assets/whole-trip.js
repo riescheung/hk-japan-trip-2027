@@ -1,8 +1,8 @@
 (() => {
   "use strict";
-  const row = (time, text, options = [], proposed = false) => ({ time, text, options, proposed });
-  const linkedRow = (time, text, label, url) => ({ ...row(time, text), link: { label, url } });
-  const foodRow = (time, meal, ...food) => ({ ...row(time, meal), food });
+  const row = (time, text, photo, detail, stop) => ({ time, text, photo, detail, stop });
+  const linkedRow = (time, text, label, url, photo, detail, stop) => ({ ...row(time, text, photo, detail, stop), link: { label, url } });
+  const foodRow = (time, meal, photo, detail, ...food) => ({ ...row(time, meal, photo, detail, food[0]), food });
   const foodVideo = "https://www.youtube.com/watch?v=hDgSm6v_rs4";
   const foodSpots = {
     taiHing: {
@@ -117,25 +117,35 @@
   const keepsAlps = routeId === "alps";
   const fujiDay = tokyoFirst ? "may17" : "may19";
   const coastToNagoya = [
-    linkedRow("07:00\u201308:00", "Sit-down breakfast at Kamenoi.", "Kamenoi dining", coastDining),
-    linkedRow("Around 08:30", "Take your suitcases and walk about 10 minutes to JR Kii-Katsuura Station.", "Hotel access", coastAccess),
-    linkedRow(toyamaSample.nanki.window, `Sample train: Nanki limited express to Nagoya (${toyamaSample.nanki.duration}). These are reference times, not confirmed May 2027 departures.`, "Nanki reference timetable", nankiTimetable)
+    linkedRow("07:00\u201308:00", "Sit-down breakfast at Kamenoi.", "Kamenoi dining", coastDining,
+      "coast", "Breakfast service is 07:00–09:00, last entry 08:30. Eat early enough to check out and collect every bag.", "bagPickup"),
+    linkedRow("Around 08:30", "Take your suitcases and walk about 10 minutes to JR Kii-Katsuura Station.", "Hotel access", coastAccess,
+      "coast", "Head to the JR station in town, not the waterfront bus stop. Leave extra time if rolling bags in the rain.", "katsuura"),
+    linkedRow(toyamaSample.nanki.window, `Sample train: Nanki limited express to Nagoya (${toyamaSample.nanki.duration}). These are reference times, not confirmed May 2027 departures.`, "Nanki reference timetable", nankiTimetable,
+      "nanki", "Reserve three seats together. Take water and a snack onto the train rather than counting on onboard food.", "katsuura")
   ];
   const lunchAndTsuruga = [
-    linkedRow("12:41\u201313:48", "67 minutes for lunch and the platform change at Nagoya. Try miso pork cutlet if the queue is short; get an ekiben (station bento) if it isn't.", "Yabaton, Nagoya Station ESCA", "https://japantravel.navitime.com/en/area/jp/spot/02301-4500225/"),
-    linkedRow(toyamaSample.shirasagi.window, `Shirasagi limited express from Nagoya to Tsuruga (${toyamaSample.shirasagi.duration}). Stay on through Maibara.`, "Shirasagi and Tsurugi reference timetable", toyamaTimetable),
-    row("15:26\u201315:41", "15-minute transfer to the Shinkansen platforms at Tsuruga.")
+    linkedRow("12:41\u201313:48", "67 minutes for lunch and the platform change at Nagoya. Try miso pork cutlet if the queue is short; get an ekiben (station bento) if it isn't.", "Yabaton, Nagoya Station ESCA", "https://japantravel.navitime.com/en/area/jp/spot/02301-4500225/",
+      "cutlet", "ESCA is by the west (Taiko-dori) side of the station. Check the queue before leaving the gates.", "nagoya"),
+    linkedRow(toyamaSample.shirasagi.window, `Shirasagi limited express from Nagoya to Tsuruga (${toyamaSample.shirasagi.duration}). Stay on through Maibara.`, "Shirasagi and Tsurugi reference timetable", toyamaTimetable,
+      "shirasagi", "The Tsuruga connection is the one to check when choosing tickets. Keep it together with the onward Shinkansen reservation.", "tsuruga"),
+    row("15:26\u201315:41", "15-minute transfer to the Shinkansen platforms at Tsuruga.",
+      "hokuriku", "Follow the Shinkansen transfer signs and go straight to the platform. This sample connection isn't a food break.", "tsuruga")
   ];
   const originalDays = [
     {
       id: "may09", date: "Sun, May 9", short: "9 May", country: "Hong Kong", title: "Arrive in Hong Kong", tab: "Sha Tin", area: "hongkong1", sleep: "Sha Tin",
       items: [
-        row("Afternoon", "Land in Hong Kong, airport bus or taxi to Sha Tin (1 h), check in"),
-        row("16:00–18:30", "New Town Plaza: Midwest Vintage, snacks"),
-        foodRow("18:30–20:00", "Dinner in Sha Tin", "taiHing", "paradise"),
-        row("20:00–21:00", "Walk along the Shing Mun River, early night")
+        row("Afternoon", "Land in Hong Kong, airport bus or taxi to Sha Tin (1 h), check in",
+          "hkg", "Add time for immigration and bags. A taxi is the simplest option if the group is tired and carrying suitcases.", "hkg"),
+        row("16:00–18:30", "New Town Plaza: Midwest Vintage, snacks",
+          "shaTin", "Keep this a short browse after checking in. Verify the shop's current location and hours before making a special trip.", "newTownPlaza"),
+        foodRow("18:30–20:00", "Dinner in Sha Tin", "dimSum", "Pick one restaurant. Tai Hing is for roast meat; choose Paradise Dynasty if the group wants soup dumplings.", "taiHing", "paradise"),
+        row("20:00–21:00", "Walk along the Shing Mun River, early night",
+          "shaTin", "Go for an easy out-and-back from the centre. Make it short or skip it if the flight runs late.", "river")
       ],
-      note: "Breakfast and lunch are before arrival or in transit; no Hong Kong restaurant planned before you land.",
+      backup: row("Backup", "Breakfast and lunch are before arrival or in transit; no Hong Kong restaurant planned before you land.",
+        "shaTin", "If you land late, go straight to the hotel and have dinner in Sha Tin rather than trying to fit in the shops.", "hk"),
       bookings: [
         task("Book", "Sha Tin hotel, May 9–12 for three. Royal Park is the suggested base; add the breakfast rate.", "Royal Park Hotel", shaTinHotel)
       ]
@@ -143,18 +153,26 @@
     {
       id: "may10", date: "Mon, May 10", short: "10 May", country: "Hong Kong", title: "Central and the Peak", tab: "Peak night", area: "hongkong2", sleep: "Sha Tin",
       items: [
-        linkedRow("08:30–09:30", "Sit-down breakfast buffet at the suggested Sha Tin hotel.", "2+2 Café, Royal Park", shaTinBreakfast),
-        row("09:30–10:30", "MTR to Central (40 min), walk to Sheung Wan"),
-        row("10:30–12:30", "Sheung Wan: Select 18 vintage shop and the antique streets"),
-        foodRow("12:30–14:00", "Lunch", "linHeung"),
-        row("14:00–17:00", "PMQ: make a light-up neon sign at NEON DEPT (2 h) / Tai Kwun old police station"),
-        foodRow("17:00–18:00", "Snack", "taiCheong", "lanCentral"),
-        foodRow("18:00–19:30", "Dinner", "yungKee"),
-        row("19:30–20:00", "Bus or tram up the Peak"),
-        row("20:00–21:30", "The Peak at night: Sky Terrace (paid) / Peak Galleria rooftop (free)"),
-        row("21:30–22:30", "Bus and MTR back to Sha Tin")
+        linkedRow("08:30–09:30", "Sit-down breakfast buffet at the suggested Sha Tin hotel.", "2+2 Café, Royal Park", shaTinBreakfast,
+          "shaTin", "Check whether breakfast is included in your rate; this plan doesn't rely on finding a café before the MTR.", "hk"),
+        row("09:30–10:30", "MTR to Central (40 min), walk to Sheung Wan",
+          "peak", "Use the East Rail Line towards Admiralty, then change for Central or walk if you want extra time outdoors.", "central"),
+        row("10:30–12:30", "Sheung Wan: Select 18 vintage shop and the antique streets",
+          "sheungWan", "Start near Upper Lascar Row. Browse the antique shops while waiting if Select 18 opens later.", "sheungWan"),
+        foodRow("12:30–14:00", "Lunch", "dimSum", "At Lin Heung Lau, look for the dim sum trolleys and take the dishes you want as they come round.", "linHeung"),
+        row("14:00–17:00", "PMQ: make a light-up neon sign at NEON DEPT (2 h) / Tai Kwun old police station",
+          "pmq", "Pick one. Reserve the workshop if that's the priority; Tai Kwun is the simpler drop-in option.", "pmq"),
+        foodRow("17:00–18:00", "Snack", "eggTart", "Both options are near Gage Street and Lyndhurst Terrace. Split a snack so you still have room for dinner.", "taiCheong", "lanCentral"),
+        foodRow("18:00–19:30", "Dinner", "roastGoose", "Book for three if you want the roast-goose dinner. Keep the Peak transport flexible rather than rushing the meal.", "yungKee"),
+        row("19:30–20:00", "Bus or tram up the Peak",
+          "peak", "The tram can have a queue. If it's long, compare the bus from Central or note the time before committing.", "peak"),
+        row("20:00–21:30", "The Peak at night: Sky Terrace (paid) / Peak Galleria rooftop (free)",
+          "peak", "Check cloud and visibility before buying a viewing ticket. The free rooftop is enough if you just want the skyline.", "peak"),
+        row("21:30–22:30", "Bus and MTR back to Sha Tin",
+          "shaTin", "Check the last downhill service before leaving the viewpoint. Base for the night stays in Sha Tin.", "hk")
       ],
-      note: "Try the original Lan Fong Yuen in Central if open. Its Tsim Sha Tsui branch is also an option on May 11. If it is foggy, move the Peak to May 11 night.",
+      backup: row("Backup", "Try the original Lan Fong Yuen in Central if open. Its Tsim Sha Tsui branch is also an option on May 11. If it is foggy, move the Peak to May 11 night.",
+        "peak", "Check the view before heading uphill. If you skip it tonight, only add it tomorrow if there's time after Kowloon.", "peak"),
       bookings: [
         task("Book", "Roast goose dinner for three around 18:00.", "Yung Kee reservations", "https://yungkee.com.hk/en/reservation/"),
         task("Optional", "Book ahead only if choosing the neon workshop instead of Tai Kwun.", "PMQ shop directory", "https://www.pmq.org.hk/shop/"),
@@ -164,32 +182,44 @@
     {
       id: "may11", date: "Tue, May 11", short: "11 May", country: "Hong Kong", title: "Basketball and Kowloon", tab: "Basketball", area: "hongkong3", sleep: "Sha Tin",
       items: [
-        linkedRow("07:30–08:30", "Sit-down breakfast buffet before basketball.", "2+2 Café, Royal Park", shaTinBreakfast),
-        row("09:00–11:00", "Basketball at Yuen Wo Playground (bring a ball)"),
-        row("11:00–12:30", "Shower, rest"),
-        foodRow("12:30–14:00", "Sit-down lunch in Sha Tin", "paradise"),
-        row("14:00–16:00", "MTR to Mong Kok: Mee & Gee vintage shops"),
-        foodRow("16:00–17:30", "Afternoon break", "lanKowloon", "whampoa"),
-        foodRow("18:30–20:00", "Dinner", "makManKee", "hingKee"),
-        row("20:00–21:00", "Tsim Sha Tsui harbour walk"),
-        row("21:00–22:00", "MTR back to Sha Tin, pack")
+        linkedRow("07:30–08:30", "Sit-down breakfast buffet before basketball.", "2+2 Café, Royal Park", shaTinBreakfast,
+          "shaTin", "Bring a full water bottle back from breakfast so you don't need another stop before the court.", "hk"),
+        row("09:00–11:00", "Basketball at Yuen Wo Playground (bring a ball)",
+          "shaTin", "Allow for other players using the courts. In heavy rain, stick to the hotel and New Town Plaza instead.", "basketball"),
+        row("11:00–12:30", "Shower, rest", "shaTin", "Return to the Sha Tin base to change before going to Kowloon.", "hk"),
+        foodRow("12:30–14:00", "Sit-down lunch in Sha Tin", "dimSum", "Choose soup dumplings at New Town Plaza, then take the MTR after lunch.", "paradise"),
+        row("14:00–16:00", "MTR to Mong Kok: Mee & Gee vintage shops",
+          "mongKok", "Mong Kok East and Mong Kok are different stations. Set the shop as your destination before leaving Sha Tin.", "mongkok"),
+        foodRow("16:00–17:30", "Afternoon break", "harbour", "Choose the Tsim Sha Tsui milk-tea stop if you're heading to the waterfront. Whampoa is a separate detour.", "lanKowloon", "whampoa"),
+        foodRow("18:30–20:00", "Dinner", "wonton", "Choose Jordan for wonton noodles or Yau Ma Tei for claypot rice. Keep the other as a queue backup.", "makManKee", "hingKee"),
+        row("20:00–21:00", "Tsim Sha Tsui harbour walk",
+          "harbour", "For the classic skyline view, walk the promenade by the Star Ferry and Clock Tower; shorten the walk if it rains.", "harbour"),
+        row("21:00–22:00", "MTR back to Sha Tin, pack",
+          "shaTin", "Pack before bed. Put your passport and flight essentials somewhere you can reach without opening the suitcase.", "hk")
       ],
-      note: "",
       bookings: [task("No advance booking", "Keep basketball, soup dumplings and the Kowloon food stops flexible. Allow for queues at dinner.")]
     },
     {
       id: "may12", date: "Wed, May 12", short: "12 May", country: "Japan", title: "Hong Kong → Osaka", tab: "Osaka", area: "osaka", sleep: "Osaka (Tennoji)",
       items: [
-        row("Around 07:30", "Taxi from Sha Tin to Hong Kong Airport (HKG)"),
-        linkedRow("Before boarding", "Sit-down congee breakfast in Terminal 1 if there is time after security. Plan lunch for the flight.", "Tasty Congee & Noodle Wantun Shop", "https://www.hongkongairport.com/en/shop-dine/dining/tasty-congee-noodle-wantun-shop"),
-        linkedRow("11:20–16:05", "HK Express UO898: Hong Kong to Osaka Kansai. Departs 11:20 HKT, lands 16:05 JST (not booked).", "Search May 12 on HK Express", osakaFlight),
-        linkedRow("After landing", "Clear immigration and collect bags, then send the big suitcases from Yamato at Terminal 1, 1F north. Continue by train to Tennoji and check in.", "Kansai Airport luggage counter", airportBags),
-        linkedRow("Around 19:30", "Sit-down okonomiyaki and teppan dinner in Dotonbori. Keep it flexible in case the flight or suitcase handoff runs late.", "Chibo Dotonbori Building", chibo),
-        row("After dinner", "Optional short walk: Hozenji alley, Glico sign and Dotonbori canal"),
-        row("21:00–22:00", "Subway back to Tennoji, pack the hiking bag"),
-        row("22:00", "Sleep")
+        row("Around 07:30", "Taxi from Sha Tin to Hong Kong Airport (HKG)",
+          "hkg", "Ask the driver for Terminal 1 departures. Build in time for check-in and bag drop before the 11:20 flight.", "hkg"),
+        linkedRow("Before boarding", "Sit-down congee breakfast in Terminal 1 if there is time after security. Plan lunch for the flight.", "Tasty Congee & Noodle Wantun Shop", "https://www.hongkongairport.com/en/shop-dine/dining/tasty-congee-noodle-wantun-shop",
+          "congee", "Find your gate first. If boarding is close, skip the sit-down meal and grab something quick instead.", "hkg"),
+        linkedRow("11:20–16:05", "HK Express UO898: Hong Kong to Osaka Kansai. Departs 11:20 HKT, lands 16:05 JST (not booked).", "Search May 12 on HK Express", osakaFlight,
+          "kix", "Japan is one hour ahead of Hong Kong. Check both baggage allowances for the three travellers before paying.", "kix"),
+        linkedRow("After landing", "Clear immigration and collect bags, then send the big suitcases from Yamato at Terminal 1, 1F north. Continue by train to Tennoji and check in.", "Kansai Airport luggage counter", airportBags,
+          "kix", "Keep clothes and essentials for the hiking days in your daypack. Confirm the delivery date with Yamato and keep the receipt for Kamenoi pickup.", "bagDrop"),
+        linkedRow("Around 19:30", "Sit-down okonomiyaki and teppan dinner in Dotonbori. Keep it flexible in case the flight or suitcase handoff runs late.", "Chibo Dotonbori Building", chibo,
+          "okonomiyaki", "Order a couple of savoury pancakes to share. If airport logistics run late, eat closer to the hotel instead of rushing to Namba.", "namba"),
+        row("After dinner", "Optional short walk: Hozenji alley, Glico sign and Dotonbori canal",
+          "dotonbori", "Walk from Hozenji Yokocho to Ebisu Bridge for the Glico sign. The alley and canal are a short loop, not a second outing.", "namba"),
+        row("21:00–22:00", "Subway back to Tennoji, pack the hiking bag",
+          "tennoji", "Take the Midosuji Line south from Namba. Set out trail clothes, water and the JR booking before bed.", "osaka"),
+        row("22:00", "Sleep", "tennoji", "Stay near Tennoji Station to keep the early Kuroshio departure simple.", "osaka")
       ],
-      note: "With a 16:05 landing, dinner and a short walk are the plan. Shinsekai, the Tower Slider and Amerikamura are not scheduled. If arrival runs late, eat near Tennoji and skip Namba.",
+      backup: row("Backup", "With a 16:05 landing, dinner and a short walk are the plan. Shinsekai, the Tower Slider and Amerikamura are not scheduled. If arrival runs late, eat near Tennoji and skip Namba.",
+        "tennoji", "The overnight and early departure stay the same. Let the restaurant know if you won't make dinner.", "osaka"),
       bookings: [
         task("Book", "HK Express UO898 for three; compare the fare with the bags you need.", "HK Express May 12", osakaFlight),
         task("Book", "Tennoji hotel May 12–13. Miyako City is the breakfast pick; confirm occupancy, bedding and the 07:00 breakfast start.", "Miyako City Osaka Tennoji", "https://en.miyakohotels.ne.jp/tennoji/"),
@@ -200,20 +230,32 @@
     {
       id: "may13", date: "Thu, May 13", short: "13 May", country: "Japan", title: "Kumano Day 1: Hongu & Yunomine", tab: "Kumano Day 1", tabDetail: "Hongu / Yunomine", area: "kumano1", sleep: "Yunomine",
       items: [
-        linkedRow("07:00–07:35", "Hotel breakfast buffet, then walk to Tennoji Station. Use packed food only if the required train leaves too early.", "Sky Restaurant Étoile", tennojiBreakfast),
-        linkedRow("07:59–10:00", "JR Kuroshio No. 1 from Tennoji to Kii-Tanabe. Reference weekday times only; recheck before booking.", "JR West train reservations", jrWest),
-        linkedRow("10:00–10:30", "Pick up a lunchbox near Kii-Tanabe Station; eat before hiking. The current reference bus connection in Hongu leaves only 10 minutes.", "Ajizanmai bento shop", "https://www.tb-kumano.jp/en/cuisine_guide/12345/"),
-        linkedRow("10:30–12:05", "Bus from Kii-Tanabe Station to Hongu Taisha-mae; recheck the 2027 connection.", "Trailhead bus timetable", trailheadBus),
-        linkedRow("12:15–12:30", "Change at Hongu Taisha-mae for the bus to Hosshinmon-oji trailhead.", "Trailhead bus timetable", trailheadBus),
-        row("12:30–15:15", "Forest and village walk back down to Hongu (7.5 km, 2–3 h)"),
-        row("15:15–16:30", "Hongu shrine and the giant torii gate"),
-        linkedRow("16:40–16:59", "Bus from Hongu Taisha-mae to Yunomine Onsen. Confirm the connection and inn dinner cutoff.", "Yunomine bus timetable", "https://www2.tb-kumano.jp/en/transport/pdf/Hongu-Kawayu-Yunomine-bus.pdf"),
-        row("17:00–18:00", "Onsen bath, rest"),
-        linkedRow("18:00–19:30", "Sit-down seasonal ryokan dinner at the hot-spring inn.", "Ryokan Yunomineso dining and stay", yunomineStay),
-        row("19:30–21:00", "Boil eggs in the village hot spring, walk around"),
-        row("22:00", "Sleep")
+        linkedRow("07:00–07:35", "Hotel breakfast buffet, then walk to Tennoji Station. Use packed food only if the required train leaves too early.", "Sky Restaurant Étoile", tennojiBreakfast,
+          "tennoji", "Check out before breakfast if it helps you catch the train without rushing.", "osaka"),
+        linkedRow("07:59–10:00", "JR Kuroshio No. 1 from Tennoji to Kii-Tanabe. Reference weekday times only; recheck before booking.", "JR West train reservations", jrWest,
+          "kuroshio", "Tennoji is the boarding station; don't go to Shin-Osaka. Keep the hiking daypack with you.", "osaka"),
+        linkedRow("10:00–10:30", "Pick up a lunchbox near Kii-Tanabe Station; eat before hiking. The current reference bus connection in Hongu leaves only 10 minutes.", "Ajizanmai bento shop", "https://www.tb-kumano.jp/en/cuisine_guide/12345/",
+          "bento", "Buy the lunch before the bus, even if you decide to eat it later. The station is your simplest stop for drinks and snacks, too.", "tanabe"),
+        linkedRow("10:30–12:05", "Bus from Kii-Tanabe Station to Hongu Taisha-mae; recheck the 2027 connection.", "Trailhead bus timetable", trailheadBus,
+          "hongu", "Check your stop and the Hosshinmon connection before boarding. Use the official timetable to check fares and payment.", "tanabe"),
+        linkedRow("12:15–12:30", "Change at Hongu Taisha-mae for the bus to Hosshinmon-oji trailhead.", "Trailhead bus timetable", trailheadBus,
+          "hongu", "Check the destination on the bus: Hosshinmon-oji is where the walk starts, not where you are sleeping.", "hosshinmon"),
+        row("12:30–15:15", "Forest and village walk back down to Hongu (7.5 km, 2–3 h)",
+          "trail", "This is a point-to-point walk on marked trails. Follow the signs or the official walking map; the planner line is only an overview.", "hosshinmon"),
+        row("15:15–16:30", "Hongu shrine and the giant torii gate",
+          "hongu", "The giant gate is at Oyunohara, a separate walk from the present shrine. If you're late, choose one before the bus.", "hongu"),
+        linkedRow("16:40–16:59", "Bus from Hongu Taisha-mae to Yunomine Onsen. Confirm the connection and inn dinner cutoff.", "Yunomine bus timetable", "https://www2.tb-kumano.jp/en/transport/pdf/Hongu-Kawayu-Yunomine-bus.pdf",
+          "yunomine", "Allow time to walk from the village bus stop to Yunomineso. Call the inn if the bus or hike puts dinner at risk.", "yunomine"),
+        row("17:00–18:00", "Check in at Yunomineso by 18:00; onsen bath if there's time.",
+          "yunomine", "There is no bath in the room. The shared baths and two lockable private baths are on site; use a private bath when free.", "yunomineso"),
+        linkedRow("18:30", "Sit-down seasonal ryokan dinner at the hot-spring inn.", "Ryokan Yunomineso dining and stay", yunomineStay,
+          "kaiseki", "Dinner is included. The three May 14 packed lunches were requested separately; ask the inn if it can make them and what they cost.", "yunomineso"),
+        row("19:30–21:00", "Boil eggs in the village hot spring, walk around",
+          "yunomine", "The egg-cooking spot is in the village, not a hotel bath. Skip the outing if it's late or the group is tired.", "yunomine"),
+        row("22:00", "Sleep", "yunomine", "One private tatami room for all three. Set out the trail clothes for the morning taxi.", "yunomineso")
       ],
-      note: "Keep the packed lunch unless the 2027 buses leave a real sit-down lunch window without shortening the hike.",
+      backup: row("Backup", "Keep the packed lunch unless the 2027 buses leave a real sit-down lunch window without shortening the hike.",
+        "bento", "If the lunch shop is closed before your bus, buy food near Kii-Tanabe Station or pack it in Osaka.", "tanabe"),
       bookings: [
         task("Book", "Kuroshio seats from Tennoji to Kii-Tanabe. Standard sales open April 13 at 10:00 JST; recheck the weekday train and bus times.", "JR West", jrWest),
         task("Book", "Yunomineso May 13–14: one private 10-tatami room with three floor futons, dinner and breakfast. Pay cash at the inn and ask for next day's lunchboxes.", "Book Yunomineso directly", yunominePlan),
@@ -224,20 +266,29 @@
     {
       id: "may14", date: "Fri, May 14", short: "14 May", country: "Japan", title: "Kumano Day 2: Ukegawa to Koguchi", tab: "Kumano Day 2", tabDetail: "Mountain lookout", area: "kumano2", sleep: "Koguchi",
       items: [
-        row("06:30–07:00", "Wake up, pack"),
-        linkedRow("07:00–07:45", "Sit-down Japanese breakfast at the inn, then collect the trail lunch.", "Ryokan Yunomineso", yunomineStay),
-        linkedRow("07:45–08:00", "Prearranged taxi from Yunomine to Ukegawa trailhead", "Local taxi contacts", "https://www.tb-kumano.jp/en/transport/taxi/#chapter1"),
-        row("08:00–10:30", "Hike up through the forest to the ridge"),
-        row("10:30–11:00", "Hyakken-gura lookout: the big mountain view"),
-        row("11:00–12:00", "Keep hiking along the ridge"),
-        linkedRow("12:00–12:30", "Packed lunch from the inn. There is no restaurant on this stage.", "Ask Yunomineso for a hiking bento", yunomineStay),
-        row("12:30–14:30", "Hike down to Koguchi (13 km for the day, 4.5–6 h of walking)"),
-        linkedRow("15:00–17:00", "Check in at Koguchi Village by WhyKumano. Two private twins for three (2 + 1), with shared bathrooms.", "Koguchi Village rooms", koguchiStay),
-        linkedRow("Evening", "Sit-down dinner at Koguchi Village, included with the selected rate. Confirm dinner time with the lodge.", "Koguchi Village by WhyKumano", koguchiStay),
-        row("After dinner", "Confirm early key return and collect any prearranged breakfast and lunchboxes. Pack food as a backup."),
-        row("20:30", "Sleep")
+        row("06:30–07:00", "Wake up, pack", "yunomine", "Fill water bottles and check that everyone has rain gear and the offline trail map.", "yunomineso"),
+        linkedRow("07:00–07:45", "Sit-down Japanese breakfast at the inn, then collect the trail lunch if confirmed.", "Ryokan Yunomineso", yunomineStay,
+          "bento", "Breakfast is included. Lunch is separate; if the inn can't make it, take food bought in advance.", "yunomineso"),
+        linkedRow("07:45–08:00", "Prearranged taxi from Yunomine to Ukegawa trailhead", "Local taxi contacts", "https://www.tb-kumano.jp/en/transport/taxi/#chapter1",
+          "yunomine", "Ask for the Kogumotori-goe trailhead at Ukegawa. Tell the inn the pickup time the evening before.", "ukegawa"),
+        row("08:00–10:30", "Hike up through the forest to the ridge",
+          "trail", "Set an easy pace on the first climb. Stone steps and roots can be slippery after rain.", "ukegawa"),
+        row("10:30–11:00", "Hyakken-gura lookout: the big mountain view",
+          "trail", "This is the main viewpoint today. Take your photo break here if clear; keep moving if it's cold or foggy.", "hyakken"),
+        row("11:00–12:00", "Keep hiking along the ridge",
+          "trail", "Stay on the marked Kogumotori-goe route and save enough water for the descent."),
+        linkedRow("12:00–12:30", "Packed trail lunch. There is no restaurant on this stage.", "Ask Yunomineso for a hiking bento", yunomineStay,
+          "bento", "Carry the packaging out with you. Don't plan to buy lunch after leaving Ukegawa."),
+        row("12:30–14:30", "Hike down to Koguchi (13 km for the day, 4.5–6 h of walking)",
+          "trail", "The arrival time depends on the group's pace. If you're running late, contact the lodge before the check-in cutoff.", "koguchi"),
+        linkedRow("15:00–17:00", "Check in at Koguchi Village by WhyKumano. Two private twins for three (2 + 1), with shared bathrooms.", "Koguchi Village rooms", koguchiStay,
+          "koguchiTrail", "Aim to arrive by 17:00. These are private bedrooms, not dorm beds. Confirm the dinner time when you arrive.", "koguchi"),
+        linkedRow("Evening", "Sit-down dinner at Koguchi Village, included with the selected rate. Confirm dinner time with the lodge.", "Koguchi Village by WhyKumano", koguchiStay,
+          "kaiseki", "Ask about an early or packed breakfast for the 06:00 hike. Dinner and breakfast are separate from trail lunches.", "koguchi"),
+        row("After dinner", "Confirm early key return and collect any prearranged breakfast and lunchboxes. Pack food as a backup.",
+          "bento", "Ask where to leave the key before reception opens. You need food and water before setting off, not at Nachi.", "koguchi"),
+        row("20:30", "Sleep", "koguchiTrail", "The next trailhead is about five minutes on foot. Set alarms for a 06:00 start.", "koguchi")
       ],
-      note: "",
       bookings: [
         task("Book first", "Koguchi Village May 14–15: choose the two free-cancellation Standard Twins with dinner and breakfast, one for two adults and one for one. The original lodge showed no availability for May 14.", "Check Koguchi Village", koguchiStay),
         task("Confirm", "Ask Koguchi Village about key return before 06:00, packed breakfast and lunchboxes. A lunchbox is not included in the displayed rate.", "Koguchi Village", koguchiStay),
@@ -247,20 +298,30 @@
     {
       id: "may15", date: "Sat, May 15", short: "15 May", country: "Japan", title: "Kumano Day 3: Nachi Falls & the coast", tab: "Kumano Day 3", tabDetail: "Nachi / Kii-Katsuura", area: "kumano3", sleep: "Kii-Katsuura",
       items: [
-        linkedRow("Before 06:00", "Leave Koguchi Village early with a packed breakfast if arranged. Allow about 5 minutes on foot to the Ogumotori-goe trailhead.", "Koguchi Village by WhyKumano", koguchiStay),
-        row("06:00–08:45", "Start hiking at the Ogumotori-goe trailhead: the long steep climb out of Koguchi"),
-        row("08:45–11:30", "Along the mountain passes"),
-        row("11:30–12:00", "Packed trail lunch. Ask the lodge about a lunchbox or bring your own food; there is no restaurant on the crossing."),
-        row("12:00–13:00", "Hike on to Funami lookout: first view of the ocean"),
-        row("13:00–14:30", "Downhill to Nachi (14 km for the day, 7–9 h of walking, the hardest day)"),
-        row("14:30–16:20", "Nachi shrine, red pagoda, waterfall"),
-        linkedRow("Late afternoon", "Bus to Kii-Katsuura. Confirm the last bus before hiking", "Nachi bus timetable", "https://www2.tb-kumano.jp/en/transport/pdf/Nachi-Kii-Katsuura-bus.pdf"),
-        linkedRow("17:00–18:30", "Check in and collect forwarded bags if arranged. Suggested stay: Kamenoi 97 m² Corner Suite; confirm the third bed and dinner cutoff", "Kamenoi rooms and booking", "https://kamenoi-hotels.com/en/nachikatsuura/room/"),
-        linkedRow("18:30–20:00", "Sit-down coastal dinner at Kamenoi. Choose the dinner plan only if you can make its cutoff after the hike.", "Kamenoi dining", coastDining),
-        row("20:00–21:00", "Repack"),
-        row("21:00", "Sleep")
+        linkedRow("Before 06:00", "Leave Koguchi Village early with a packed breakfast if arranged. Allow about 5 minutes on foot to the Ogumotori-goe trailhead.", "Koguchi Village by WhyKumano", koguchiStay,
+          "koguchiTrail", "Carry breakfast even if you eat later. Follow the lodge's agreed key-return instructions before leaving.", "koguchi"),
+        row("06:00–08:45", "Start hiking at the Ogumotori-goe trailhead: the long steep climb out of Koguchi",
+          "trail", "This is the steepest day. Use a sustainable pace from the start rather than trying to bank time on the climb.", "koguchiTrailhead"),
+        row("08:45–11:30", "Along the mountain passes", "trail", "Keep the group together and follow the official trail markers. Phone signal may be limited."),
+        row("11:30–12:00", "Packed trail lunch. Ask the lodge about a lunchbox or bring your own food; there is no restaurant on the crossing.",
+          "bento", "Choose a safe stopping point with room for others to pass. Leave enough water for the remaining climb and descent."),
+        row("12:00–13:00", "Hike on to Funami lookout: first view of the ocean",
+          "coast", "The coast comes into view here in clear weather. Treat it as a short stop if you are tight on time."),
+        row("13:00–14:30", "Downhill to Nachi (14 km for the day, 7–9 h of walking, the hardest day)",
+          "trail", "Expect uneven stone and steps on the descent. If behind schedule, prioritise transport over a long visit at the finish.", "nachi"),
+        row("14:30–16:20", "Nachi shrine, red pagoda, waterfall",
+          "nachi", "The pagoda view and the waterfall base are different vantage points. Decide which you have time for before going down to the falls.", "falls"),
+        linkedRow("Late afternoon", "Bus to Kii-Katsuura. Confirm the last bus before hiking", "Nachi bus timetable", "https://www2.tb-kumano.jp/en/transport/pdf/Nachi-Kii-Katsuura-bus.pdf",
+          "coast", "Check which bus stop is closest to the final sight. If you're going to miss the last bus, arrange a taxi rather than assuming one will be waiting.", "katsuura"),
+        linkedRow("17:00–18:00", "Check in at Kamenoi and collect forwarded bags if arranged.", "Kamenoi rooms", coastHotel,
+          "coast", "Aim to arrive by 18:00 for dinner. If delayed, call +81 735-52-0333 to confirm your seating.", "bagPickup"),
+        linkedRow("Evening", "Sit-down coastal dinner at Kamenoi.", "Kamenoi dining", coastDining,
+          "kaiseki", "The advertised dinner service is 17:30–21:00. Follow the hotel's seating time and their instructions if you arrive late.", "bagPickup"),
+        row("20:00–21:00", "Repack", "coast", "Check that each forwarded bag has arrived, then lay out what you need for the train in the morning.", "bagPickup"),
+        row("21:00", "Sleep", "coast", "Kii-Katsuura is the overnight base whether or not you keep the Alps.", "bagPickup")
       ],
-      note: "Choose the breakfast-only plan if you can't reliably make the hotel dinner cutoff. Check the alternative's hours, too, before starting the hike.",
+      backup: row("Backup", "If the hike runs late, call Kamenoi before the dinner cutoff. Check local restaurant hours before hiking in case you need a backup.",
+        "coast", "If you need a late meal instead, check options near Kii-Katsuura Station before leaving Koguchi.", "katsuura"),
       bookings: [
         task("Book", "Kamenoi May 15–16 for three; request the third bed. Confirm dinner cutoff before selecting half board.", "Kamenoi rooms and plans", coastHotel),
         task("Optional", "If skipping hotel dinner, check Saturday hours for a sit-down local tuna dinner across from Kii-Katsuura Station.", "Bodai seafood restaurant", "https://s.tabelog.com/en/wakayama/A3005/A300502/30000523/"),
@@ -272,14 +333,20 @@
       items: [
         ...coastToNagoya,
         ...lunchAndTsuruga,
-        row(toyamaSample.tsurugi.window, `Tsurugi Shinkansen from Tsuruga to Toyama (${toyamaSample.tsurugi.duration}). Stay aboard through Kanazawa unless you're stopping for dinner there.`),
-        linkedRow("Optional Kanazawa stop", "Instead of dinner in Toyama, get off at Kanazawa around 16:40 for a Higashi Chaya stroll and sit-down seafood dinner. Take a later Shinkansen to Toyama (20\u201325 min); you still sleep in Toyama.", "Kanazawa sights and dining", kanazawaGuide),
-        row("On arrival", "Check in near JR Toyama Station. Toyama Excel Hotel Tokyu is a 3-minute walk. No Snow Wall today."),
-        linkedRow("Dinner if in Toyama", "Sit-down Toyama Bay sushi. Try white shrimp if available.", "Sushidama, Toyama Station", "https://www.tripadvisor.com/Restaurant_Review-g298126-d7891270-Reviews-Sushidama_Toyama_Station-Toyama_Toyama_Prefecture_Hokuriku_Chubu.html"),
-        row("20:00–21:00", "Optional Kansui Park canal walk; pick up a backup breakfast for the early start"),
-        row("22:00", "Sleep")
+        row(toyamaSample.tsurugi.window, `Tsurugi Shinkansen from Tsuruga to Toyama (${toyamaSample.tsurugi.duration}). Stay aboard through Kanazawa unless you're stopping for dinner there.`,
+          "hokuriku", "Going straight to Toyama is the simplest option after a long day. If you stop, check the two separate train bookings.", "toyama"),
+        linkedRow("Optional Kanazawa stop", "Instead of dinner in Toyama, get off at Kanazawa around 16:40 for a Higashi Chaya stroll and sit-down seafood dinner. Take a later Shinkansen to Toyama (20\u201325 min); you still sleep in Toyama.", "Kanazawa sights and dining", kanazawaGuide,
+          "higashi", "Do one short stop plus dinner, not a full sightseeing circuit. Check luggage storage and the later train first.", "kanazawa"),
+        row("On arrival", "Check in near JR Toyama Station. Toyama Excel Hotel Tokyu is a 3-minute walk. No Snow Wall today.",
+          "toyama", "Check the quickest walk to Dentetsu Toyama for the morning. It's a separate local station beside JR Toyama.", "toyamaExcel"),
+        linkedRow("Dinner if in Toyama", "Sit-down Toyama Bay sushi. Try white shrimp if available.", "Sushidama, Toyama Station", "https://www.tripadvisor.com/Restaurant_Review-g298126-d7891270-Reviews-Sushidama_Toyama_Station-Toyama_Toyama_Prefecture_Hokuriku_Chubu.html",
+          "sushi", "This is your dinner if you stay aboard through Kanazawa. Check the station restaurant's last seating if you arrive late.", "toyama"),
+        row("20:00–21:00", "Optional Kansui Park canal walk; pick up a backup breakfast for the early start",
+          "toyama", "Skip the walk if you arrive late. Have food packed if hotel breakfast starts after you need to leave.", "toyama"),
+        row("22:00", "Sleep", "toyama", "Check the morning train and have the Alpine ticket ready before you go to bed.", "toyamaExcel")
       ],
-      note: "The scheduled windows show the through route to Toyama. If you choose dinner in Kanazawa, confirm the later train and hotel check-in before booking.",
+      backup: row("Backup", "The scheduled windows show the through route to Toyama. If you choose dinner in Kanazawa, confirm the later train and hotel check-in before booking.",
+        "hokuriku", "If the first trains run late, stay on to Toyama instead of fitting in the dinner detour.", "toyama"),
       bookings: [
         task("Book", "Nanki to Nagoya, Shirasagi to Tsuruga, then Hokuriku Shinkansen to Toyama. Leave time for a seated lunch in Nagoya.", "JR West train booking information", jrWest),
         task("Book", "One night near Toyama Station. Confirm breakfast opening and arrival time before paying for it.", "Toyama Excel Hotel Tokyu", toyamaHotel)
@@ -288,17 +355,27 @@
     {
       id: "may17", date: "Mon, May 17", short: "17 May", country: "Japan", title: "Snow wall and the Alpine Route", tab: "Snow wall", area: "alpine", sleep: "Tokyo",
       items: [
-        linkedRow("Around 06:30", "Sit-down breakfast at the suggested hotel only if the confirmed train and Alpine ticket leave enough time. Otherwise eat the packed backup.", "Ricco Monte breakfast", "https://www.tokyuhotels.co.jp/en/toyama-e/eat/ricomonte/menu/139609/index.html"),
-        row("Early morning", "Dentetsu Toyama to Tateyama (65 min), cable car to Bijodaira (7 min), then highland bus to Murodo (50 min). Allow 2.5\u20133 hours to the Snow Wall including connections."),
-        row("Mid-morning", "Murodo: allow 45\u201360 minutes for the Snow Wall walk and photos. The tallest section is about 15 minutes from the entrance."),
-        linkedRow("Late morning", "Sit-down lunch at Murodo Terminal. Allow for queues and work back from the Ogizawa bus.", "Restaurant Tateyama (not the standing soba counter)", "https://www.alpen-route.com/en/how-to-enjoy/food/"),
-        row("Early afternoon", "Tunnel bus to Daikanbo (10 min), ropeway to Kurobedaira (7 min), then cable car to Kurobeko (5 min). Stop at the Daikanbo viewpoint if clear."),
-        row("Mid-afternoon", "Walk across Kurobe Dam (15 min, plus a photo stop if time), then electric bus to Ogizawa (16 min)."),
-        linkedRow("Late afternoon", "Ogizawa to Nagano by bus (about 1 h 50 min). Check the final departure before booking the mountain ticket.", "Alpico timetable", ogizawaBus),
-        linkedRow("If time allows", "Sit-down dinner: Shinshu soba opposite Nagano Station.", "Sobatei Aburaya", "https://shokutabinagano.com/149/"),
-        row("Evening", "Hokuriku Shinkansen from Nagano to Tokyo (about 80\u2013100 min), then JR Chuo Rapid to Shinjuku (about 15 min) for the hotel.")
+        linkedRow("Around 06:30", "Sit-down breakfast at the suggested hotel only if the confirmed train and Alpine ticket leave enough time. Otherwise eat the packed backup.", "Ricco Monte breakfast", "https://www.tokyuhotels.co.jp/en/toyama-e/eat/ricomonte/menu/139609/index.html",
+          "toyama", "Give the early Alpine departure priority. Carry a warm layer and water even if Toyama feels warm.", "dentetsuToyama"),
+        row("Early morning", "Dentetsu Toyama to Tateyama (65 min), cable car to Bijodaira (7 min), then highland bus to Murodo (50 min). Allow 2.5\u20133 hours to the Snow Wall including connections.",
+          "cedar", "At Bijodaira, see the giant cedar near the station if the bus connection allows. The highland bus takes you to the snow.", "bijodaira"),
+        row("Mid-morning", "Murodo: allow 45\u201360 minutes for the Snow Wall walk and photos. The tallest section is about 15 minutes from the entrance.",
+          "snowWall", "The snow corridor is the main stop. Add the pond only if the path is open and it won't put your onward connection at risk.", "murodo"),
+        linkedRow("Late morning", "Sit-down lunch at Murodo Terminal. Allow for queues and work back from the Ogizawa bus.", "Restaurant Tateyama (not the standing soba counter)", "https://www.alpen-route.com/en/how-to-enjoy/food/",
+          "murodo", "If the sit-down queue is long, use the quick meal or packed snack. The crossings don't wait for lunch.", "murodo"),
+        row("Early afternoon", "Tunnel bus to Daikanbo (10 min), ropeway to Kurobedaira (7 min), then cable car to Kurobeko (5 min). Stop at the Daikanbo viewpoint if clear.",
+          "ropeway", "Look into the gorge from the Daikanbo terrace before boarding the ropeway. Skip the terrace in poor visibility.", "daikanbo"),
+        row("Mid-afternoon", "Walk across Kurobe Dam (15 min, plus a photo stop if time), then electric bus to Ogizawa (16 min).",
+          "dam", "The summer water release isn't a May activity. The reservoir and gorge are visible from the walkway.", "dam"),
+        linkedRow("Late afternoon", "Ogizawa to Nagano by bus (about 1 h 50 min). Check the final departure before booking the mountain ticket.", "Alpico timetable", ogizawaBus,
+          "dam", "The bus to Nagano is separate from the Alpine crossing. Leave queue time at Ogizawa.", "ogizawa"),
+        linkedRow("If time allows", "Sit-down dinner: Shinshu soba opposite Nagano Station.", "Sobatei Aburaya", "https://shokutabinagano.com/149/",
+          "soba", "Get food for the train instead if a seated meal would make you miss the last practical connection.", "nagano"),
+        row("Evening", "Hokuriku Shinkansen from Nagano to Tokyo (about 80\u2013100 min), then JR Chuo Rapid to Shinjuku (about 15 min) for the hotel.",
+          "hokuriku", "If you can't reach Tokyo at a sensible hour, keep Nagano as the overnight fallback and travel early the next morning.", "shinjukuRail")
       ],
-      note: "Don't count on a fixed connection: check for a later Ogizawa bus or transport via Shinano-Omachi. If you reach Nagano too late for Tokyo, stay there and go in the morning.",
+      backup: row("Backup", "Don't count on a fixed connection: check for a later Ogizawa bus or transport via Shinano-Omachi. If you reach Nagano too late for Tokyo, stay there and go in the morning.",
+        "hokuriku", "Choose flexible Tokyo hotel terms for the first night so a late mountain connection doesn't lock you into a room you can't reach.", "nagano"),
       bookings: [
         task("Book", "Early west-to-east Alpine Route ticket from Tateyama toward Ogizawa. Check the 2027 sales date and snow-wall operation.", "Official Alpine Route web tickets", "https://tateyama-kurobe-webservice.jp/AlpenTour/html/VW001W0010.html?lang=en"),
         task("Confirm", "Ogizawa to Nagano bus is currently non-reserved. Check schedule and queue early; choose a flexible onward Tokyo train.", "Ogizawa bus timetable", ogizawaBus),
@@ -308,14 +385,21 @@
     {
       id: "may18", date: "Tue, May 18", short: "18 May", country: "Japan", title: "Old Tokyo and live sumo", tab: "Tokyo + sumo", area: "tokyo", sleep: "Tokyo",
       items: [
-        linkedRow("08:00–09:00", "Sit-down miso soup and rice-ball breakfast in Asakusa.", "MISOJYU Asakusa", "https://s.tabelog.com/en/tokyo/A1311/A131102/13223128/"),
-        row("09:00–11:15", "Senso-ji and Nakamise; optional kitchenware browsing in Kappabashi"),
-        linkedRow("11:30–12:45", "Sit-down lunch: classic Asakusa tendon, a tempura rice bowl.", "Daikokuya Tempura, main shop", "https://s.tabelog.com/en/tokyo/A1311/A131102/13003696/"),
-        row("13:00–14:15", "Head to Ryogoku and enter the arena before the top divisions"),
-        linkedRow("14:15–18:00", "May Grand Sumo Tournament at Ryogoku Kokugikan, if tickets are secured.", "Japan Sumo Association schedule", sumo),
-        linkedRow("18:45–20:15", "Sit-down wagyu sukiyaki dinner back in Asakusa. Book by the restaurant's latest seating.", "Asakusa Imahan, Kokusai Street", imahan)
+        linkedRow("08:00–09:00", "Sit-down miso soup and rice-ball breakfast in Asakusa.", "MISOJYU Asakusa", "https://s.tabelog.com/en/tokyo/A1311/A131102/13223128/",
+          "asakusa", "Start in the main Asakusa district so you're close to the temple after breakfast.", "asakusa"),
+        row("09:00–11:15", "Senso-ji and Nakamise; optional kitchenware browsing in Kappabashi",
+          "asakusa", "See Senso-ji first. Walk west to Kappabashi only if it leaves time for lunch and getting across the river.", "asakusa"),
+        linkedRow("11:30–12:45", "Sit-down lunch: classic Asakusa tendon, a tempura rice bowl.", "Daikokuya Tempura, main shop", "https://s.tabelog.com/en/tokyo/A1311/A131102/13003696/",
+          "tendon", "Keep the arena arrival fixed. If the main shop's queue is long, use a nearby lunch option.", "asakusa"),
+        row("13:00–14:15", "Head to Ryogoku and enter the arena before the top divisions",
+          "kokugikan", "Go to Ryogoku Kokugikan, next to JR Ryogoku Station. Allow time for ticket checks and finding your seats.", "ryogoku"),
+        linkedRow("14:15–18:00", "May Grand Sumo Tournament at Ryogoku Kokugikan, if tickets are secured.", "Japan Sumo Association schedule", sumo,
+          "kokugikan", "Use the official schedule for the actual day's bouts and ticket rules. The upper-division matches happen later in the day.", "ryogoku"),
+        linkedRow("18:45–20:15", "Sit-down wagyu sukiyaki dinner back in Asakusa. Book by the restaurant's latest seating.", "Asakusa Imahan, Kokusai Street", imahan,
+          "sukiyaki", "Reserve the Kokusai Street branch for three. Allow for the post-sumo crowd before choosing a seating time.", "asakusa")
       ],
-      note: "If sumo sells out, keep the same meals and use the afternoon for Kappabashi or Akihabara. Any workshop is an optional replacement, not an extra obligation.",
+      backup: row("Backup", "If sumo sells out, keep the same meals and use the afternoon for Kappabashi or Akihabara. Any workshop is an optional replacement, not an extra obligation.",
+        "asakusa", "Kappabashi is close to Asakusa, so it's the simpler backup if you want to keep the dinner reservation.", "kappabashi"),
       bookings: [
         task("Book", "Three seats at the May tournament. The official calendar lists April 10, 2027 as the advance-sale date.", "Official sumo schedule and ticket information", sumo),
         task("Book", "Asakusa Imahan dinner for three. Ask for 18:45 and confirm the reservation cutoff.", "Imahan restaurant and reservations", imahan)
@@ -324,15 +408,23 @@
     {
       id: "may19", date: "Wed, May 19", short: "19 May", country: "Japan", title: "Mt. Fuji flower fields (proposed extension)", tab: "Fuji flowers", tabDetail: "Proposed extension", area: "fuji", sleep: "Tokyo if staying on",
       items: [
-        linkedRow("06:30–07:10", "Sit-down hotel breakfast by Shinjuku Station before the bus.", "Southern Tower Dining", tokyoBreakfast),
-        linkedRow("Early morning", "Reserved highway bus from Shinjuku to Kawaguchiko. Connect by local bus to the flower festival near Lake Motosuko.", "Fujikyu bus information", fujiBus),
-        linkedRow("Mid-morning", "Fuji Shibazakura Festival: pink moss phlox fields with a Fuji view if clear.", "Fuji Motosuko Resort and bloom updates", fujiResort),
-        linkedRow("Around 13:00", "Sit-down lunch near Kawaguchiko Station: thick local noodles and vegetables in miso broth.", "Houtou Fudou, Kawaguchiko Station branch", "https://www.houtou-fudou.jp/english.html"),
-        row("Early afternoon", "Optional lakeside stroll if visibility and the return bus leave time"),
-        linkedRow("Late afternoon", "Return to Shinjuku by reserved highway bus.", "Fujikyu bus information", fujiBus),
-        linkedRow("Around 19:00", "Sit-down tempura dinner in Shinjuku; leave a buffer for highway traffic.", "Tsunahachi Tsunohazuan", tsunahachi)
+        linkedRow("06:30–07:10", "Sit-down hotel breakfast by Shinjuku Station before the bus.", "Southern Tower Dining", tokyoBreakfast,
+          "shinjuku", "Check breakfast hours against your bus ticket and leave time to find the coach departure floor.", "shinjuku"),
+        linkedRow("Early morning", "Reserved highway bus from Shinjuku to Kawaguchiko. Connect by local bus to the flower festival near Lake Motosuko.", "Fujikyu bus information", fujiBus,
+          "fuji", "The festival isn't at Kawaguchiko Station. Check the seasonal shuttle both ways before buying the highway bus.", "kawaguchiko"),
+        linkedRow("Mid-morning", "Fuji Shibazakura Festival: pink moss phlox fields with a Fuji view if clear.", "Fuji Motosuko Resort and bloom updates", fujiResort,
+          "flowers", "This is a flower-season reference, not a forecast: check both the bloom report and mountain visibility.", "motosuko"),
+        linkedRow("Around 13:00", "Sit-down lunch near Kawaguchiko Station: thick local noodles and vegetables in miso broth.", "Houtou Fudou, Kawaguchiko Station branch", "https://www.houtou-fudou.jp/english.html",
+          "hoto", "Hoto is a hearty local dish. Eat after the festival shuttle returns, with enough buffer for the highway bus.", "kawaguchiko"),
+        row("Early afternoon", "Optional lakeside stroll if visibility and the return bus leave time",
+          "fuji", "Pick a nearby shore stop rather than trying to circle the lake. Save time to collect anything at the station."),
+        linkedRow("Late afternoon", "Return to Shinjuku by reserved highway bus.", "Fujikyu bus information", fujiBus,
+          "shinjuku", "Use the departure point on your ticket and allow for highway traffic on the way back.", "kawaguchiko"),
+        linkedRow("Around 19:00", "Sit-down tempura dinner in Shinjuku; leave a buffer for highway traffic.", "Tsunahachi Tsunohazuan", tsunahachi,
+          "tendon", "Choose a flexible dinner reservation after you have a return coach time.", "shinjuku")
       ],
-      note: "Only use this extension if your onward flight permits a full day. Check 2027 festival dates, live bloom conditions and Fuji visibility; keep Tokyo as the backup if flowers or weather disappoint.",
+      backup: row("Backup", "Only use this extension if your onward flight permits a full day. Check 2027 festival dates, live bloom conditions and Fuji visibility; keep Tokyo as the backup if flowers or weather disappoint.",
+        "shinjuku", "If you skip Fuji, don't add another hotel change. Stay in Tokyo for the day and leave time for your flight.", "shinjuku"),
       bookings: [
         task("Book if extending", "Reserve round-trip Shinjuku–Kawaguchiko seats for three after confirming your flight dates. Check the festival shuttle separately.", "Fujikyu highway bus", fujiBus),
         task("Confirm", "Check the 2027 festival dates, opening hours and admission before buying. The May 19 bloom is not guaranteed.", "Official festival information", fujiResort),
@@ -346,10 +438,14 @@
       title: "Kii-Katsuura straight to Tokyo", tab: "Train to Tokyo", area: "directTokyo", sleep: "Tokyo (Shinjuku)",
       items: [
         ...coastToNagoya,
-        linkedRow("Midday", "Change trains at Nagoya. Allow 45\u201360 minutes for lunch and the platform change. Try Yabaton miso pork cutlet if the line is short; grab an ekiben if it isn't.", "Yabaton, Nagoya Station ESCA", "https://japantravel.navitime.com/en/area/jp/spot/02301-4500225/"),
-        linkedRow("Early afternoon", "Nozomi Shinkansen from Nagoya to Tokyo Station (about 1 h 40 min). Aim to arrive around 15:00\u201315:30.", "Nagoya to Tokyo travel times", nozomiInfo),
-        row("Mid-afternoon", "JR Chuo Rapid to Shinjuku (about 15 min), then check in. Allow around 7 hours from Kamenoi to your Tokyo hotel."),
-        row("Evening", "Easy dinner near the hotel and a short Shinjuku walk if you have energy.")
+        linkedRow("Midday", "Change trains at Nagoya. Allow 45\u201360 minutes for lunch and the platform change. Try Yabaton miso pork cutlet if the line is short; grab an ekiben if it isn't.", "Yabaton, Nagoya Station ESCA", "https://japantravel.navitime.com/en/area/jp/spot/02301-4500225/",
+          "cutlet", "Eat before boarding if you have time. Keep the SmartEX departure and platform handy while you're in the station.", "nagoya"),
+        linkedRow("Early afternoon", "Nozomi Shinkansen from Nagoya to Tokyo Station (about 1 h 40 min). Aim to arrive around 15:00\u201315:30.", "Nagoya to Tokyo travel times", nozomiInfo,
+          "nozomi", "This is the direct Tokaido Shinkansen. Check if your suitcases require oversized-baggage seats.", "tokyo"),
+        row("Mid-afternoon", "JR Chuo Rapid to Shinjuku (about 15 min), then check in. Allow around 7 hours from Kamenoi to your Tokyo hotel.",
+          "shinjuku", "Check your hotel's nearest exit before carrying bags through Shinjuku Station.", "shinjukuRail"),
+        row("Evening", "Easy dinner near the hotel and a short Shinjuku walk if you have energy.",
+          "shinjuku", "Keep the first evening flexible. Check tomorrow's Fuji weather and confirm the bus or choose a backup.", "shinjukuRail")
       ],
       bookings: [
         task("Book", "Reserve the Nanki to Nagoya after confirming the May 2027 timetable.", "JR West train booking", jrWest),
@@ -360,14 +456,21 @@
     may17: {
       title: "Fuji if clear, Tokyo or Kamakura otherwise", tab: "Fuji or Tokyo", tabDetail: "Pick one", area: "fuji", sleep: "Tokyo (same hotel)",
       items: [
-        linkedRow("Fuji: morning", "If Fuji is visible, take the direct bus from Busta Shinjuku to Kawaguchiko (about 1 h 45 min each way, traffic permitting).", "Fujikyu highway bus", fujiBus),
-        linkedRow("Fuji: late morning", "Take the Red Line bus to Oishi Park for a short lakeside walk and Fuji views. Swap this for the Motosuko pink flower fields only if the festival is open and bloom reports are good.", "Lake Kawaguchiko and Oishi Park", lakeGuide),
-        linkedRow("Fuji: lunch", "Sit down for hoto noodles near Kawaguchiko Station. Leave time for the return bus to Shinjuku.", "Houtou Fudou, Kawaguchiko Station branch", "https://www.houtou-fudou.jp/english.html"),
-        linkedRow("Tokyo backup", "If Fuji is cloudy or you're tired, start at Meiji Shrine, have lunch in Omotesando, then browse Cat Street on the way to Shibuya Crossing.", "GO TOKYO: Harajuku and Omotesando", harajukuGuide),
-        linkedRow("Kamakura option", "If you'd rather see the coast, take a Zushi-bound JR train from Shinjuku (about 1 hour) and the Enoden to Hase. Visit the Great Buddha and Hasedera, then have lunch nearby.", "Kamakura transport and sights", kamakuraGuide),
-        row("Evening", "Return to the same Tokyo hotel. May 18 stays reserved for Asakusa and sumo.")
+        linkedRow("Fuji: morning", "If Fuji is visible, take the direct bus from Busta Shinjuku to Kawaguchiko (about 1 h 45 min each way, traffic permitting).", "Fujikyu highway bus", fujiBus,
+          "fuji", "Check visibility before committing. Reserve outbound and return seats together if the change policy works for you.", "shinjuku"),
+        linkedRow("Fuji: late morning", "Take the Red Line bus to Oishi Park for a short lakeside walk and Fuji views. Swap this for the Motosuko pink flower fields only if the festival is open and bloom reports are good.", "Lake Kawaguchiko and Oishi Park", lakeGuide,
+          "fuji", "Oishi Park is the simpler choice. Lake Motosuko is a different stop and needs its own shuttle connection.", "oishi"),
+        linkedRow("Fuji: lunch", "Sit down for hoto noodles near Kawaguchiko Station. Leave time for the return bus to Shinjuku.", "Houtou Fudou, Kawaguchiko Station branch", "https://www.houtou-fudou.jp/english.html",
+          "hoto", "Eat after your lakeside stop. If the queue is long, don't risk missing the reserved coach.", "kawaguchiko"),
+        linkedRow("Tokyo backup", "If Fuji is cloudy or you're tired, start at Meiji Shrine, have lunch in Omotesando, then browse Cat Street on the way to Shibuya Crossing.", "GO TOKYO: Harajuku and Omotesando", harajukuGuide,
+          "shibuya", "This is the lowest-effort option after Kumano. Start later and drop either the shops or the shrine if tired.", "meiji"),
+        linkedRow("Kamakura option", "If you'd rather see the coast, take a Zushi-bound JR train from Shinjuku (about 1 hour) and the Enoden to Hase. Visit the Great Buddha and Hasedera, then have lunch nearby.", "Kamakura transport and sights", kamakuraGuide,
+          "kamakura", "Check temple closing times first. The Buddha and Hasedera are both walkable from Hase Station.", "hase"),
+        row("Evening", "Return to the same Tokyo hotel. May 18 stays reserved for Asakusa and sumo.",
+          "shinjuku", "No hotel move tonight. Leave the evening flexible depending on how far you went.", "shinjukuRail")
       ],
-      note: "Pick one plan, not all three. Keep the Tokyo backup flexible, and skip the extra flower shuttle if the festival is closed or past peak.",
+      backup: row("Backup", "Pick one plan, not all three. Keep the Tokyo backup flexible, and skip the extra flower shuttle if the festival is closed or past peak.",
+        "shibuya", "Decide the night before if bus reservations or bad weather make the choice easy. The Tokyo plan needs no intercity ticket.", "meiji"),
       bookings: [
         task("For Fuji", "Check visibility and the bus change policy. Reserve round-trip seats for three and allow a traffic buffer.", "Fujikyu highway bus", fujiBus),
         task("Optional", "Check the May 2027 festival dates, live blooms and the last shuttle back to Kawaguchiko before choosing the flower fields.", "Official Shibazakura festival", fujiResort)
@@ -380,22 +483,31 @@
       items: [
         ...coastToNagoya,
         ...lunchAndTsuruga,
-        row(kanazawaSample.window, `Tsurugi Shinkansen to Kanazawa (${kanazawaSample.duration}). Get off here rather than continuing to Toyama.`),
-        linkedRow("Evening", "Check in near Kanazawa Station. Have a sit-down seafood dinner and keep the garden and market for tomorrow.", "Visit Kanazawa", kanazawaGuide)
+        row(kanazawaSample.window, `Tsurugi Shinkansen to Kanazawa (${kanazawaSample.duration}). Get off here rather than continuing to Toyama.`,
+          "hokuriku", "Keep the transfer at Tsuruga short. Check the exit closest to your Kanazawa hotel when you arrive.", "kanazawa"),
+        linkedRow("Evening", "Check in near Kanazawa Station. Have a sit-down seafood dinner and keep the garden and market for tomorrow.", "Visit Kanazawa", kanazawaGuide,
+          "sushi", "If arriving after the shops close, eat near the station. Ask whether you can leave suitcases after checkout.", "kanazawa")
       ],
-      note: "It's about 7 h 45 min between stations in the sample timetable, plus hotel walks. This route replaces the Snow Wall, not the May 18 sumo plan.",
+      backup: row("Timing", "It's about 7 h 45 min between stations in the sample timetable, plus hotel walks. This route replaces the Snow Wall, not the May 18 sumo plan.",
+        "hokuriku", "If you end up arriving late, have dinner near the hotel and leave the sights for the next morning.", "kanazawa"),
       bookings: [task("Book", "Confirm the 2027 Nanki, Shirasagi and Tsurugi connections. Stay near Kanazawa Station May 16 and ask about storing bags after checkout.", "JR West train booking", jrWest)]
     },
     may17: {
       title: "Kanazawa markets, garden and old streets", tab: "Kanazawa", area: "kanazawaSights", sleep: "Tokyo (Shinjuku)",
       items: [
-        row("Morning", "Check out and leave bags at the hotel if arranged. Walk to Omicho Market for a seafood breakfast."),
-        linkedRow("Late morning", "Walk to Kenrokuen Garden. See the pond, stone lantern and bridges; add a short look at Kanazawa Castle Park if you have time.", "Kenrokuen hours and sights", kenrokuenGuide),
-        linkedRow("Lunch and early afternoon", "Head to Higashi Chaya for a sit-down lunch, old teahouse streets and a tea or dessert stop.", "Visit Kanazawa", kanazawaGuide),
-        row("Late afternoon", "Pick up bags and take the direct Hokuriku Shinkansen from Kanazawa to Tokyo (about 2.5\u20133 h). Change to the JR Chuo Rapid for Shinjuku (about 15 min)."),
-        row("Evening", "Check in near Shinjuku Station; have dinner there or pick up a station bento if you arrive late.")
+        row("Morning", "Check out and leave bags at the hotel if arranged. Walk to Omicho Market for a seafood breakfast.",
+          "omicho", "Allow 15–20 minutes from the station area. Confirm the stall or restaurant opens early enough for breakfast.", "omicho"),
+        linkedRow("Late morning", "Walk to Kenrokuen Garden. See the pond, stone lantern and bridges; add a short look at Kanazawa Castle Park if you have time.", "Kenrokuen hours and sights", kenrokuenGuide,
+          "kenrokuen", "Go to the lantern by Kasumigaike Pond. Castle Park is next door, but skip it if you want more time in Higashi Chaya.", "kenrokuen"),
+        linkedRow("Lunch and early afternoon", "Head to Higashi Chaya for a sit-down lunch, old teahouse streets and a tea or dessert stop.", "Visit Kanazawa", kanazawaGuide,
+          "higashi", "Leave about half an hour to get back to the station area and extra time to reclaim your bags.", "higashiChaya"),
+        row("Late afternoon", "Pick up bags and take the direct Hokuriku Shinkansen from Kanazawa to Tokyo (about 2.5\u20133 h). Change to the JR Chuo Rapid for Shinjuku (about 15 min).",
+          "hokuriku", "Pick a direct service when checking trains. Work back from its departure to set your last sightseeing stop.", "tokyo"),
+        row("Evening", "Check in near Shinjuku Station; have dinner there or pick up a station bento if you arrive late.",
+          "shinjuku", "Sleep in Shinjuku so there's no intercity travel before the Asakusa and sumo day.", "shinjukuRail")
       ],
-      note: "Keep the market, Kenrokuen and Higashi Chaya as the three anchors. Pick your Tokyo train first so you know when to collect your bags.",
+      backup: row("Timing", "Keep the market, Kenrokuen and Higashi Chaya as the three anchors. Pick your Tokyo train first so you know when to collect your bags.",
+        "kenrokuen", "If short on time, skip the extra castle stop rather than rushing through the garden or missing the train.", "kenrokuen"),
       bookings: [
         task("Book", "Reserve a direct Shinkansen to Tokyo and leave time to pick up the suitcases. Verify May 2027 times.", "JR East Hokuriku Shinkansen", hokuriku),
         task("Book", "Stay near Shinjuku Station from May 17.", "Suggested Shinjuku hotel", tokyoHotel)
@@ -407,24 +519,36 @@
       title: "Kii-Katsuura to Matsumoto", tab: "Train to Matsumoto", area: "matsumotoTransfer", sleep: "Matsumoto",
       items: [
         ...coastToNagoya,
-        linkedRow("Midday", "Allow 45\u201360 minutes in Nagoya for a sit-down lunch and a platform change. Try miso pork cutlet or get an ekiben if the line is long.", "Yabaton, Nagoya Station ESCA", "https://japantravel.navitime.com/en/area/jp/spot/02301-4500225/"),
-        linkedRow("Afternoon", "Take the Shinano limited express from Nagoya to Matsumoto (about 2 h). Don't take the train towards Toyama.", "Matsumoto rail access", matsumotoAccess),
-        row("Evening", "Stay near Matsumoto Station. Sit down for Shinshu soba and pick up breakfast or a trail snack for the morning.")
+        linkedRow("Midday", "Allow 45\u201360 minutes in Nagoya for a sit-down lunch and a platform change. Try miso pork cutlet or get an ekiben if the line is long.", "Yabaton, Nagoya Station ESCA", "https://japantravel.navitime.com/en/area/jp/spot/02301-4500225/",
+          "cutlet", "Choose your Shinano first so you know how much lunch time you really have.", "nagoya"),
+        linkedRow("Afternoon", "Take the Shinano limited express from Nagoya to Matsumoto (about 2 h). Don't take the train towards Toyama.", "Matsumoto rail access", matsumotoAccess,
+          "shinano", "Check the stop list on the train to make sure it serves Matsumoto. Reserve seats for the group.", "matsumoto"),
+        row("Evening", "Stay near Matsumoto Station. Sit down for Shinshu soba and pick up breakfast or a trail snack for the morning.",
+          "soba", "Confirm the latest time you can pick bags up after your visit to Kamikochi.", "matsumoto")
       ],
-      note: "About 7 hours hotel to hotel with lunch and good connections. Check luggage storage for May 17 so you can take just a daypack to Kamikochi.",
+      backup: row("Timing", "About 7 hours hotel to hotel with lunch and good connections. Check luggage storage for May 17 so you can take just a daypack to Kamikochi.",
+        "matsumoto", "If the hotel can't hold your bags, check the station locker sizes and hours before checkout.", "matsumoto"),
       bookings: [task("Book", "Check the May 2027 Nanki and Shinano connection. Book one night in Matsumoto and confirm late bag pickup on May 17.", "Matsumoto access guide", matsumotoAccess)]
     },
     may17: {
       title: "Kamikochi valley walk, then Tokyo", tab: "Kamikochi", area: "kamikochiValley", sleep: "Tokyo (Shinjuku)",
       items: [
-        row("Early morning", "Eat breakfast, check out and leave the suitcases at the hotel or station. Pack a warm layer and a snack."),
-        linkedRow("Morning", "Take the Alpico train to Shin-Shimashima (about 30 min), then the reserved bus to Taisho Pond (about 55 min). Allow 1.5\u20132 h from Matsumoto with the transfer.", "Alpico train and bus timetable", kamikochiBus),
-        linkedRow("Late morning", "Walk from Taisho Pond past Tashiro Pond to Kappa Bridge (about 75 min before photos). It's an easy valley walk, not a summit hike.", "Kamikochi walking guide", kamikochiWalk),
-        row("Lunch", "Sit down for lunch near Kappa Bridge if the restaurants are open, or use the packed backup. Walk 5\u201310 minutes to Kamikochi Bus Terminal."),
-        linkedRow("Early afternoon", "Take the reserved return bus to Shin-Shimashima (about 65 min), then the train to Matsumoto (about 30 min). Allow 1.5\u20132 h including the connection.", "Alpico return timetable", kamikochiBus),
-        linkedRow("Late afternoon", "Collect the suitcases and take the Azusa to Shinjuku (about 2.5\u20133 h). Leave a buffer between your bus and JR departure.", "JR East Azusa", azusaInfo),
-        row("Evening", "Check in near Shinjuku Station and have dinner. May 18 stays reserved for Asakusa and sumo."),
-        row("Bad-weather backup", "If the trail is closed or the weather is poor, visit Matsumoto Castle instead, then take the Azusa to Tokyo.")
+        row("Early morning", "Eat breakfast, check out and leave the suitcases at the hotel or station. Pack a warm layer and a snack.",
+          "matsumoto", "Take just the daypack. Keep the bag-storage receipt and train and bus reservations accessible.", "matsumoto"),
+        linkedRow("Morning", "Take the Alpico train to Shin-Shimashima (about 30 min), then the reserved bus to Taisho Pond (about 55 min). Allow 1.5\u20132 h from Matsumoto with the transfer.", "Alpico train and bus timetable", kamikochiBus,
+          "kamikochi", "Get off at Taisho Pond to walk one way. You don't need to ride all the way to the terminal on the way in.", "taishoPond"),
+        linkedRow("Late morning", "Walk from Taisho Pond past Tashiro Pond to Kappa Bridge (about 75 min before photos). It's an easy valley walk, not a summit hike.", "Kamikochi walking guide", kamikochiWalk,
+          "kamikochi", "Use the signed trails and add time for photos. If the path is closed, don't try to complete the walk.", "kappaBridge"),
+        row("Lunch", "Sit down for lunch near Kappa Bridge if the restaurants are open, or use the packed backup. Walk 5\u201310 minutes to Kamikochi Bus Terminal.",
+          "kamikochi", "Check the return bus on your reservation and end the walk near the terminal, not back at Taisho Pond.", "kamikochiTerminal"),
+        linkedRow("Early afternoon", "Take the reserved return bus to Shin-Shimashima (about 65 min), then the train to Matsumoto (about 30 min). Allow 1.5\u20132 h including the connection.", "Alpico return timetable", kamikochiBus,
+          "kamikochi", "Leave time for the train connection and bag pickup before the Azusa.", "kamikochiTerminal"),
+        linkedRow("Late afternoon", "Collect the suitcases and take the Azusa to Shinjuku (about 2.5\u20133 h). Leave a buffer between your bus and JR departure.", "JR East Azusa", azusaInfo,
+          "azusa", "Book the Azusa after you know your bus times; don't make the connection too tight.", "shinjukuRail"),
+        row("Evening", "Check in near Shinjuku Station and have dinner. May 18 stays reserved for Asakusa and sumo.",
+          "shinjuku", "Go straight to the hotel before dinner if you're carrying the suitcases.", "shinjukuRail"),
+        row("Bad-weather backup", "If the trail is closed or the weather is poor, visit Matsumoto Castle instead, then take the Azusa to Tokyo.",
+          "matsumoto", "Check castle opening hours and keep the same onward Tokyo train unless you deliberately move it.", "matsumotoCastle")
       ],
       bookings: [
         task("Book", "Reserve both directions for three. Get off at Taisho Pond outbound; book the return from Kamikochi Bus Terminal.", "Alpico bus reservations", kamikochiBus),
@@ -449,6 +573,10 @@
     peak: { name: "The Peak after dark", xy: [22.271, 114.150], day: "may10", type: "stop", region: "hongkong" },
     basketball: { name: "Yuen Wo basketball, Sha Tin", xy: [22.388, 114.195], day: "may11", type: "stop", region: "hongkong" },
     river: { name: "Shing Mun River walk", xy: [22.3820, 114.1930], day: "may09", type: "stop", region: "hongkong1" },
+    newTownPlaza: { name: "New Town Plaza", xy: [22.3808, 114.1884], day: "may09", type: "stop", region: "hongkong1" },
+    sheungWan: { name: "Sheung Wan antique streets", xy: [22.2840, 114.1501], day: "may10", type: "stop", region: "hongkong2" },
+    pmq: { name: "PMQ workshops", xy: [22.2830, 114.1510], day: "may10", type: "optional", region: "hongkong2", source: "https://www.pmq.org.hk/shop/" },
+    taiKwun: { name: "Tai Kwun", xy: [22.2816, 114.1542], day: "may10", type: "optional", region: "hongkong2", source: "https://www.taikwun.hk/en/" },
     mongkok: { name: "Mee & Gee vintage, Mong Kok", xy: [22.318142, 114.170678], day: "may11", type: "stop", region: "hongkong3" },
     harbour: { name: "Tsim Sha Tsui harbour walk", xy: [22.2936, 114.1704], day: "may11", type: "stop", region: "hongkong3" },
     kix: { name: "Kansai airport (KIX)", xy: [34.434, 135.244], day: "may12", type: "stop", region: "osakaAirport", detail: "HK Express UO898 lands at 16:05 Japan time. Not booked." },
@@ -461,7 +589,8 @@
     tanabe: { name: "Kii-Tanabe: rail-to-bus connection", xy: [33.733, 135.384], day: "may13", type: "stop", region: "kumano" },
     hosshinmon: { name: "Forest walk start: Hosshinmon area", xy: [33.8617, 135.7206], day: "may13", type: "stop", region: "kumano", detail: "Approximate trailhead-area pin, not a navigation coordinate." },
     hongu: { name: "Hongu shrine / giant torii area", xy: [33.8409, 135.7736], day: "may13", type: "stop", label: "Kumano", region: "kumano", detail: "May 13-15 Kumano section: Yunomine -> Koguchi -> Nachi/coast, not one hotel." },
-    yunomine: { name: "Yunomine first-night area", xy: [33.8287, 135.7574], day: "may13", type: "stay", region: "kumano", detail: "May 13 night; Kawayu is the alternative if choosing Fujiya. Exact inn not booked." },
+    yunomine: { name: "Yunomine Onsen village", xy: [33.8287, 135.7574], day: "may13", type: "stop", region: "kumano", detail: "Bus stop and hot-spring village; continue on foot to Yunomineso for the night." },
+    yunomineso: { name: "Ryokan Yunomineso", xy: [33.824054, 135.754311], day: "may13", type: "stay", region: "kumano", detail: "May 13 overnight. Plan to check in by 18:00 for dinner at 18:30.", source: "https://yunominesou.com/access-en" },
     ukegawa: { name: "Ukegawa: mountain-day start", xy: [33.8215, 135.7887], day: "may14", type: "stop", region: "kumano" },
     hyakken: { name: "Mountain lookout: Hyakken-gura", xy: [33.8005, 135.8204], day: "may14", type: "stop", region: "kumano", source: "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/kogumotori-goe/" },
     koguchi: { name: "Koguchi Village by WhyKumano", xy: [33.7600103, 135.8414106], day: "may14", type: "stay", region: "kumanoStays", detail: "New pick for May 14: two private twins and shared bathrooms. Dinner and breakfast included on the selected rate. Not booked.", source: koguchiStay, sourceLabel: "Check rooms for May 14" },
@@ -479,6 +608,7 @@
     kenrokuen: { name: "Kenrokuen Garden", xy: [36.562, 136.6627], day: "may17", type: "stop", region: "kanazawaSights", detail: "Garden paths, stone lantern and pond. Check hours and admission.", source: kenrokuenGuide },
     higashiChaya: { name: "Higashi Chaya district", xy: [36.5728, 136.6669], day: "may17", type: "stop", region: "kanazawaSights", detail: "Old teahouse streets, sit-down lunch and a tea or dessert stop.", source: kanazawaGuide },
     matsumoto: { name: "Matsumoto Station", xy: [36.2305, 137.964], day: "may16", type: "stay", label: "Matsumoto", region: "matsumotoTransfer", detail: "Stay nearby May 16. Leave the big bags here for Kamikochi and pick them up before the Azusa.", source: matsumotoAccess },
+    matsumotoCastle: { name: "Matsumoto Castle", xy: [36.2387, 137.9690], day: "may17", type: "optional", region: "kamikochiValley", source: "https://www.matsumoto-castle.jp/lang/" },
     shinShimashima: { name: "Shin-Shimashima Station", xy: [36.1898, 137.8218], day: "may17", type: "stop", region: "kamikochiValley", detail: "Transfer between the Alpico local train and the reserved Kamikochi bus.", source: kamikochiBus },
     taishoPond: { name: "Taisho Pond bus stop", xy: [36.2285, 137.6194], day: "may17", type: "stop", region: "kamikochiValley", detail: "Get off here to walk the valley in one direction towards Kappa Bridge.", source: kamikochiWalk },
     kappaBridge: { name: "Kappa Bridge", xy: [36.2487, 137.638], day: "may17", type: "stop", label: "Kamikochi", region: "kamikochiValley", detail: "Bridge and mountains at the end of the valley walk. Eat lunch nearby, then walk to the bus terminal.", source: kamikochiWalk },
@@ -838,27 +968,133 @@
     { day: "may10", kind: "rail", regions: ["hongkong", "hongkong2"], coords: path("central", "peak"), title: "Bus or tram to the Peak; schematic connection only." }
   ];
 
+  const connect = (kind, ...ids) => ({ kind, coords: path(...ids) });
+  const dailyScenes = {
+    hkArrival: { overview: "hongkong", tab: "Airport transfer", ids: ["hkg", "hk"], extra: [connect("rail", "hkg", "hk")],
+      details: { hkg: "Arrival at Terminal 1. Allow time for immigration and baggage before the bus or taxi." },
+      note: "Arrive at HKG, then take a bus or taxi to the Sha Tin base.", regions: [] },
+    hongkong1: { tab: "Sha Tin", ids: ["hk", "newTownPlaza", "taiHing", "paradise", "river"] },
+    hkCentralTransfer: { overview: "hongkong", tab: "MTR from Sha Tin", ids: ["hk", "central"], regions: [],
+      extra: [connect("rail", "hk", "central")],
+      note: "Start in Sha Tin, then take the MTR to Central. Return to Sha Tin after the Peak." },
+    hongkong2: { tab: "Central & the Peak", ids: ["central", "sheungWan", "linHeung", "pmq", "taiKwun", "lanCentral", "taiCheong", "yungKee", "peak"],
+      extra: [connect("walk", "sheungWan", "linHeung", "pmq", "yungKee")],
+      note: "Walk between Sheung Wan and Central, then take the bus or tram up the Peak." },
+    hkBasketball: { overview: "hongkong1", tab: "Sha Tin morning", ids: ["hk", "basketball", "paradise"],
+      note: "Start at the Sha Tin base, walk to the Yuen Wo courts and have lunch before the MTR." },
+    hongkong3: { tab: "Kowloon afternoon", ids: ["mongkok", "lanKowloon", "whampoa", "makManKee", "hingKee", "harbour"],
+      extra: [connect("walk", "mongkok", "hingKee", "makManKee", "harbour")],
+      note: "Take the MTR from Sha Tin to Mong Kok. End with dinner and a harbour walk." },
+    osaka: { tab: "Osaka evening", ids: ["osaka", "namba"], labels: { namba: "Dotonbori & Hozenji" },
+      note: "Tennoji is your base. Dinner and the optional short walk are in Dotonbori." },
+    osakaFlight: { overview: "hongkong", tab: "Hong Kong to Osaka", ids: ["hk", "hkg", "kix"],
+      regions: ["hongkong"], extra: [connect("rail", "hk", "hkg")],
+      note: "Leave Sha Tin for HKG. Depart at 11:20 Hong Kong time and land at 16:05 Japan time (reference only)." },
+    osakaAirport: { tab: "Kansai Airport to Tennoji", ids: ["kix", "bagDrop", "osaka"],
+      labels: { bagDrop: "Yamato bag drop" } },
+    kumanoArrival: { overview: "kumano1", tab: "Train & buses", ids: ["osaka", "tanabe", "hongu", "hosshinmon"],
+      regions: [], extra: [connect("rail", "osaka", "tanabe"), connect("rail", "tanabe", "hongu", "hosshinmon")],
+      note: "Train from Tennoji to Kii-Tanabe, then change buses in Hongu for Hosshinmon-oji." },
+    kumano1: { tab: "Forest walk & onsen", ids: ["hosshinmon", "hongu", "yunomine", "yunomineso"],
+      extra: [connect("walk", "yunomine", "yunomineso")],
+      note: "Walk from Hosshinmon to Hongu, then take the bus to Yunomine. Map lines are approximate, not trail directions." },
+    kumano2: { ids: ["yunomineso", "ukegawa", "hyakken", "koguchi"],
+      regions: [], extra: [connect("rail", "yunomineso", "ukegawa"), connect("walk", "ukegawa", "hyakken", "koguchi")],
+      note: "Taxi to Ukegawa, then hike via the lookout to Koguchi. Use the official trail map for navigation." },
+    kumano3: { ids: ["koguchi", "koguchiTrailhead", "nachi", "falls", "katsuura", "bagPickup"],
+      extra: [connect("walk", "koguchi", "koguchiTrailhead"), connect("walk", "katsuura", "bagPickup")],
+      labels: { bagPickup: "Kamenoi hotel" },
+      note: "Hike from Koguchi to Nachi, then take the bus to Kamenoi on the coast. Use the official trail map for navigation." },
+    toyamaTransfer: { ids: ["bagPickup", "katsuura", "nagoya", "tsuruga", "kanazawa", "toyama", "toyamaExcel"],
+      labels: { kanazawa: "Kanazawa (optional)" } },
+    alpine: { tab: "Snow Wall & crossing" },
+    alpineOnward: { tab: "Onward to Tokyo" },
+    kanazawaSights: { tab: "Kanazawa walk", extra: [connect("walk", "higashiChaya", "kanazawa")] },
+    kanazawaOnward: { tab: "Onward to Tokyo" },
+    kamikochiValley: { tab: "Kamikochi valley" },
+    kamikochiOnward: { tab: "Onward to Tokyo" },
+    matsumotoBackup: { overview: "matsumotoTransfer", tab: "Matsumoto backup", ids: ["matsumoto", "matsumotoCastle"],
+      regions: [], extra: [connect("walk", "matsumoto", "matsumotoCastle")],
+      note: "If the valley walk isn't practical, see Matsumoto Castle and take the same Azusa onward." },
+    tokyo: { extra: [connect("rail", "asakusa", "ryogoku")],
+      labels: { asakusa: "Asakusa / Senso-ji", kappabashi: "Kappabashi (optional)", ryogoku: "Sumo at Ryogoku", akihabara: "Akihabara (backup)" } },
+    fuji: { tab: "Fuji", ids: tokyoFirst ? [...views.fuji.ids, "shinjukuRail"] : views.fuji.ids },
+    westTokyo: { tab: "Tokyo backup" },
+    kamakura: { tab: "Kamakura option" }
+  };
+  const dailyScenesByArea = {
+    hongkong1: ["hongkong1", "hkArrival"],
+    hongkong2: ["hongkong2", "hkCentralTransfer"],
+    hongkong3: ["hongkong3", "hkBasketball"],
+    osaka: ["osaka", "osakaFlight", "osakaAirport"],
+    kumano1: ["kumano1", "kumanoArrival"],
+    alpine: ["alpine", "alpineOnward"],
+    kanazawaSights: ["kanazawaSights", "kanazawaOnward"],
+    kamikochiValley: ["kamikochiValley", "kamikochiOnward", "matsumotoBackup"],
+    fuji: tokyoFirst ? ["fuji", "westTokyo", "kamakura"] : ["fuji"]
+  };
+  const scenesFor = day => dailyScenesByArea[day.area] || [day.area];
+  function dailyScene(key, day) {
+    const scene = dailyScenes[key] || {};
+    const overview = scene.overview || key;
+    const view = views[overview];
+    const rideStops = [...new Set(view.rides?.flatMap(ride => [ride.from, ride.to]) || [])];
+    const regions = scene.regions || [overview];
+    return {
+      overview,
+      ids: scene.ids || (rideStops.length ? rideStops : view.ids),
+      labels: { ...view.labels, ...scene.labels },
+      details: scene.details || {},
+      note: scene.note || view.description,
+      routes: [...legs.filter(leg => leg.day === day.id && leg.regions.some(region => regions.includes(region))), ...(scene.extra || [])]
+    };
+  }
+
   const esc = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   const externalLink = (label, url, className = "") => `<a${className ? ` class="${className}"` : ""} href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
   const rideRoute = (view, ride) => `${view.labels[ride.from]} \u2192 ${view.labels[ride.to]}`;
   const rowLink = item => item.link ? ` ${externalLink(item.link.label, item.link.url)}` : "";
   const mealChoices = (item, render) => item.food ? `: ${item.food.map(id => render(foodSpots[id])).join(" / ")}` : "";
-  const mealLinks = item => mealChoices(item, spot => `${esc(spot.dish)} at ${externalLink(spot.name, foodMapsUrl(spot), spot.featured ? "featured-food-link" : "")}`);
+  const foodLinks = item => item.food.map(id => {
+    const spot = foodSpots[id];
+    return `${esc(spot.dish)} at ${externalLink(spot.name, foodMapsUrl(spot), spot.featured ? "featured-food-link" : "")}`;
+  }).join(" / ");
   const bookingList = day => `<section class="day-bookings" aria-label="What to book for ${esc(day.date)}"><h4>What to book</h4><ul>${day.bookings.map(item => `<li><strong>${esc(item.status)}:</strong> ${esc(item.text)}${item.url ? ` ${externalLink(item.label, new URL(item.url, location.href).href)}` : ""}</li>`).join("")}</ul></section>`;
-  const timeline = day => `<ul class="timeline">${day.items.map(item => `<li><span class="time">${esc(item.time)}</span><span class="timeline-copy">${esc(item.text)}${mealLinks(item)}${item.options.length ? `<span class="meal-options">${item.options.map(option => `<span class="meal-option">&lt;${esc(option)}&gt;</span>`).join(" ")}</span>` : ""}${item.proposed ? '<span class="proposed-label">Proposed addition</span>' : ""}${rowLink(item)}</span></li>`).join("")}</ul>`;
-  function dayTable(day) {
-    const rows = day.note ? [...day.items, row("Backup", day.note)] : day.items;
+  const plainActivity = item => `${esc(item.text)}${item.food ? `: ${foodLinks(item)}` : ""}${rowLink(item)}`;
+  const imageCredit = photo => `${externalLink(photo.author, photo.source)} &middot; ${externalLink(photo.licence, photo.licenceUrl)}`;
+  function activityToggle(item) {
+    const photo = typeof tripPhotos === "undefined" ? null : tripPhotos[item.photo];
+    const pin = points[item.stop];
+    return `<details class="activity-toggle">
+      <summary>${esc(item.text)}</summary>
+      <div class="activity-details">
+        ${photo ? `<figure>
+          <img src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async">
+          <figcaption>${esc(photo.caption)} &middot; ${imageCredit(photo)}</figcaption>
+        </figure>` : ""}
+        <div>
+          <p>${esc(item.detail)}</p>
+          ${pin ? `<p class="activity-pin">${window.L
+            ? `<button type="button" class="map-overview-link" data-daily-focus="${esc(item.stop)}" aria-label="Show ${esc(pin.name)} on the day map">Show on day map</button>`
+            : externalLink("Open stop in Google Maps", pointMapsUrl(pin))}</p>` : ""}
+        </div>
+      </div>
+    </details>${item.food || item.link ? `<p class="activity-links">${item.food ? foodLinks(item) : rowLink(item)}</p>` : ""}`;
+  }
+
+  function dayTable(day, interactive = false) {
+    const rows = day.backup ? [...day.items, day.backup] : day.items;
     const [weekday, date] = day.date.split(", ");
-    return `<table class="day-table" aria-labelledby="day-title">
-      <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Meals &amp; Activities</th></tr></thead>
+    return `<table class="day-table" aria-label="${esc(day.date)}: ${esc(day.title)}">
+      <thead><tr><th scope="col" class="table-date">Date</th><th scope="col">Time</th><th scope="col">Meals &amp; Activities</th></tr></thead>
       <tbody>${rows.map((item, i) => `<tr>
-        ${i === 0 ? `<td rowspan="${rows.length}">${esc(date)} (${esc(weekday)})<br>${esc(day.title)}<br><br>Sleep: ${esc(day.sleep)}</td>` : ""}
+        ${i === 0 ? `<td rowspan="${rows.length}" class="table-date">${esc(date)} (${esc(weekday)})<br>${esc(day.title)}<br><br>Sleep: ${esc(day.sleep)}</td>` : ""}
         <td class="table-time">${esc(item.time)}</td>
-        <td>${esc([item.text, ...item.options].join(item.options.length ? " / " : ""))}${mealLinks(item)}${item.proposed ? " (proposed)" : ""}${rowLink(item)}</td>
+        ${interactive ? `<td class="activity-cell">${activityToggle(item)}</td>` : `<td>${plainActivity(item)}</td>`}
       </tr>`).join("")}</tbody>
     </table>`;
   }
-  const plainDay = day => `${day.date.toUpperCase()}, 2027 - ${day.title}\nOvernight: ${day.sleep}\n${day.items.map(item => `- ${item.time} ${item.text}${mealChoices(item, spot => `${spot.dish} at ${spot.name} (${foodMapsUrl(spot)})`)}${item.options.length ? ` ${item.options.map(option => `<${option}>`).join(" ")}` : ""}${item.proposed ? " [PROPOSED ADDITION]" : ""}${item.link ? ` ${item.link.label}: ${item.link.url}` : ""}`).join("\n")}${day.note ? `\nNote: ${day.note}` : ""}\nWhat to book:\n${day.bookings.map(item => `- ${item.status}: ${item.text}${item.url ? ` ${item.label}: ${new URL(item.url, location.href).href}` : ""}`).join("\n")}`;
+  const plainDay = day => `${day.date.toUpperCase()}, 2027 - ${day.title}\nOvernight: ${day.sleep}\n${day.items.map(item => `- ${item.time} ${item.text}${mealChoices(item, spot => `${spot.dish} at ${spot.name} (${foodMapsUrl(spot)})`)}${item.link ? ` ${item.link.label}: ${item.link.url}` : ""}`).join("\n")}${day.backup ? `\n${day.backup.time}: ${day.backup.text}` : ""}\nWhat to book:\n${day.bookings.map(item => `- ${item.status}: ${item.text}${item.url ? ` ${item.label}: ${new URL(item.url, location.href).href}` : ""}`).join("\n")}`;
   const routeUrl = new URL(`?route=${routeId}#trip-route`, location.href);
   const wholeText = () => `HONG KONG + JAPAN | MAY 9-18, 2027${tokyoFirst ? "" : " + OPTIONAL MAY 19"}\nRoute: ${route.name}\nThis guide does not track bookings. Hong Kong time in Hong Kong, Japan time in Japan (+1 hour).\nSlashes are choices, not several meals.\n\n${["Hong Kong", "Japan"].map(country => `${country.toUpperCase()}\n\n${days.filter(day => day.country === country).map(plainDay).join("\n\n")}`).join("\n\n")}\n\nMap: ${routeUrl.href}\n`;
   const linkedView = params.get("map");
@@ -870,6 +1106,17 @@
   const routeLayers = [];
   const picker = document.querySelector("[data-day-picker]");
   const panel = document.querySelector("[data-day-panel]");
+  const dayHeading = document.querySelector("[data-day-heading]");
+  const dailyCanvas = document.querySelector("#daily-map");
+  const dailyViews = document.querySelector("[data-daily-views]");
+  const dailyStops = document.querySelector("[data-daily-stops]");
+  const dailyNote = document.querySelector("[data-daily-note]");
+  const dailyOverviewLink = document.querySelector(".daily-location [data-return]");
+  const dailyReset = document.querySelector("[data-daily-reset]");
+  const dailyMarkers = new Map();
+  let dailyMap;
+  let dailyLayers;
+  let activeDailyScene;
   const rideGuide = document.querySelector("[data-ride-guide]");
   const travelMaps = document.querySelector("[data-travel-views]");
   const alternateMaps = document.querySelector("[data-alternate-maps]");
@@ -891,14 +1138,89 @@
 
   picker.innerHTML = days.map(day => `<button type="button" data-day="${day.id}" aria-pressed="false">${esc(day.date.split(", ")[0])} ${esc(day.short)}<span>${esc(day.tab)}</span>${day.tabDetail ? `<small>${esc(day.tabDetail)}</small>` : ""}</button>`).join("");
   const overnightStops = [
-    ["hk", "May 9-11"], ["osaka", "May 12"], ["yunomine", "May 13"], ["koguchi", "May 14"], ["katsuura", "May 15"],
+    ["hk", "May 9-11"], ["osaka", "May 12"], ["yunomineso", "May 13"], ["koguchi", "May 14"], ["katsuura", "May 15"],
     ...route.stays
   ];
-  const overnightNames = { hk: "Sha Tin", osaka: "Osaka", yunomine: "Yunomine", koguchi: "Koguchi", katsuura: "Kii-Katsuura", toyama: "Toyama", kanazawa: "Kanazawa", matsumoto: "Matsumoto", tokyo: "Tokyo / Nagano", shinjukuRail: "Tokyo (Shinjuku)" };
+  const overnightNames = { hk: "Sha Tin", osaka: "Osaka", yunomineso: "Yunomine", koguchi: "Koguchi", katsuura: "Kii-Katsuura", toyama: "Toyama", kanazawa: "Kanazawa", matsumoto: "Matsumoto", tokyo: "Tokyo / Nagano", shinjukuRail: "Tokyo (Shinjuku)" };
   document.querySelector("[data-trip-spine]").innerHTML = overnightStops.map(([id, date]) => `<li><button type="button" data-point="${id}">${esc(overnightNames[id])}<small>${esc(date)}</small></button></li>`).join("");
   document.querySelector("[data-stop-directory]").innerHTML = Object.entries(points).filter(([, point]) => Object.hasOwn(views, point.region))
     .map(([id, point]) => `<button type="button" data-point="${id}">${esc(point.name)}</button>`).join("");
-  document.querySelector("[data-all-days]").innerHTML = ["Hong Kong", "Japan"].map(country => `<h2>${country}</h2>${days.filter(day => day.country === country).map(day => `<article class="full-day"><p class="day-date">${esc(day.date)}, 2027</p><h3>${esc(day.title)}</h3><p class="caption">Overnight: ${esc(day.sleep)}</p>${timeline(day)}${day.note ? `<p class="day-note">${esc(day.note)}</p>` : ""}${bookingList(day)}</article>`).join("")}`).join("");
+  document.querySelector("[data-all-days]").innerHTML = ["Hong Kong", "Japan"].map(country => `<h2>${country}</h2>${days.filter(day => day.country === country).map(day => `<article class="full-day"><p class="day-date">${esc(day.date)}, 2027 &middot; Sleep: ${esc(day.sleep)}</p><h3>${esc(day.title)}</h3>${dayTable(day)}${bookingList(day)}</article>`).join("")}`).join("");
+
+  const pointMapsUrl = point => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(point.xy.join(","))}`;
+  const palette = Object.fromEntries(Object.entries({ flight: "--focus", rail: "--compare", cable: "--focus", walk: "--ours", conditional: "--route" })
+    .map(([kind, token]) => [kind, getComputedStyle(document.documentElement).getPropertyValue(token).trim()]));
+  const routeStroke = kind => ({ color: palette[kind], weight: 3, opacity: 0.8, dashArray: kind === "flight" ? "9 8" : kind === "conditional" ? "5 7" : undefined });
+  const mapIcon = (label, type) => L.divIcon({ className: "trip-marker", html: `<span class="map-dot ${type}" aria-hidden="true">${esc(label)}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] });
+  function addMapTiles(target, error) {
+    let failedTiles = 0;
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' })
+      .on("loading", () => { failedTiles = 0; error.hidden = true; })
+      .on("tileerror", () => {
+        if (++failedTiles !== 3) return;
+        error.textContent = "Some map tiles did not load. Pins and stop lists still work.";
+        error.hidden = false;
+      })
+      .addTo(target);
+  }
+
+  function renderDailyScene(key) {
+    const day = dayById(selectedDay);
+    const { overview, ids, labels, details, note, routes: sceneRoutes } = dailyScene(key, day);
+    activeDailyScene = key;
+    dailyViews.querySelectorAll("[data-daily-view]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.dailyView === key)));
+    dailyCanvas.setAttribute("aria-label", `${day.date}: ${dailyScenes[key]?.tab || day.title}`);
+    dailyOverviewLink.dataset.return = overview;
+    dailyOverviewLink.hidden = !dailyMap || key !== overview;
+    dailyOverviewLink.textContent = views[overview].rides ? "See times by leg" : "Open larger map";
+    dailyNote.textContent = dailyMap ? note : "The map could not load. Select a stop to open it in Google Maps.";
+    dailyStops.innerHTML = ids.map((id, i) => {
+      const point = points[id];
+      const type = `${point.type}${foodSpots[id]?.featured ? " featured" : ""}`;
+      const label = `<span class="map-dot ${type}" aria-hidden="true">${i + 1}</span>${esc(labels[id] || point.name)}`;
+      return `<li>${dailyMap ? `<button type="button" data-daily-pin="${id}" aria-pressed="false">${label}</button>`
+        : `<a href="${esc(pointMapsUrl(point))}" target="_blank" rel="noopener noreferrer">${label}</a>`}</li>`;
+    }).join("");
+    if (!dailyMap) return;
+    dailyMap.closePopup();
+    dailyLayers.clearLayers();
+    dailyMarkers.clear();
+    sceneRoutes.forEach(leg => L.polyline(leg.coords, { ...routeStroke(leg.kind), interactive: false }).addTo(dailyLayers));
+    ids.forEach((id, i) => {
+      const point = points[id];
+      const food = foodSpots[id];
+      const type = `${point.type}${food?.featured ? " featured" : ""}`;
+      const marker = L.marker(point.xy, { icon: mapIcon(i + 1, type), title: point.name, alt: point.name });
+      marker.on("add", () => marker.getElement().setAttribute("aria-label", point.name));
+      const note = details[id] || point.detail;
+      const popup = food ? foodPopup(food) : `${note ? `<p>${esc(note)}</p>` : ""}
+        <p>${externalLink("Open in Google Maps", pointMapsUrl(point))}${point.source ? ` &middot; ${externalLink(point.sourceLabel || "Official details", point.source)}` : ""}</p>`;
+      marker.bindPopup(`<strong>${esc(point.name)}</strong>${popup}`, { maxHeight: 140, maxWidth: 245 });
+      marker.on("popupopen", () => dailyStops.querySelector(`[data-daily-pin="${id}"]`)?.setAttribute("aria-pressed", "true"));
+      marker.on("popupclose", () => dailyStops.querySelector(`[data-daily-pin="${id}"]`)?.setAttribute("aria-pressed", "false"));
+      dailyLayers.addLayer(marker);
+      dailyMarkers.set(id, marker);
+    });
+    dailyMap.invalidateSize({ pan: false });
+    dailyMap.fitBounds([...path(...ids), ...sceneRoutes.flatMap(leg => leg.coords)], { padding: [27, 26], maxZoom: 16, animate: false });
+  }
+
+  function focusDailyStop(id, scroll = false) {
+    if (!dailyMap) return;
+    if (!dailyMarkers.has(id)) {
+      const day = dayById(selectedDay);
+      const scene = scenesFor(day).find(key => dailyScene(key, day).ids.includes(id));
+      if (!scene) return;
+      renderDailyScene(scene);
+    }
+    if (scroll) {
+      dailyCanvas.scrollIntoView({ block: "center" });
+      dailyCanvas.focus({ preventScroll: true });
+    }
+    const marker = dailyMarkers.get(id);
+    dailyMap.setView(marker.getLatLng(), Math.max(dailyMap.getZoom(), 15), { animate: false });
+    marker.openPopup();
+  }
 
   function selectDay(id, { zoom = true, focus = false } = {}) {
     const day = dayById(id);
@@ -907,21 +1229,27 @@
     picker.querySelectorAll("[data-day]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.day === id)));
     const activeButton = picker.querySelector(`[data-day="${id}"]`);
     picker.scrollLeft = activeButton.offsetLeft - (picker.clientWidth - activeButton.offsetWidth) / 2;
-    panel.innerHTML = `<p class="day-date">${esc(day.date)}, 2027</p><h3 id="day-title" tabindex="-1">${esc(day.title)}</h3>
-      <div class="day-copy-actions">
+    const scenes = scenesFor(day);
+    dailyViews.hidden = scenes.length === 1;
+    dailyViews.innerHTML = scenes.length > 1 ? scenes.map(key => `<button type="button" data-daily-view="${key}" aria-pressed="false">${esc(dailyScenes[key].tab)}</button>`).join("") : "";
+    renderDailyScene(!zoom && scenes.includes(currentView) ? currentView : scenes[0]);
+    document.querySelector("[data-osaka-reels]").hidden = id !== "may12";
+    dayHeading.innerHTML = `<h3 id="day-title" tabindex="-1">${esc(day.title)}</h3>
+      <p class="caption day-overnight">${esc(day.date)}, 2027 &middot; <strong>Sleep:</strong> ${esc(day.sleep)}</p>`;
+    panel.innerHTML = `<div class="day-copy-actions">
         <button type="button" class="primary-action" data-copy-table="rows">Copy time + activities</button>
         <button type="button" class="quiet-action" data-copy-table="full">Copy table + bookings</button>
-        <button type="button" class="quiet-action" data-return="${day.area}">${travelViews[day.area] && day.area !== "kanazawaSights" ? "Show rides on map" : tokyoFirst && id === "may17" ? "Show option maps" : "Show area map"}</button>
         ${day.area === "alpine" ? '<a class="quiet-action" href="#alps-photos">See Alpine sights &amp; photos</a>' : ""}
       </div>
       <p class="caption day-copy-status" role="status" data-table-status></p>
-      ${dayTable(day)}
+      <textarea class="day-copy-fallback" aria-label="Itinerary text to copy" rows="6" data-day-copy-fallback readonly hidden></textarea>
+      ${dayTable(day, true)}
       ${bookingList(day)}`;
     if (zoom) showView(day.area);
     routeLayers.forEach(({ leg, layer }) => layer.setStyle({ weight: leg.day === id ? 5 : 3, opacity: leg.day === id ? 1 : 0.65 }));
     if (focus) {
-      panel.scrollIntoView({ block: "start", behavior: "instant" });
-      panel.querySelector("h3").focus({ preventScroll: true });
+      dayHeading.scrollIntoView({ block: "start", behavior: "instant" });
+      dayHeading.querySelector("h3").focus({ preventScroll: true });
     }
   }
 
@@ -995,7 +1323,7 @@
       const label = view.marks?.[id] ?? (rideStop >= 0 ? String(rideStop + 1) : food ? "F" : overnightIndex >= 0 && point.type === "stay" && !view.labels ? String(overnightIndex + 1) : point.type === "conditional" ? "?" : String(visitNumber));
       const markerType = `${point.type}${food?.featured ? " featured" : ""}`;
       const marker = L.marker(point.xy, {
-        icon: L.divIcon({ className: "trip-marker", html: `<span class="map-dot ${markerType}" aria-hidden="true">${esc(label)}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] }),
+        icon: mapIcon(label, markerType),
         zIndexOffset: food?.featured ? 500 : 0,
         title: point.name, alt: point.name, keyboard: true
       });
@@ -1055,25 +1383,29 @@
   }
 
   async function copyDayTable(scope) {
-    const visible = panel.querySelector(".day-table");
     const bookings = panel.querySelector(".day-bookings");
     const status = panel.querySelector("[data-table-status]");
-    const table = visible.cloneNode(true);
-    table.removeAttribute("aria-labelledby");
-    if (scope === "rows") {
-      table.deleteTHead();
-      table.rows[0].deleteCell(0);
-    }
-    const rows = Array.from(visible.rows).flatMap((row, i) => {
+    const fallback = panel.querySelector("[data-day-copy-fallback]");
+    const template = document.createElement("template");
+    template.innerHTML = dayTable(dayById(selectedDay));
+    const table = template.content.querySelector("table");
+    table.removeAttribute("aria-label");
+    const rows = Array.from(table.rows).flatMap((row, i) => {
       if (scope === "rows" && i === 0) return [];
       const cells = Array.from(row.cells);
       if (scope === "rows" && i === 1) cells.shift();
       else if (scope === "full" && i > 1) cells.unshift(null);
       return cells.map(cell => {
-        const urls = [...(cell?.querySelectorAll("a") || [])].map(link => link.href);
-        return [(cell?.innerText ?? "").replace(/\n+/g, " / "), ...urls].join(" ");
+        if (!cell) return "";
+        const urls = [...cell.querySelectorAll("a")].map(link => link.href);
+        const text = Array.from(cell.childNodes, node => node.nodeName === "BR" ? "\n" : node.textContent).join("").replace(/\n+/g, " / ");
+        return [text.replace(/\s+/g, " ").trim(), ...urls].join(" ");
       }).join("\t");
     }).join("\n");
+    if (scope === "rows") {
+      table.deleteTHead();
+      table.rows[0].deleteCell(0);
+    }
     const bookingText = scope === "full" ? "\n\nWhat to book\n" + [...bookings.querySelectorAll("li")].map(item => `- ${item.textContent}${item.querySelector("a") ? ` ${item.querySelector("a").href}` : ""}`).join("\n") : "";
 
     // CSS from the itinerary page does not travel to the destination document.
@@ -1086,19 +1418,16 @@
         "text/html": new Blob([table.outerHTML, scope === "full" ? bookings.outerHTML : ""], { type: "text/html" }),
         "text/plain": new Blob([rows, bookingText], { type: "text/plain" })
       })]);
+      fallback.hidden = true;
       status.textContent = scope === "rows"
         ? "Copied the time and activity cells, without the date or headers."
         : "Copied the full table, including the merged date cell, and the booking list.";
     } catch {
-      const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNode(visible);
-      if (scope === "full") range.setEndAfter(bookings);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = scope === "full"
-        ? "Clipboard access was blocked. The table and bookings are selected; press Ctrl+C or Command+C."
-        : "Clipboard access was blocked. The full table is selected; press Ctrl+C or Command+C.";
+      fallback.value = rows + bookingText;
+      fallback.hidden = false;
+      status.textContent = "Clipboard access was blocked. Use your browser's Copy command on the selected text.";
+      fallback.focus();
+      fallback.select();
     }
   }
 
@@ -1120,28 +1449,19 @@
   }
 
   function initMap() {
+    const error = document.querySelector("[data-map-error]");
     if (!window.L) {
       showView(currentView);
-      const error = document.querySelector("[data-map-error]");
       error.hidden = false;
       error.textContent = "The map library could not load. Check internet access and reload. All overnight stops, timed plans and copy controls remain available below.";
       document.querySelector("#trip-map").hidden = true;
       return;
     }
     map = L.map("trip-map", { scrollWheelZoom: false, zoomControl: true, attributionControl: true, zoomAnimation: false, fadeAnimation: false });
-    const colors = getComputedStyle(document.documentElement);
-    const palette = { flight: colors.getPropertyValue("--focus").trim(), rail: colors.getPropertyValue("--compare").trim(), cable: colors.getPropertyValue("--focus").trim(), walk: colors.getPropertyValue("--ours").trim(), conditional: colors.getPropertyValue("--route").trim() };
-    const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-    let tileErrors = 0;
-    tiles.on("tileerror", () => {
-      if (++tileErrors < 3) return;
-      const error = document.querySelector("[data-map-error]");
-      error.hidden = false;
-      error.textContent = "Some basemap tiles did not load. Route lines and pins still work; try reloading when the connection improves.";
-    });
+    addMapTiles(map, error);
     markerLayer = L.layerGroup().addTo(map);
     legs.forEach(leg => {
-      const layer = L.polyline(leg.coords, { color: palette[leg.kind], weight: 3, opacity: 0.7, dashArray: leg.kind === "flight" ? "9 8" : leg.kind === "conditional" ? "5 7" : undefined });
+      const layer = L.polyline(leg.coords, routeStroke(leg.kind));
       const title = leg.service ? `${leg.service} \u00b7 ${leg.duration}` : leg.title;
       const detail = leg.service ? `<p>${esc(rideRoute(views[leg.regions[0]], leg))}${leg.window ? `<br>Example: ${esc(leg.window)}` : ""}</p>${leg.note ? `<p>${esc(leg.note)}</p>` : ""}` : "<p>Connections are schematic; never use these lines as a hiking track.</p>";
       if (leg.service) layer.bindTooltip(esc(title), { sticky: true });
@@ -1151,6 +1471,32 @@
     showView(currentView);
   }
 
+  function initDailyMap() {
+    dailyCanvas.hidden = !window.L;
+    dailyReset.hidden = !window.L;
+    if (!window.L) return;
+    dailyMap = L.map(dailyCanvas, { scrollWheelZoom: false, zoomAnimation: false, fadeAnimation: false });
+    dailyLayers = L.layerGroup().addTo(dailyMap);
+    const error = document.querySelector("[data-daily-map-error]");
+    if (!window.IntersectionObserver) {
+      addMapTiles(dailyMap, error);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      addMapTiles(dailyMap, error);
+      observer.disconnect();
+    }, { rootMargin: "160px" });
+    observer.observe(dailyCanvas);
+  }
+
+  panel.addEventListener("error", event => {
+    const image = event.target;
+    if (!image.matches(".activity-details img") || image.hidden) return;
+    image.hidden = true;
+    image.nextElementSibling.prepend("Photo unavailable. ");
+  }, true);
+
   document.addEventListener("click", event => {
     const view = event.target.closest("[data-view]");
     const day = event.target.closest("[data-day]");
@@ -1159,12 +1505,29 @@
     const tableCopy = event.target.closest("[data-copy-table]");
     const returnToMap = event.target.closest("[data-return]");
     const ride = event.target.closest("[data-ride-index]");
+    const dailyView = event.target.closest("[data-daily-view]");
+    const dailyPin = event.target.closest("[data-daily-pin]");
+    const dailyFocus = event.target.closest("[data-daily-focus]");
     if (view) {
       showView(view.dataset.view);
       const mapDay = views[view.dataset.view]?.day;
       if (mapDay) selectDay(mapDay, { zoom: false });
     }
-    if (day) selectDay(day.dataset.day, { focus: true, zoom: !day.closest(".leaflet-popup") });
+    if (day) {
+      const fromPicker = picker.contains(day);
+      selectDay(day.dataset.day, { focus: !fromPicker, zoom: !day.closest(".leaflet-popup") });
+      if (fromPicker) {
+        const url = new URL(location.href);
+        url.searchParams.set("day", day.dataset.day);
+        url.searchParams.delete("map");
+        url.hash = "day-plan";
+        history.replaceState(null, "", url);
+      }
+    }
+    if (dailyView) renderDailyScene(dailyView.dataset.dailyView);
+    if (dailyPin) focusDailyStop(dailyPin.dataset.dailyPin);
+    if (dailyFocus) focusDailyStop(dailyFocus.dataset.dailyFocus, true);
+    if (event.target === dailyReset) renderDailyScene(activeDailyScene);
     if (point) openPoint(point.dataset.point);
     if (ride) openRide(Number(ride.dataset.rideIndex));
     if (copy) copyPlan();
@@ -1188,5 +1551,6 @@
   });
   window.addEventListener("beforeprint", () => { document.querySelector(".all-plan").open = true; });
   initMap();
+  initDailyMap();
   selectDay(selectedDay, { zoom: false });
 })();

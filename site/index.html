@@ -8,9 +8,10 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="assets/teach.css">
-  <link rel="stylesheet" href="assets/whole-trip.css?v=route-choices">
+  <link rel="stylesheet" href="assets/whole-trip.css?v=daily-maps">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script defer src="assets/whole-trip.js?v=route-choices"></script>
+  <script defer src="assets/trip-photos.js?v=daily-maps"></script>
+  <script defer src="assets/whole-trip.js?v=daily-maps"></script>
 </head>
 <body>
 <main>
@@ -46,6 +47,7 @@
       </a>
     </nav>
     <p class="caption">Every route keeps Kamenoi on May 15 and Asakusa + sumo on May 18.</p>
+    <a class="route-day-jump" href="#day-plan">Go to day-by-day maps &amp; activities</a>
   </section>
 
   <div class="trip-toolbar">
@@ -133,13 +135,34 @@
   <section id="day-plan" class="plan-section" aria-labelledby="plan-heading">
     <div class="plan-heading">
       <h2 id="plan-heading">Day by day</h2>
-      <p class="caption">Restaurant links copy with the table. Find reservations underneath. Times and hours are provisional; sit-down meals take priority except where the flight, trail or transfer makes one impractical.</p>
+      <p class="caption">Pick a date for its map and itinerary. Open an activity for a photo and details. Times are provisional.</p>
     </div>
     <nav class="day-picker" aria-label="Choose itinerary day" data-day-picker></nav>
     <div class="day-layout">
-      <article class="selected-day" aria-labelledby="day-title" data-day-panel></article>
-      <aside class="trip-edit" aria-labelledby="osaka-heading">
-        <h2 id="osaka-heading">Osaka Reels and optional stops</h2>
+      <article class="selected-day" aria-labelledby="day-title">
+        <div data-day-heading></div>
+        <section class="daily-location" aria-labelledby="daily-map-heading">
+          <div class="daily-map-head">
+            <h4 id="daily-map-heading">Stops for the day</h4>
+            <nav class="view-controls daily-map-views" aria-label="Choose part of the day" data-daily-views hidden></nav>
+          </div>
+          <div class="daily-map-layout">
+            <div id="daily-map" role="region" aria-label="Map of the day's stops" aria-describedby="daily-map-note"></div>
+            <ol class="daily-stops" aria-label="Stops on this map" data-daily-stops></ol>
+          </div>
+          <p class="map-error" role="status" data-daily-map-error hidden></p>
+          <div class="daily-map-footer">
+            <p id="daily-map-note" class="caption" data-daily-note></p>
+            <div class="daily-map-actions">
+              <button type="button" class="map-overview-link" data-daily-reset>Fit all stops</button>
+              <button type="button" class="map-overview-link" data-return>Open larger map</button>
+            </div>
+          </div>
+        </section>
+        <div data-day-panel></div>
+      </article>
+      <details class="trip-edit" data-osaka-reels hidden>
+        <summary>Osaka Reels and optional stops</summary>
         <ul class="reel-list">
           <li><a href="https://www.instagram.com/reel/Df_yemxhslm/" target="_blank" rel="noopener noreferrer">Baby-octopus takoyaki at Odoridako, Dotonbori</a><br><span class="caption">japan.food.map · 98.6K likes</span></li>
           <li><a href="https://www.instagram.com/reel/CvMsbCqtN9n/" target="_blank" rel="noopener noreferrer">Street food, Shinsekai, Dotonbori at night</a><br><span class="caption">benrich__ · 17.8K likes</span></li>
@@ -149,8 +172,7 @@
           <li><a href="https://www.instagram.com/reel/DN_76d4ErwY/" target="_blank" rel="noopener noreferrer">Dotonbori food list: Wanaka, Daruma, Chibo</a><br><span class="caption">amanda.exploring · 4.7K likes</span></li>
         </ul>
         <p class="caption">Like counts read on Instagram on 24 Nov 2026.</p>
-        <button type="button" class="quiet-action" data-day="may12">Show May 12</button>
-      </aside>
+      </details>
     </div>
   </section>
 

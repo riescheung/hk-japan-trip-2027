@@ -19,6 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          node --check site/assets/trip-photos.js
           node --check site/assets/whole-trip.js
           node --check site/assets/kumano-sights.js
       - uses: actions/upload-pages-artifact@v4
