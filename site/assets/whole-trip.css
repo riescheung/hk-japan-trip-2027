@@ -5,6 +5,7 @@
 .route-choice nav a strong { display: block; }
 .route-choice nav a span { color: var(--muted); }
 .route-choice nav a:hover { background: var(--wash); }
+.route-choice nav a:focus-visible { outline-offset: 2px; }
 .route-choice nav a[aria-current] { border-color: var(--ours); background: var(--ours-soft); }
 .route-choice nav a[aria-current] strong { color: var(--ours); }
 .route-choice .caption { margin-block: 8px 0; }
@@ -65,7 +66,10 @@
 [data-map-view="luggage"] .trip-legend, [data-map-view="kumanoStays"] .trip-legend { display: none; }
 .trip-legend .food-legend, .trip-legend .cable-legend { display: none; }
 [data-map-view="alpine"] .trip-legend .cable-legend { display: inline-flex; }
-:is([data-map-view="toyamaTransfer"], [data-map-view="directTokyo"]) .trip-legend span:has(.flight, .conditional),
+:is([data-map-view="toyamaTransfer"], [data-map-view="directTokyo"], [data-map-view="kanazawaTransfer"],
+    [data-map-view="matsumotoTransfer"], [data-map-view="kamikochiValley"]) .trip-legend span:has(.flight, .conditional),
+:is([data-map-view="kanazawaOnward"], [data-map-view="kamikochiOnward"]) .trip-legend span:has(.flight, .walk, .conditional),
+[data-map-view="kanazawaSights"] .trip-legend span:not(:has(.walk)),
 [data-map-view="westTokyo"] .trip-legend span:not(:has(.walk)),
 [data-map-view="kamakura"] .trip-legend span:has(.flight, .walk, .conditional),
 [data-map-view="fuji"]:has(.day-map-label) .trip-legend span:has(.flight, .walk, .stop-key),

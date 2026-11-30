@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="assets/teach.css">
-  <link rel="stylesheet" href="assets/whole-trip.css?v=alpine-options">
+  <link rel="stylesheet" href="assets/whole-trip.css?v=route-choices">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script defer src="assets/whole-trip.js?v=alpine-photos"></script>
+  <script defer src="assets/whole-trip.js?v=route-choices"></script>
 </head>
 <body>
 <main>
@@ -30,14 +30,22 @@
     <nav aria-label="Choose the post-Kumano route">
       <a href="?route=alps&amp;map=toyamaTransfer#trip-route" data-route="alps" aria-current="page">
         <strong>Keep the Alps</strong>
-        <span>May 16: sleep in Toyama. May 17: Snow Wall, Kurobe Dam, then Tokyo.</span>
+        <span>May 16: Toyama, with an optional Kanazawa dinner stop. May 17: Snow Wall, Kurobe Dam, then Tokyo.</span>
       </a>
       <a href="?route=skip-alps#trip-route" data-route="skip-alps">
         <strong>Skip the Alps</strong>
         <span>May 16: straight to Tokyo. May 17: Fuji if clear, Tokyo or Kamakura instead.</span>
       </a>
+      <a href="?route=kanazawa#trip-route" data-route="kanazawa">
+        <strong>Kanazawa instead</strong>
+        <span>May 16: sleep in Kanazawa. May 17: seafood market, Kenrokuen and old streets, then Tokyo. No Snow Wall.</span>
+      </a>
+      <a href="?route=kamikochi#trip-route" data-route="kamikochi">
+        <strong>Kamikochi instead</strong>
+        <span>May 16: sleep in Matsumoto. May 17: Taisho Pond and the valley walk, then Tokyo. No Snow Wall.</span>
+      </a>
     </nav>
-    <p class="caption">Both routes keep Kamenoi on May 15 and Asakusa + sumo on May 18.</p>
+    <p class="caption">Every route keeps Kamenoi on May 15 and Asakusa + sumo on May 18.</p>
   </section>
 
   <div class="trip-toolbar">
@@ -80,11 +88,7 @@
       <button type="button" data-view="kumanoStays" aria-pressed="false">Compare Koguchi stays</button>
       <a class="quiet-action" href="lessons/0002-kumano-sights-first.html">See the full Kumano trail</a>
     </nav>
-    <nav class="view-controls region-day-views travel-views" id="travel-maps" data-travel-views aria-label="Toyama to Tokyo route maps" hidden>
-      <button type="button" data-view="toyamaTransfer" aria-pressed="false"><span>May 16</span> Trains to Toyama</button>
-      <button type="button" data-view="alpine" aria-pressed="false"><span>May 17</span> Snow Wall &amp; crossing</button>
-      <button type="button" data-view="alpineOnward" aria-pressed="false"><span>May 17</span> Onward to Tokyo</button>
-    </nav>
+    <nav class="view-controls region-day-views travel-views" id="travel-maps" data-travel-views aria-label="Selected route maps" hidden></nav>
     <nav class="view-controls region-day-views travel-views" id="tokyo-route-maps" data-alternate-maps aria-label="Direct Tokyo route maps" hidden>
       <button type="button" data-view="directTokyo" aria-pressed="false"><span>May 16</span> Trains to Tokyo</button>
       <button type="button" data-view="fuji" aria-pressed="false"><span>May 17</span> Fuji if clear</button>
@@ -294,7 +298,7 @@
 
     <section class="alps-options" id="alps-options" aria-labelledby="alps-options-heading">
       <h3 class="alps-extra-heading" id="alps-options-heading">How Kanazawa &amp; Kamikochi fit</h3>
-      <p>Neither is part of the crossing. <strong>My pick: stop in Kanazawa for dinner if you keep the Snow Wall. Pick Kamikochi if you'd rather spend May 17 walking a mountain valley.</strong> These are options, not itinerary changes. Keep May 18 for Asakusa and sumo.</p>
+      <p>Neither is part of the crossing. <strong>My pick: stop in Kanazawa for dinner if you keep the Snow Wall. Pick Kamikochi if you'd rather spend May 17 walking a mountain valley.</strong> Choose a route to see its map and day plans. May 18 stays reserved for Asakusa and sumo.</p>
       <div class="alps-extras">
         <article>
           <h4>Kanazawa</h4>
@@ -303,7 +307,7 @@
             <dt>Keep the Snow Wall &middot; May 16 dinner stop</dt>
             <dd>Get off the same Tsurugi at Kanazawa around 16:40 in the <a href="https://jr-group.jp/shirasagi-timetable/#toc2">sample timetable</a>. Pick one: Kenrokuen before its usual 18:00 closing, or a Higashi Chaya stroll and seafood dinner. Then take a later Shinkansen to Toyama (20&ndash;25 min) and sleep there. Cross the Alps on May 17 as planned.</dd>
             <dt>Replace the Snow Wall &middot; Full Kanazawa day</dt>
-            <dd>Sleep in Kanazawa on May 16. On May 17, do Omicho Market, Kenrokuen and Higashi Chaya, then take the direct Shinkansen to Tokyo (2&frac12;&ndash;3 h).</dd>
+            <dd>Sleep in Kanazawa on May 16. On May 17, do Omicho Market, Kenrokuen and Higashi Chaya, then take the direct Shinkansen to Tokyo (2&frac12;&ndash;3 h). <a href="?route=kanazawa#trip-route">Choose the Kanazawa route</a>.</dd>
           </dl>
           <p class="caption"><a href="https://www.instagram.com/reel/DekCEhcyf5u/">Kenrokuen Garden Reel &middot; May 2026</a> &middot; Photos: <a href="https://visitkanazawa.jp/en/">Visit Kanazawa</a></p>
         </article>
@@ -314,7 +318,7 @@
             <dt>Replace the Snow Wall &middot; May 16&ndash;17</dt>
             <dd>
               <p><strong>May 16:</strong> Take the same Nanki to Nagoya, then the Shinano to Matsumoto (about 2 h from Nagoya). Sleep in Matsumoto instead of Toyama.</p>
-              <p><strong>May 17:</strong> Take the train to Shin-Shimashima and a <a href="https://visit-nagano.alpico.co.jp/timetable/kamikochi-matsumoto">reserved bus</a> to Taisho Pond (allow 1&frac12;&ndash;2 h each way between Matsumoto and Kamikochi). Walk about 75 min to Kappa Bridge before photo stops. Take the reserved return bus from Kamikochi Bus Terminal and the train back to Matsumoto, then the Azusa to Shinjuku (2&frac12;&ndash;3 h). Choose this instead of Fuji if you were using May 17 for it.</p>
+              <p><strong>May 17:</strong> Take the train to Shin-Shimashima and a <a href="https://visit-nagano.alpico.co.jp/timetable/kamikochi-matsumoto">reserved bus</a> to Taisho Pond (allow 1&frac12;&ndash;2 h each way between Matsumoto and Kamikochi). Walk about 75 min to Kappa Bridge before photo stops. Take the reserved return bus from Kamikochi Bus Terminal and the train back to Matsumoto, then the Azusa to Shinjuku (2&frac12;&ndash;3 h). <a href="?route=kamikochi#trip-route">Choose the Kamikochi route</a>.</p>
             </dd>
             <dt>Want Kamikochi and the Snow Wall?</dt>
             <dd>After the May 17 crossing, take the bus from Ogizawa to Shinano-Omachi (about 40 min) and the JR Oito Line to Matsumoto (about 1 h), instead of heading to Tokyo. That puts Kamikochi on May 18, when you need to be in Tokyo for Asakusa and sumo. Give it a separate day rather than squeezing it in that morning.</dd>
@@ -343,7 +347,7 @@
 
   <section class="sources-section" aria-labelledby="source-heading">
     <h2 id="source-heading">Sources &amp; booking checks</h2>
-    <p class="caption">The Alps route shows May 19 as a proposed extension. On the direct Tokyo route, Fuji is an option on May 17 instead. The guide does not make bookings.</p>
+    <p class="caption">On the direct Tokyo route, Fuji is a May 17 option. On the other routes, Fuji is shown only as a proposed May 19 extension. The guide does not make bookings.</p>
     <ul class="trip-sources">
       <li><a href="https://mybooking.hkexpress.com/en-HK/flight-booking/select?SearchType=oneWay&amp;Adults=3&amp;Children=0&amp;Infants=0&amp;OriginStation=HKG&amp;DestinationStation=KIX&amp;DepartureDate=2027-05-12&amp;currency=HKD" target="_blank" rel="noopener noreferrer">May 12 flight: HK Express UO898, 11:20 HKT to 16:05 JST (not booked)</a></li>
       <li><a href="https://osaka-info.jp/en/spot/dotonbori/" target="_blank" rel="noopener noreferrer">Osaka tourism: Dotonbori</a> &middot; <a href="https://osaka-info.jp/en/spot/hozenji-yokocho/" target="_blank" rel="noopener noreferrer">Hozenji alley</a> &middot; <a href="https://www.tsutenkaku.co.jp/tour/tower-slider.html" target="_blank" rel="noopener noreferrer">Tower Slider eligibility and current hours</a></li>
