@@ -172,6 +172,11 @@ summary { cursor: pointer; }
 .alps-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr)); gap: 18px 28px; margin-block: 16px 12px; }
 .alps-extras article { padding-block-start: 12px; border-block-start: 1px solid var(--edge); }
 .alps-extras h4 { margin-block: 0 5px; }
+.alps-options { scroll-margin-block-start: 16px; }
+.alps-options h4 { font-size: 18px; }
+.alps-option-plans { margin-block: 12px; font-size: 14px; }
+.alps-option-plans dt { color: var(--ours); font-weight: 650; }
+.alps-option-plans dd { max-width: 73ch; margin: 4px 0 12px; }
 .sources-section { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--edge); }
 .trip-sources { padding-inline-start: 20px; font-size: 14px; }
 .trip-sources li { margin-bottom: 10px; }
