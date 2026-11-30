@@ -56,8 +56,10 @@
   const shaTinHotel = "https://www.royalpark.com.hk/room-reservation/";
   const shaTinBreakfast = "https://www.google.com/maps/search/?api=1&query=2%2B2%20Cafe%20Royal%20Park%20Hotel%20Sha%20Tin";
   const tennojiBreakfast = "https://en.miyakohotels.ne.jp/tennoji/stay/breakfast/";
-  const yunomineStay = "https://www.kumano-travel.com/en/accommodations/ryokan-yunomineso/4251";
-  const koguchiStay = "https://www.kumano-travel.com/en/accommodations/koguchi-shizen-no-ie/3094";
+  const yunomineStay = "https://yunominesou.com/en";
+  const yunominePlan = "https://www.jhpds.net/yunominesou.com/uw/uwp3200/uww3201init.do?yadNo=300603&stayYear=2027&stayMonth=05&stayDay=13&stayCount=1&roomCount=1&adultNum=3&roomCrack=300000&screenId=HRW3101&planCd=L2759703&roomTypeCd=0141643&planListNumPlan=3_0_0&ccnt=pc-plan-sort-300603-L2759703-1-0141643-1-detail-button";
+  const koguchiStay = "https://www.booking.com/hotel/jp/koguchi-village-by-whykumano.en-gb.html?checkin=2027-05-14&checkout=2027-05-15&group_adults=3&group_children=0&no_rooms=2#availability";
+  const ogumotori = "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/ogumotori-goe/";
   const coastHotel = "https://kamenoi-hotels.com/en/nachikatsuura/room/";
   const coastDining = "https://kamenoi-hotels.com/en/nachikatsuura/restaurant/";
   const toyamaHotel = "https://www.tokyuhotels.co.jp/en/toyama-e/";
@@ -164,7 +166,7 @@
       note: "Keep the packed lunch unless the 2027 buses leave a real sit-down lunch window without shortening the hike.",
       bookings: [
         task("Book", "Kuroshio seats from Tennoji to Kii-Tanabe. Standard sales open April 13 at 10:00 JST; recheck the weekday train and bus times.", "JR West", jrWest),
-        task("Book", "Yunomineso May 13–14 for three, half board; verify three floor futons and request next day's lunchboxes.", "Request Yunomineso", yunomineStay),
+        task("Book", "Yunomineso May 13–14: one private 10-tatami room with three floor futons, dinner and breakfast. Pay cash at the inn and ask for next day's lunchboxes.", "Book Yunomineso directly", yunominePlan),
         task("Confirm", "Arrange station lunch pickup if available; recheck the Hongu and Yunomine buses and the inn's dinner cutoff.", "Trailhead bus timetable", trailheadBus),
         task("Optional", "Sit-down lunch near the heritage centre only if the bus schedule allows; check opening hours first.", "B&B Cafe’Hongu", "https://kumano-experience.com/cafe/")
       ]
@@ -180,24 +182,25 @@
         row("11:00–12:00", "Keep hiking along the ridge"),
         linkedRow("12:00–12:30", "Packed lunch from the inn. There is no restaurant on this stage.", "Ask Yunomineso for a hiking bento", yunomineStay),
         row("12:30–14:30", "Hike down to Koguchi (13 km for the day, 4.5–6 h of walking)"),
-        linkedRow("15:00–17:30", "Check in, shower and rest. Suggested stay: Koguchi Shizen-no-Ie for 3, with dinner, breakfast and lunchbox", "Request Koguchi lodge", "https://www.kumano-travel.com/en/accommodations/koguchi-shizen-no-ie/3094"),
-        linkedRow("18:00–19:00", "Sit-down Japanese set dinner at the trail lodge.", "Koguchi Shizen-no-Ie", koguchiStay),
-        row("19:00–20:30", "Pack tomorrow's breakfast and lunch"),
+        linkedRow("15:00–17:00", "Check in at Koguchi Village by WhyKumano. Two private twins for three (2 + 1), with shared bathrooms.", "Koguchi Village rooms", koguchiStay),
+        linkedRow("Evening", "Sit-down dinner at Koguchi Village, included with the selected rate. Confirm dinner time with the lodge.", "Koguchi Village by WhyKumano", koguchiStay),
+        row("After dinner", "Confirm early key return and collect any prearranged breakfast and lunchboxes. Pack food as a backup."),
         row("20:30", "Sleep")
       ],
       note: "",
       bookings: [
-        task("Book first", "Koguchi Shizen-no-Ie May 14–15 for three. Select dinner, breakfast and hiking lunchbox; verify floor futons and ask about pre-dawn breakfast pickup.", "Request the trail lodge", koguchiStay),
+        task("Book first", "Koguchi Village May 14–15: choose the two free-cancellation Standard Twins with dinner and breakfast, one for two adults and one for one. The original lodge showed no availability for May 14.", "Check Koguchi Village", koguchiStay),
+        task("Confirm", "Ask Koguchi Village about key return before 06:00, packed breakfast and lunchboxes. A lunchbox is not included in the displayed rate.", "Koguchi Village", koguchiStay),
         task("Book", "Taxi from Yunomine to the Ukegawa trailhead for three. Confirm pickup with the inn.", "Local taxi contacts", "https://www.tb-kumano.jp/en/transport/taxi/#chapter1")
       ]
     },
     {
       id: "may15", date: "Sat, May 15", short: "15 May", country: "Japan", title: "Kumano Day 3: Nachi Falls & the coast", tab: "Kumano Day 3", tabDetail: "Nachi / Kii-Katsuura", area: "kumano3", sleep: "Kii-Katsuura",
       items: [
-        linkedRow("05:00–06:00", "Early lodge breakfast if they can serve it; otherwise collect a packed breakfast the night before. Keep the 06:00 hike start.", "Koguchi Shizen-no-Ie", koguchiStay),
-        row("06:00–08:45", "Start hiking: the long steep climb out of Koguchi"),
+        linkedRow("Before 06:00", "Leave Koguchi Village early with a packed breakfast if arranged. Allow about 5 minutes on foot to the Ogumotori-goe trailhead.", "Koguchi Village by WhyKumano", koguchiStay),
+        row("06:00–08:45", "Start hiking at the Ogumotori-goe trailhead: the long steep climb out of Koguchi"),
         row("08:45–11:30", "Along the mountain passes"),
-        linkedRow("11:30–12:00", "Trail lunch from the lodge. No sit-down restaurant on the mountain crossing.", "Koguchi hiking lunchbox plan", koguchiStay),
+        row("11:30–12:00", "Packed trail lunch. Ask the lodge about a lunchbox or bring your own food; there is no restaurant on the crossing."),
         row("12:00–13:00", "Hike on to Funami lookout: first view of the ocean"),
         row("13:00–14:30", "Downhill to Nachi (14 km for the day, 7–9 h of walking, the hardest day)"),
         row("14:30–16:20", "Nachi shrine, red pagoda, waterfall"),
@@ -211,7 +214,7 @@
       bookings: [
         task("Book", "Kamenoi May 15–16 for three; request the third bed. Confirm dinner cutoff before selecting half board.", "Kamenoi rooms and plans", coastHotel),
         task("Optional", "If skipping hotel dinner, check Saturday hours for a sit-down local tuna dinner across from Kii-Katsuura Station.", "Bodai seafood restaurant", "https://s.tabelog.com/en/wakayama/A3005/A300502/30000523/"),
-        task("Confirm", "Arrange the pre-dawn breakfast and lunchbox with Koguchi. Confirm Kamenoi will accept the forwarded suitcases and check the last Nachi bus.", "Nachi bus timetable", "https://www2.tb-kumano.jp/en/transport/pdf/Nachi-Kii-Katsuura-bus.pdf")
+        task("Confirm", "Confirm Kamenoi will accept the forwarded suitcases and check the last Nachi bus.", "Nachi bus timetable", "https://www2.tb-kumano.jp/en/transport/pdf/Nachi-Kii-Katsuura-bus.pdf")
       ]
     },
     {
@@ -310,7 +313,9 @@
     yunomine: { name: "Yunomine first-night area", xy: [33.8287, 135.7574], day: "may13", type: "stay", region: "kumano", detail: "May 13 night; Kawayu is the alternative if choosing Fujiya. Exact inn not booked." },
     ukegawa: { name: "Ukegawa: mountain-day start", xy: [33.8215, 135.7887], day: "may14", type: "stop", region: "kumano" },
     hyakken: { name: "Mountain lookout: Hyakken-gura", xy: [33.8005, 135.8204], day: "may14", type: "stop", region: "kumano", source: "https://www.tb-kumano.jp/en/kumano-kodo/nakahechi/kogumotori-goe/" },
-    koguchi: { name: "Koguchi trail overnight", xy: [33.7600, 135.8405], day: "may14", type: "stay", region: "kumano", detail: "May 14 night. Secure lodging for three; futons / shared facilities remain a comfort trade-off." },
+    koguchi: { name: "Koguchi Village by WhyKumano", xy: [33.7600103, 135.8414106], day: "may14", type: "stay", region: "kumanoStays", detail: "New pick for May 14: two private twins and shared bathrooms. Dinner and breakfast included on the selected rate. Not booked.", source: koguchiStay, sourceLabel: "Check rooms for May 14" },
+    koguchiOriginal: { name: "Koguchi Shizen-no-Ie (original lodge)", xy: [33.7592519, 135.8401933], day: "may14", type: "optional", region: "kumanoStays", detail: "Original choice for May 14. The lodge's calendar did not show this date open when checked.", source: "https://www.shinguu.jp/en/spots/detail/B0034.html" },
+    koguchiTrailhead: { name: "Ogumotori-goe trailhead (start for Nachi)", xy: [33.7574178, 135.8421437], day: "may15", type: "stop", region: "kumanoStays", detail: "Start the May 15 hike here. The mountain crossing to Nachi is unchanged: about 14 km and 7–9 hours.", source: ogumotori },
     nachi: { name: "Nachi shrine / red pagoda finish", xy: [33.6685, 135.8904], day: "may15", type: "stop", region: "kumano" },
     falls: { name: "Nachi Falls", xy: [33.6725, 135.8890], day: "may15", type: "stop", region: "kumano", detail: "Admission time and exit transport must fit after the long crossing." },
     katsuura: { name: "Kii-Katsuura coast overnight", xy: [33.6285, 135.9416], day: "may15", type: "stay", region: "kumano", detail: "May 15 night only; near the station for tomorrow's long rail journey." },
@@ -397,16 +402,23 @@
     kumano2: {
       bounds: [[33.741, 135.733], [33.850, 135.875]], ids: ["yunomine", "ukegawa", "hyakken", "koguchi"], day: "may14",
       title: "Kumano Day 2 · Ukegawa to Koguchi",
-      description: "May 14 · Taxi from 1 Yunomine to 2 Ukegawa. Hike via 3 Hyakken-gura (mountain lookout) to 4 Koguchi village for the night.",
-      labels: { yunomine: "Yunomine", ukegawa: "Ukegawa", hyakken: "Mountain lookout", koguchi: "Koguchi" },
+      description: "May 14 · Taxi from 1 Yunomine to 2 Ukegawa. Hike via 3 Hyakken-gura (mountain lookout) to 4 Koguchi Village by WhyKumano.",
+      labels: { yunomine: "Yunomine", ukegawa: "Ukegawa", hyakken: "Mountain lookout", koguchi: "Koguchi Village" },
       directions: { yunomine: "top", ukegawa: "right", hyakken: "left", koguchi: "left" }
     },
     kumano3: {
-      bounds: [[33.604, 135.811], [33.787, 135.972]], ids: ["koguchi", "nachi", "katsuura"], day: "may15",
+      bounds: [[33.604, 135.811], [33.787, 135.972]], ids: ["koguchiTrailhead", "nachi", "katsuura"], day: "may15",
       title: "Kumano Day 3 · Nachi Falls & the coast",
-      description: "May 15 · Start in 1 Koguchi. Cross the mountains via the Funami lookout to 2 Nachi shrine, pagoda and waterfall (7–9 hours hiking). Bus to 3 Kii-Katsuura for the night.",
-      labels: { koguchi: "Koguchi", nachi: "Nachi shrine & falls", katsuura: "Kii-Katsuura" },
+      description: "May 15 · Walk to 1 Ogumotori-goe trailhead in Koguchi. Cross the mountains via the Funami lookout to 2 Nachi shrine, pagoda and waterfall (7–9 hours hiking). Bus to 3 Kii-Katsuura.",
+      labels: { koguchiTrailhead: "Koguchi trailhead", nachi: "Nachi shrine & falls", katsuura: "Kii-Katsuura" },
       directions: { nachi: "left", katsuura: "left" }
+    },
+    kumanoStays: {
+      bounds: [[33.75695, 135.8398], [33.76048, 135.84265]], ids: ["koguchi", "koguchiOriginal", "koguchiTrailhead"], day: "may14",
+      title: "Koguchi · Compare the two stays",
+      marks: { koguchi: "N", koguchiOriginal: "O", koguchiTrailhead: "T" },
+      labels: { koguchi: "New: WhyKumano", koguchiOriginal: "Original lodge", koguchiTrailhead: "Nachi trailhead" },
+      directions: { koguchi: "top", koguchiOriginal: "bottom", koguchiTrailhead: "bottom" }
     },
     alpine: { bounds: [[36.49, 137.16], [36.74, 137.83]], ids: ["toyama", "tateyama", "murodo", "dam", "ogizawa"] },
     tokyo: { bounds: [[35.673, 139.758], [35.729, 139.815]], ids: ["asakusa", "kappabashi", "ryogoku", "akihabara"], day: "may18", title: "Tokyo · Asakusa and Ryogoku", description: "Explore Asakusa for breakfast and lunch, watch sumo across the river in Ryogoku, then return to Asakusa for dinner." },
@@ -423,7 +435,7 @@
     { day: "may13", kind: "rail", regions: ["kumano", "kumano1"], coords: path("hongu", "yunomine"), title: "Hongu -> Yunomine: bus/taxi, not another mountain walk." },
     { day: "may14", kind: "rail", regions: ["kumano", "kumano2"], coords: path("yunomine", "ukegawa"), title: "Morning bus/prearranged taxi to Ukegawa." },
     { day: "may14", kind: "walk", regions: ["kumano", "kumano2"], coords: path("ukegawa", "hyakken", "koguchi"), title: "Mountain-panorama hike: about 13 km / 4.5-6 h. Schematic corridor, not GPS guidance." },
-    { day: "may15", kind: "walk", regions: ["kumano", "kumano3"], coords: path("koguchi", "nachi"), title: "Full mountain crossing: about 14 km / 7-9 h before extra sightseeing. Not a road or an easy escape route." },
+    { day: "may15", kind: "walk", regions: ["kumano", "kumano3"], coords: path("koguchiTrailhead", "nachi"), title: "Full mountain crossing: about 14 km / 7-9 h before extra sightseeing. Not a road or an easy escape route." },
     { day: "may15", kind: "rail", regions: ["kumano", "kumano3"], coords: path("nachi", "katsuura"), title: "Nachi -> Kii-Katsuura coast: bus or prearranged taxi." },
     { day: "may16", kind: "rail", regions: ["alpine"], coords: [points.katsuura.xy, [33.725, 135.992], [34.059, 136.10], [34.578, 136.527], points.nagoya.xy, [35.314, 136.29], points.tsuruga.xy, [36.062, 136.223], [36.578, 136.648], points.toyama.xy], title: "Full travel day: coast -> Nagoya -> Tsuruga -> Toyama, about 8-10+ h with connections. Not a confirmed timetable." },
     { day: "may17", kind: "rail", regions: ["alpine"], coords: path("toyama", "tateyama", "murodo", "dam", "ogizawa"), title: "Alpine Route: multiple train/cable-car/bus/ropeway segments, roughly 7-8 h with sightseeing." },
@@ -499,6 +511,7 @@
   function showView(name, extraStop) {
     const view = views[name];
     if (!view) return;
+    const comparingStays = name === "kumanoStays";
     currentView = name;
     document.querySelectorAll("[data-view]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.view === name || (button.dataset.view === "hongkong" && name.startsWith("hongkong")))));
     document.querySelector("[data-hongkong-views]").hidden = !name.startsWith("hongkong");
@@ -508,6 +521,8 @@
     description.hidden = !view.description;
     description.textContent = view.description || "";
     description.parentElement.dataset.mapView = name;
+    document.querySelector("[data-koguchi-comparison]").hidden = !comparingStays;
+    document.querySelector("[data-map-disclaimer]").hidden = comparingStays;
     if (!map) return;
     markerLayer.clearLayers();
     const ids = extraStop && !view.ids.includes(extraStop) ? [...view.ids, extraStop] : view.ids;
@@ -515,9 +530,9 @@
     ids.forEach(id => {
       const point = points[id];
       const food = foodSpots[id];
-      const pointDay = view.day || point.day;
+      const pointDay = comparingStays ? point.day : view.day || point.day;
       if (!food) visitNumber++;
-      const label = food ? "F" : point.type === "stay" && !view.labels ? String(overnightStops.findIndex(([key]) => key === id) + 1) : point.type === "conditional" ? "?" : String(visitNumber);
+      const label = view.marks?.[id] ?? (food ? "F" : point.type === "stay" && !view.labels ? String(overnightStops.findIndex(([key]) => key === id) + 1) : point.type === "conditional" ? "?" : String(visitNumber));
       const markerType = `${point.type}${food?.featured ? " featured" : ""}`;
       const marker = L.marker(point.xy, {
         icon: L.divIcon({ className: "trip-marker", html: `<span class="map-dot ${markerType}" aria-hidden="true">${esc(label)}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] }),
@@ -534,7 +549,7 @@
         className: food?.featured ? "featured-food-label" : view.labels ? "day-map-label" : name === "all" ? "region-label" : "",
         direction, offset: labelled ? ({ left: [-17, 0], right: [17, 0], top: [0, -17], bottom: [0, 17] })[direction] : [5, 0]
       });
-      const detail = food ? foodPopup(food) : `<p>${esc(point.detail || dayById(pointDay).date + ": " + dayById(pointDay).title)}</p>${point.source ? `<p>${externalLink("Official details", point.source)}</p>` : ""}`;
+      const detail = food ? foodPopup(food) : `<p>${esc(point.detail || dayById(pointDay).date + ": " + dayById(pointDay).title)}</p>${point.source ? `<p>${externalLink(point.sourceLabel || "Official details", point.source)}</p>` : ""}`;
       marker.bindPopup(`<strong>${esc(id === "nachi" && view.day ? "Nachi shrine, pagoda and waterfall area" : point.name)}</strong>${detail}<button type="button" class="quiet-action" data-day="${pointDay}">Show day plan</button>`);
       marker.on("click", () => selectDay(pointDay, { zoom: false }));
     });

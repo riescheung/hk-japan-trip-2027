@@ -5,6 +5,8 @@
   const ridgeSource = `${bureau}kumano-kodo/nakahechi/kogumotori-goe/`;
   const crossingSource = `${bureau}kumano-kodo/nakahechi/ogumotori-goe/`;
   const coast = "https://kamenoi-hotels.com/en/nachikatsuura/room/";
+  const koguchiBooking = "https://www.booking.com/hotel/jp/koguchi-village-by-whykumano.en-gb.html?checkin=2027-05-14&checkout=2027-05-15&group_adults=3&group_children=0&no_rooms=2#availability";
+  const koguchiComparison = "../?map=kumanoStays#map-panel";
   const places = {
     forest: { title: "Forest & village walk · Hosshinmon to Hongu", label: "Forest start · Hosshinmon", kind: "must", mark: "1", x: 140, y: 110, photo: "fushiogami.jpg", source: `${bureau}kumano-kodo/nakahechi/tsugizakura-oji-to-kumano-hongu-taisha/hosshinmon-oji-to-kumano-hongu-taisha/`, when: "May 13 · arrival-day hike", body: "Walk about 7–7.5 km / 2–3 hours through forest and small settlements, including the Fushiogami viewpoint. Early train from Osaka to Kii-Tanabe, then a verified bus connection to the trailhead.", note: "Budget roughly 3–4.5 hours walking overall with the Hongu sights and village strolls. If transport runs late, use the arrival-day fallback rather than starting the forest walk late." },
     hongu: { title: "Grand shrine · Kumano Hongu Taisha", label: "Hongu shrine", kind: "must", mark: "2", x: 365, y: 150, photo: "hongu.jpg", source: honguSource, when: "May 13 · after the forest walk", body: "Visit the grand shrine at the end of the walk, then continue to the nearby giant torii. Allow around 30–45 minutes for the shrine as a planning estimate.", note: "Check admission/stamp-office hours and leave enough time to reach the inn for check-in and dinner." },
@@ -13,24 +15,23 @@
     mountain: { title: "Full mountain crossing · Ogumotori-goe", label: "Full mountain crossing", kind: "must", mark: "5", x: 890, y: 335, photo: "funami-jaya.jpg", source: crossingSource, when: "May 15 · hardest day, Koguchi to Nachi", body: "The full approximately 14 km / 7–9-hour traverse, with around 1,260 m ascent and 930 m descent. Forest, stonework, mountain passes and the Funami coastal lookout lead to Nachi. This is not a shorter out-and-back.", note: "Start early from Koguchi with an early/packed breakfast, lunchbox and safety gear. No easy mid-hike bus escape. Check weather and official trail closures. Photo: the Funami lookout, one part of this much longer stage." },
     nachi: { title: "Nachi shrine, red pagoda & waterfall", label: "Nachi sights · hiking finish", kind: "must", mark: "6", x: 915, y: 110, photo: "nachi.jpg", source: nachiSource, when: "May 15 · finish, then bus to the coast", body: "Finish the mountain crossing at the Nachi sanctuary, then visit the shrine, Seiganto-ji/red pagoda and waterfall as time, opening hours and the last coast bus allow. Allow roughly 8–10+ hours walking overall if visiting the cluster, plus breaks and transport.", note: "Daimonzaka is not automatically included when arriving from the mountains above. Treat its extra descent as optional, not another compulsory walk. Confirm the last bus or a prearranged taxi; late arrival may limit interior visits." },
     yunomineso: {
-      title: "Ryokan Yunomineso · Yunomine", label: "A · Yunomine night", kind: "stay", mark: "A", x: 180, y: 415, source: "https://www.kumano-travel.com/en/accommodations/ryokan-yunomineso", when: "May 13–14 · first night",
-      room: "10-tatami Japanese room · 3 adults", beds: "3 floor futons", price: [386, 386], meals: "Dinner + breakfast.",
+      title: "Ryokan Yunomineso · Yunomine", label: "A · Yunomine night", kind: "stay", mark: "A", x: 180, y: 415, source: "https://yunominesou.com/rooms-en", when: "May 13–14 · first night",
+      room: "10-tatami Japanese room · 3 adults", beds: "3 floor futons", price: [355, 355], meals: "Dinner + breakfast.",
       summary: "A traditional ryokan with seasonal meals and hot-spring baths. The closest match to their Yunomine overnight area, not a claim that they used this inn.",
-      tradeoff: "No ensuite bath. Shared/reservable baths; three separate sleeping surfaces, but none is a raised bed.",
+      tradeoff: "Private toilet and sink, no in-room bath. Shared onsen and two private baths available when free.",
       body: "Stay on the edge of Yunomine village. If arrival and dinner timing allow, stroll through the village and cook eggs in the communal hot-spring cooking basin. Use a short bus/taxi ride to Ukegawa the next morning.",
-      note: "Check the exact room, meal plan, bath arrangements and all charges. The village visit is optional if check-in is tight. No availability is confirmed.",
-      priceSource: "https://www.kumano-travel.com/en/accommodations/ryokan-yunomineso/4251",
-      priceBasis: "Published weekday rate from April 2027: JPY 19,300 per person sharing as three, with dinner and breakfast. May 13 availability and final charges are unconfirmed."
+      note: "Book directly rather than through Kumano Travel. Check in by 18:00, bring cash, and ask about lunchboxes for the next hike.",
+      priceSource: "https://www.jhpds.net/yunominesou.com/uw/uwp3200/uww3201init.do?yadNo=300603&stayYear=2027&stayMonth=05&stayDay=13&stayCount=1&roomCount=1&adultNum=3&roomCrack=300000&screenId=HRW3101&planCd=L2759703&roomTypeCd=0141643&planListNumPlan=3_0_0&ccnt=pc-plan-sort-300603-L2759703-1-0141643-1-detail-button",
+      priceBasis: "May 13 direct rate checked: JPY 17,600 per person plus JPY 150 hot-spring tax. Dinner and breakfast included. No credit cards for this rate. Recheck the price and availability before booking."
     },
-    shizen: {
-      title: "Koguchi Shizen-no-Ie · trail lodge", label: "B · Koguchi trail night", kind: "stay", mark: "B", x: 740, y: 510, source: "https://www.kumano-travel.com/en/accommodations/koguchi-shizen-no-ie", when: "May 14–15 · second night",
-      room: "Private Japanese room · 3 adults", beds: "3 floor futons", price: [210, 260], meals: "Dinner + breakfast + hiking lunchbox.",
-      summary: "The practical on-route choice: a converted schoolhouse about five minutes' walk from tomorrow's mountain trailhead.",
-      tradeoff: "Simple, not luxury. Shared toilets and baths. This is the main comfort compromise of copying the three-day route.",
-      body: "Sleep in Koguchi rather than transferring to the coast and back. Current check-in is 15:00–17:30. Arrange an early/packed breakfast for the final crossing before reserving.",
-      note: "Secure this night first. Momofuku currently accepts a maximum of TWO guests, so it is not an alternative for our group of three. No three-raised-bed Koguchi stay has been verified.",
-      priceSource: "https://www.kumano-travel.com/en/accommodations/koguchi-shizen-no-ie/3094",
-      priceBasis: "Published rate from April 2027: JPY 10,500 per person sharing as three, with dinner, breakfast and a lunchbox. Confirm fees and May 14 availability."
+    whykumano: {
+      title: "Koguchi Village by WhyKumano", label: "B · Koguchi Village", kind: "stay", mark: "B", x: 740, y: 510, source: koguchiBooking, when: "May 14–15 · second night",
+      room: "2 private Standard Twins · 2 + 1 adults", beds: "3 travellers in separate raised beds", price: [467, 467], meals: "Dinner + breakfast on the selected rate.",
+      tradeoff: "Private bedrooms with shared bathrooms. The lunchbox is not included.",
+      body: `Same village and hiking route, with a shorter walk to the May 15 trailhead. <a href="${koguchiComparison}">Compare with the original lodge on the map</a>.`,
+      note: "Check in 15:00–17:00. Ask about key return before 06:00 and a packed breakfast and lunch. The original Koguchi Shizen-no-Ie did not show May 14 open when checked.",
+      priceSource: koguchiBooking,
+      priceBasis: "May 14 rate checked: about JPY 23,333 per person when three split the two private twins, including tax. The rate listed free cancellation before May 7. Recheck terms and availability before booking."
     },
     kamenoi: {
       title: "Kamenoi · 97 m² Corner Suite", label: "C · Kamenoi", kind: "stay", mark: "C", x: 980, y: 605, photo: "kamenoi-corner-suite.jpg", source: coast, when: "May 15–16 · ONE coast night",
@@ -48,7 +49,7 @@
       summary: "The more-upscale first-night option if all three want raised beds. Each Modern room has twin Sealy beds and a private bathroom.",
       tradeoff: "One Modern room only takes two guests. Two rooms and the single-use plan must both be available; Kawayu adds a local transfer.",
       body: "Reserve one Modern room for two people and another for one. These adult-oriented 50.6–54 m² rooms include a private open-air bath and private-room dining. There are only three Modern rooms in the property.",
-      note: "Do not book one room for three. Confirm age policy and the 2+1 allocation. This changes the first overnight village to Kawayu; a Yunomine visit needs extra local transport and time. It does not solve the next night's futon compromise in Koguchi.",
+      note: "Do not book one room for three. Confirm age policy and the 2+1 allocation. This changes the first overnight village to Kawayu; a Yunomine visit needs extra local transport and time.",
       priceSource: "https://reserve.489ban.net/client/fuziya/4/plan/room/4458/stay?roomCount=1",
       priceBasis: "Per-person estimate if three split the cost of both rooms evenly. For May 13–14, check a double-use room plus a single-use room."
     },
@@ -117,7 +118,7 @@
   const nightlyPrice = p => `${p.price[0] === p.price[1] ? "About " : ""}${perPerson(p.price)} per person`;
   const cost = p => p.price ? `<div class="stay-cost"><p>${nightlyPrice(p)} / night</p><p><strong>Beds:</strong> ${p.beds}</p><p class="caption">${p.meals}</p></div>` : "";
   const total = (...stays) => perPerson([0, 1].map(i => stays.reduce((sum, p) => sum + p.price[i], 0)));
-  document.querySelector("[data-stay-budget]").textContent = `Per person for all three nights: ${total(places.yunomineso, places.shizen, places.kamenoi)} for Yunomineso + Koguchi lodge + Kamenoi, or ${total(places.yunomineso, places.shizen, places.urashima)} if you swap Kamenoi for Urashima. Transport and luggage are extra.`;
+  document.querySelector("[data-stay-budget]").textContent = `Planning budget per person for all three nights: ${total(places.yunomineso, places.whykumano, places.kamenoi)} for Yunomineso + Koguchi Village + Kamenoi, or ${total(places.yunomineso, places.whykumano, places.urashima)} if you swap Kamenoi for Urashima. Transport and luggage are extra.`;
   const show = (id, move = false) => {
     const p = places[id];
     if (!p) return;
@@ -146,7 +147,7 @@
   document.querySelector("[data-sights-directory]").innerHTML = Object.entries(places).map(([id, p]) => `<button type="button" data-place="${id}" aria-pressed="false">${p.kind === "bag" ? "" : `${p.mark}. `}${p.title}</button>`).join("");
   const nights = [
     ["night-1", "Hongu & hot springs", ["yunomineso", "fujiya", "villa"], "Hot-spring village and meals included. Pick Fujiya instead if all three want raised beds."],
-    ["night-2", "Koguchi", ["shizen", "sansaro"], "Request this night first: the lodge is by the trailhead, so there's no dawn transfer."],
+    ["night-2", "Koguchi", ["whykumano", "sansaro"], `Book this night first. <a href="${koguchiComparison}">Compare the new and original lodges</a>.`],
     ["night-3", "Kii-Katsuura coast", ["kamenoi", "urashima"], "Three separate beds, no ferry, and our proposed bag pickup. This isn't a confirmed creator stay."]
   ];
   document.querySelector("[data-premium-stays]").innerHTML = nights.map(([id, area, options, note], index) => `
@@ -156,12 +157,12 @@
         const p = places[key];
         const rateType = p.price[0] === p.price[1] ? "published rate" : ["villa", "sansaro", "urashima"].includes(key) ? "published range" : "estimate";
         const price = `${nightlyPrice(p)} · ${rateType}`;
-        const bookingLabel = { fujiya: "Check room plans", kamenoi: "Check suite availability", sansaro: "Check both rooms" }[key] || "View booking plan";
+        const bookingLabel = { yunomineso: "Book directly for May 13", fujiya: "Check room plans", kamenoi: "Check suite availability", sansaro: "Check both rooms" }[key] || "View booking plan";
         return `<article class="stay-choice${i === 0 ? " recommended-stay" : ""}">
           <h4>${p.title}</h4><p class="date">Map ${p.mark} · ${i === 0 ? '<span class="stay-recommendation">Recommended</span>' : "Alternative"}</p>
           <p>${p.room}<br>${p.beds}<br>${p.meals}</p>
           <p>${price}<br><span class="caption">${p.tradeoff}</span></p>
-          <p class="stay-links"><a href="${p.source}" target="_blank" rel="noopener noreferrer">${key === "villa" ? "Rooms, calendar &amp; booking" : "Official photos &amp; rooms"}</a>${p.priceSource === p.source ? "" : `<a href="${p.priceSource}" target="_blank" rel="noopener noreferrer">${bookingLabel}</a>`}</p>
+          <p class="stay-links"><a href="${p.source}" target="_blank" rel="noopener noreferrer">${key === "whykumano" ? "Check rooms for May 14" : key === "villa" ? "Rooms, calendar &amp; booking" : "Official photos &amp; rooms"}</a>${p.priceSource === p.source ? "" : `<a href="${p.priceSource}" target="_blank" rel="noopener noreferrer">${bookingLabel}</a>`}</p>
           <details class="rate-basis"><summary>Price details</summary><p class="caption">${p.priceBasis}</p></details>
           <button type="button" class="text-button" data-place="${key}">Show on trail map</button>
         </article>`;

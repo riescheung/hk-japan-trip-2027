@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="assets/teach.css">
-  <link rel="stylesheet" href="assets/whole-trip.css">
+  <link rel="stylesheet" href="assets/whole-trip.css?v=koguchi-stays">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script defer src="assets/whole-trip.js?v=may-9"></script>
+  <script defer src="assets/whole-trip.js?v=koguchi-stays"></script>
 </head>
 <body>
 <main>
@@ -62,10 +62,20 @@
       <button type="button" data-view="kumano1" aria-pressed="false">Day 1 · Hongu</button>
       <button type="button" data-view="kumano2" aria-pressed="false">Day 2 · Koguchi</button>
       <button type="button" data-view="kumano3" aria-pressed="false">Day 3 · Nachi</button>
+      <button type="button" data-view="kumanoStays" aria-pressed="false">Compare Koguchi stays</button>
       <a class="quiet-action" href="lessons/0002-kumano-sights-first.html">See the full Kumano trail</a>
     </nav>
-    <div class="trip-map-shell">
+    <div class="trip-map-shell" id="map-panel">
       <p class="day-map-description caption" data-map-description hidden></p>
+      <div class="day-map-description koguchi-comparison" data-koguchi-comparison hidden>
+        <p><strong>The new stay is about 100 m closer to the May 15 trailhead.</strong> Both lodges are in Koguchi. No extra ride or change to the hike.</p>
+        <ul aria-label="Walking distances from Google Maps">
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Koguchi+Village+by+WhyKumano,+Shingu+Japan&amp;destination=Ogumotori-goe+Trailhead,+Koguchi,+Shingu+Japan&amp;destination_place_id=ChIJ7SbUKi1DBmARk2792oCfVZs" target="_blank" rel="noopener noreferrer">New stay to trailhead</a><strong>350 m / 5 min</strong></li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Koguchi+Shizen-no-Ie,+Shingu+Japan&amp;destination=Ogumotori-goe+Trailhead,+Koguchi,+Shingu+Japan&amp;destination_place_id=ChIJ7SbUKi1DBmARk2792oCfVZs" target="_blank" rel="noopener noreferrer">Original lodge to trailhead</a><strong>450 m / 7 min</strong></li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Koguchi+Village+by+WhyKumano,+Shingu+Japan&amp;destination=Koguchi+Shizen-no-Ie,+Shingu+Japan" target="_blank" rel="noopener noreferrer">Between the two lodges</a><strong>650 m / 9 min</strong></li>
+        </ul>
+        <p class="caption">Walking estimates from Google Maps, not straight-line distances. Select a pin for details.</p>
+      </div>
       <div id="trip-map" aria-label="Interactive map of the Hong Kong and Japan trip"></div>
       <p class="map-error" role="status" data-map-error hidden></p>
       <div class="trip-legend" aria-label="Map legend">
@@ -78,7 +88,7 @@
         <span class="food-legend"><i class="map-dot food featured" aria-hidden="true">F</i>Lan Fong Yuen</span>
       </div>
     </div>
-    <p class="caption map-disclaimer">Numbered pins show the visit order in each day view. Lines show connections, not trails or navigation tracks. Overnight pins show areas, not booked hotels.</p>
+    <p class="caption map-disclaimer" data-map-disclaimer>Numbered pins show the visit order in each day view. Lines show connections, not trails or navigation tracks. Overnight pins show proposed locations, not confirmed bookings.</p>
     <ol class="trip-spine" aria-label="Overnight sequence" data-trip-spine></ol>
     <details class="stop-directory">
       <summary>All mapped stops</summary>
@@ -175,7 +185,7 @@
       <li><a href="https://www2.tb-kumano.jp/en/transport/pdf/Tanabe-Hongu-Hosshinmon-oji-bus.pdf" target="_blank" rel="noopener noreferrer">Trailhead bus timetable</a> &middot; <a href="https://www2.tb-kumano.jp/en/transport/pdf/Nachi-Kii-Katsuura-bus.pdf" target="_blank" rel="noopener noreferrer">Nachi bus timetable</a> &middot; <a href="https://jr-group.jp/kuroshio-timetable/" target="_blank" rel="noopener noreferrer">Kuroshio trains</a> &middot; <a href="https://jr-group.jp/nanki-timetable/" target="_blank" rel="noopener noreferrer">Nanki trains</a></li>
       <li><a href="https://alpen-route.com/en/how-to-enjoy/sightseeing/from-toyama/" target="_blank" rel="noopener noreferrer">Official Alpine Route</a> &middot; <a href="lessons/0002-kumano-sights-first.html#stays">Kumano hotels by night</a> &middot; <a href="lessons/0002-kumano-sights-first.html#luggage">Kumano luggage transfer</a></li>
     </ul>
-    <p class="caption">Nothing booked. Reconfirm May 2027 flights, train/bus connections, trail openings, meals and admission hours. The final Kumano stage is 7&ndash;9 hours hiking before sightseeing; the Koguchi stay still has an unresolved three-raised-bed requirement. No onward flight from Tokyo is assumed.</p>
+    <p class="caption">This guide does not track bookings. Reconfirm May 2027 flights, train/bus connections, trail openings, meals and admission hours. The final Kumano stage is 7&ndash;9 hours hiking before sightseeing. No onward flight from Tokyo is assumed.</p>
   </section>
 </main>
 </body>
