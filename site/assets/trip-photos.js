@@ -40,7 +40,7 @@ const tripPhotos = (() => {
     flowers: daily("flowers", "Fuji_Shibazakura_Festival_Pink_Moss_Phlox_-_Ed_Stuurman.jpg", "Ed Stuurman", "CC BY 4.0",
       "Fuji Shibazakura Festival, bloom-season reference", "Pink moss phlox in bloom at the Fuji Shibazakura Festival"),
     fuji: daily("fuji", "170505_Lake_Kawaguchi_Japan01s3.jpg", "663highland", "CC BY-SA 4.0",
-      "Lake Kawaguchiko, 5 May 2017", "Lake Kawaguchiko with Mount Fuji in the distance"),
+      "Lake Kawaguchiko, 5 May 2017", "Lake Kawaguchiko and its bridge with wooded mountains behind it"),
     harbour: daily("harbour", "Victoria_Harbour_at_night.jpg", "ImMrDrake", "CC BY 3.0",
       "Victoria Harbour at night", "Hong Kong's lit waterfront across Victoria Harbour"),
     hkg: daily("hkg", "HONG_KONG_INTERNATIONAL_AIRPORT_(11).jpg", "Dinkun Chen", "CC BY-SA 4.0",

@@ -17,22 +17,18 @@ the workflow again.
 
 ## Travel maps
 
-Choose **Keep the Alps**, **Skip the Alps** (Tokyo first), **Kanazawa instead**
-or **Kamikochi instead** at the top of the guide. The choice changes the May
-16–17 maps, overnights, itinerary and exports without moving the Kumano stays
-or May 18 sumo. Share a choice with `?route=alps`, `?route=skip-alps`,
-`?route=kanazawa` or `?route=kamikochi`. The original Alps route also lists
-an optional Kanazawa dinner stop before the Toyama overnight.
+The itinerary follows **Kanazawa, Toyama, the Snow Wall, Nagano and Tokyo**
+after Kumano, then returns to Hong Kong for the May 23 stopover.
+The **Kanazawa & Alpine Route** map has separate views for the
+May 16 rail transfer (`?map=kanazawaTransfer`), May 17 sightseeing and
+train to Toyama (`?map=kanazawaSights` and `?map=toyamaTransfer`), May 18
+crossing and bus to Nagano (`?map=alpine` and `?map=alpineOnward`), and
+May 19 train to Tokyo (`?map=naganoTokyo`). Select a ride to zoom to its
+stops. Reference rail times are not confirmed May 2027 departures.
 
-The **Toyama & Alpine Route** map has separate views for the May 16 rail
-transfer (`?map=toyamaTransfer`), the May 17 Alpine crossing (`?map=alpine`)
-and the onward connections to Tokyo (`?map=alpineOnward`). Select a ride
-in the sequence to zoom to its stops. The rail times illustrate a reference
-timetable; they are not confirmed May 2027 departures.
-
-The [Alpine photo lesson](https://riescheung.github.io/hk-japan-trip-2027/#alps-photos)
-shows the sights in crossing order, with May footage and off-route detours
-separated from the same-day plan.
+The [Alpine photo guide](https://riescheung.github.io/hk-japan-trip-2027/?day=may18#alps-photos)
+appears only when May 18 is selected. It shows the sights in crossing order
+and includes links to May footage.
 
 ## Day by day
 
@@ -41,7 +37,7 @@ Long travel days have map views for separate legs. Select a map pin or open
 an activity row for its photo, practical details and mapped stop when
 available. The copy controls still export the compact table and links for
 Google Docs. Select a date and share the address to link directly to it,
-for example `?route=kamikochi&day=may17#day-plan`.
+for example `?day=may17#day-plan`.
 
 ## Preview
 

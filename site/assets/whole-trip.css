@@ -1,15 +1,9 @@
-.route-choice { margin-block: 24px 0; scroll-margin-top: 12px; }
-.route-choice h2 { font-size: 22px; margin-bottom: 10px; }
-.route-choice nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 920px; }
-.route-choice nav a { display: block; padding: 10px 14px; border: 1px solid var(--edge); border-radius: 7px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14px; }
-.route-choice nav a strong { display: block; }
-.route-choice nav a span { color: var(--muted); }
-.route-choice nav a:hover { background: var(--wash); }
-.route-choice nav a:focus-visible { outline-offset: 2px; }
-.route-choice nav a[aria-current] { border-color: var(--ours); background: var(--ours-soft); }
-.route-choice nav a[aria-current] strong { color: var(--ours); }
-.route-choice .caption { margin-block: 8px 0; }
-.route-day-jump { display: inline-block; margin-top: 6px; padding-block: 6px; font-size: 14px; }
+.trip-durations { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-block: 16px 8px; }
+.trip-durations dt { color: var(--muted); font-size: 13px; }
+.trip-durations dd { margin-inline-start: 0; }
+.trip-durations dd:not(.caption) { font-size: 15px; }
+.trip-count-note { margin-bottom: 0; }
+.trip-overview { max-width: none; margin-block: 20px 0; font-size: 14px; font-weight: 650; }
 .trip-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px 0; }
 .trip-toolbar p { margin: 0; max-width: 76ch; }
 .copy-actions { display: flex; flex-shrink: 0; gap: 10px; }
@@ -69,12 +63,9 @@
 [data-map-view="luggage"] .trip-legend, [data-map-view="kumanoStays"] .trip-legend { display: none; }
 .trip-legend .food-legend, .trip-legend .cable-legend { display: none; }
 [data-map-view="alpine"] .trip-legend .cable-legend { display: inline-flex; }
-:is([data-map-view="toyamaTransfer"], [data-map-view="directTokyo"], [data-map-view="kanazawaTransfer"],
-    [data-map-view="matsumotoTransfer"], [data-map-view="kamikochiValley"]) .trip-legend span:has(.flight, .conditional),
-:is([data-map-view="kanazawaOnward"], [data-map-view="kamikochiOnward"]) .trip-legend span:has(.flight, .walk, .conditional),
+:is([data-map-view="toyamaTransfer"], [data-map-view="kanazawaTransfer"]) .trip-legend span:has(.flight, .conditional),
 [data-map-view="kanazawaSights"] .trip-legend span:not(:has(.walk)),
 [data-map-view="westTokyo"] .trip-legend span:not(:has(.walk)),
-[data-map-view="kamakura"] .trip-legend span:has(.flight, .walk, .conditional),
 [data-map-view="fuji"]:has(.day-map-label) .trip-legend span:has(.flight, .walk, .stop-key),
 [data-map-view="alpine"] .trip-legend span:has(.flight, .conditional, .stop-key),
 [data-map-view="alpineOnward"] .trip-legend span:has(.flight, .walk, .conditional) { display: none; }
@@ -167,11 +158,10 @@ summary { cursor: pointer; }
 [data-all-days] { max-width: 900px; }
 [data-all-days] > h2 { margin-block: 32px 20px; }
 .full-day { margin-block: 30px; break-inside: avoid; }
-.alps-photos { margin-block-start: 42px; padding-block-start: 22px; border-block-start: 1px solid var(--edge); scroll-margin-top: 16px; }
+.alps-photos { max-width: 1120px; margin-block-start: 32px; padding-block-start: 22px; border-block-start: 1px solid var(--edge); scroll-margin-top: 16px; }
 .alps-hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 24px 42px; }
 .alps-hero h2 { font-size: clamp(29px, 3.7vw, 49px); margin-block-end: 9px; }
 .alps-date { color: var(--muted); font-size: 14px; }
-.alps-lead { font-size: 18px; }
 .alps-links, .alps-index { display: flex; flex-wrap: wrap; column-gap: 16px; }
 .alps-links a, .alps-index a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
 .alps-links a { font-weight: 650; }
@@ -180,7 +170,7 @@ summary { cursor: pointer; }
 .alps-photos figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--sea); }
 .alps-photos figcaption { margin-block-start: 6px; color: var(--muted); font-size: 13px; }
 .alps-stage { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; gap: 14px 42px; padding-block: 24px; border-block-end: 1px solid var(--edge); scroll-margin-block-start: 16px; }
-.alps-stage h3, .alps-may-notes h3, .alps-extra-heading { font: 500 23px/1.25 Georgia, "Times New Roman", serif; text-wrap: balance; }
+.alps-stage h3, .alps-may-notes h3 { font: 500 23px/1.25 Georgia, "Times New Roman", serif; text-wrap: balance; }
 .alps-stage ul { margin: 0; padding-inline-start: 19px; }
 .alps-stage li { margin-block-end: 8px; }
 .alps-stage li:last-child { margin-block-end: 0; }
@@ -192,17 +182,6 @@ summary { cursor: pointer; }
 .alps-may-notes ul { padding-inline-start: 19px; margin-block: 0 12px; }
 .alps-may-notes li { margin-block-end: 5px; }
 .alps-may-notes p:last-child { margin: 0; }
-.alps-photos article p { margin-block: 0 6px; font-size: 14px; }
-.alps-photos article p.caption { font-size: 13px; }
-.alps-extra-heading { margin-block: 26px 6px; }
-.alps-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr)); gap: 18px 28px; margin-block: 16px 12px; }
-.alps-extras article { padding-block-start: 12px; border-block-start: 1px solid var(--edge); }
-.alps-extras h4 { margin-block: 0 5px; }
-.alps-options { scroll-margin-block-start: 16px; }
-.alps-options h4 { font-size: 18px; }
-.alps-option-plans { margin-block: 12px; font-size: 14px; }
-.alps-option-plans dt { color: var(--ours); font-weight: 650; }
-.alps-option-plans dd { max-width: 73ch; margin: 4px 0 12px; }
 .sources-section { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--edge); }
 .trip-sources { padding-inline-start: 20px; font-size: 14px; }
 .trip-sources li { margin-bottom: 10px; }
@@ -228,6 +207,7 @@ summary { cursor: pointer; }
 .leaflet-tooltip.featured-food-label { background: var(--warning-soft); border-color: var(--focus); color: var(--warning); font-weight: 650; }
 .leaflet-control-attribution { font-size: 10px; }
 @media (max-width: 960px) {
+  header .utility { margin-block-start: 12px; }
   .trip-toolbar, .plan-heading { display: block; }
   .alps-hero, .alps-stage { grid-template-columns: minmax(0, 1fr); }
   .alps-hero figure { max-width: 680px; }
@@ -235,11 +215,9 @@ summary { cursor: pointer; }
   [data-stop-directory] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .route-choice nav { grid-template-columns: minmax(0, 1fr); }
   .alps-gallery { grid-template-columns: minmax(0, 1fr); }
   #trip-map { height: 390px; }
   .travel-views:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-  [data-alternate-maps]:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .travel-views button { padding: 8px 6px; font-size: 12px; text-align: start; }
   .map-ride-layout:has(.ride-guide:not([hidden])) #trip-map { height: 340px; }
   .ride-guide { --ride-number-width: 30px; padding: 12px; }
