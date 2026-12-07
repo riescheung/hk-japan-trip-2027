@@ -4,6 +4,10 @@
 .trip-durations dd:not(.caption) { font-size: 15px; }
 .trip-count-note { margin-bottom: 0; }
 .trip-overview { max-width: none; margin-block: 20px 0; font-size: 14px; font-weight: 650; }
+.trip-flight-links, .trip-flight-links ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; font-size: 14px; }
+.trip-flight-links { margin-block-start: 10px; }
+.trip-flight-links ul { margin: 0; padding: 0; list-style: none; }
+.trip-flight-links a { display: inline-block; padding-block: 6px; }
 .trip-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px 0; }
 .trip-toolbar p { margin: 0; max-width: 76ch; }
 .copy-actions { display: flex; flex-shrink: 0; gap: 10px; }
@@ -108,6 +112,7 @@ summary { cursor: pointer; }
 .day-date { color: var(--muted); font-size: 13px; margin-bottom: 5px; }
 .selected-day h3, .full-day h3 { font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 500; margin-bottom: 7px; }
 .day-overnight { margin-block: 0 12px; }
+.day-flight-note { color: var(--ours); font-size: 14px; }
 .daily-location { --daily-map-height: 292px; margin-block: 18px; border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; background: var(--surface); }
 .daily-map-head, .daily-map-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 10px 14px; }
 .daily-map-head h4 { margin: 0; font-size: 15px; }

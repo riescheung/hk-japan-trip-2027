@@ -8,17 +8,17 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="assets/teach.css">
-  <link rel="stylesheet" href="assets/whole-trip.css?v=single-itinerary">
+  <link rel="stylesheet" href="assets/whole-trip.css?v=ries-flights">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script defer src="assets/trip-photos.js?v=single-itinerary"></script>
-  <script defer src="assets/whole-trip.js?v=single-itinerary"></script>
+  <script defer src="assets/whole-trip.js?v=ries-flights"></script>
 </head>
 <body>
 <main>
   <header>
     <div class="intro">
       <h1>Hong Kong to Japan.<br>The whole trip.</h1>
-      <p>May 8&ndash;25 or 26, 2027 &middot; Fly out of JFK, back to Boston</p>
+      <p>May 8&ndash;25 or 26, 2027 &middot; Group itinerary</p>
       <dl class="trip-durations">
         <div>
           <dt>Days in Hong Kong</dt>
@@ -40,6 +40,10 @@
   </header>
 
   <p class="trip-overview" id="trip-route">Hong Kong &rarr; Osaka &rarr; Kumano &rarr; Kanazawa &rarr; Toyama &rarr; Snow Wall &rarr; Nagano &rarr; Tokyo &rarr; Hong Kong &rarr; Boston</p>
+  <div class="trip-flight-links">
+    <strong>Ries's confirmed flights</strong>
+    <ul data-ries-flights></ul>
+  </div>
 
   <div class="trip-toolbar">
     <p class="caption">All times are local. Recheck provisional flights and transfers before booking.</p>

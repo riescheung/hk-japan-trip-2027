@@ -124,15 +124,19 @@
   ];
   const days = [
     {
-      id: "may09", date: "Sun, May 9", short: "9 May", country: "Hong Kong", title: "Arrive in Hong Kong", tab: "Sha Tin", area: "hongkong1", sleep: "Sha Tin",
+      id: "may09", date: "Sun, May 9", short: "9 May", country: "Hong Kong", title: "Arrive in Hong Kong", tab: "Sha Tin", tabDetail: "Ries arrives", area: "hongkong1", sleep: "Sha Tin",
+      riesFlight: {
+        time: "05:00", title: "Arrive in Hong Kong (HKG)",
+        detail: "Cathay Pacific CX811 nonstop from Boston (BOS), departing May 8 at 01:45."
+      },
       items: [
-        row("19:05", "Planned Cathay CX831 arrival from JFK. Clear immigration, then take a taxi or airport bus to Sha Tin and check in.",
+        row("19:05", "Group flight: planned Cathay CX831 arrival from JFK. Clear immigration, then take a taxi or airport bus to Sha Tin and check in.",
           "hkg", "Verify the arrival on your ticket. Allow time for bags and immigration before leaving HKG.", "hkg"),
         foodRow("After check-in", "Late dinner in Sha Tin if open", "dimSum", "Check last orders at either restaurant. If both have closed, eat near the hotel or pick up food at the airport.", "taiHing", "paradise"),
         row("If you arrive in time", "Short walk along the Shing Mun River",
           "shaTin", "Go for an easy out-and-back from the centre. Make it short or skip it if the flight runs late.", "river")
       ],
-      backup: row("Backup", "Breakfast and lunch are before arrival or in transit; no Hong Kong restaurant planned before you land.",
+      backup: row("Backup", "No group breakfast or lunch is scheduled on arrival day.",
         "shaTin", "If you land late, go straight to the hotel and have dinner in Sha Tin rather than trying to fit in the shops.", "hk"),
       bookings: [
         task("Book", "Sha Tin hotel, May 9–12 for three. Royal Park is the suggested base; add the breakfast rate.", "Royal Park Hotel", shaTinHotel)
@@ -412,7 +416,11 @@
     },
     {
       id: fujiDay, date: "Fri, May 21", short: "21 May", country: "Japan",
-      title: "Mt. Fuji flower fields, if conditions are good", tab: "Fuji if clear", area: "fuji", sleep: "Tokyo",
+      title: "Group Fuji day trip, weather permitting", tab: "Fuji if clear", tabDetail: "Ries departs", area: "fuji", sleep: "Tokyo (group); Boston (Ries)",
+      riesFlight: {
+        time: "09:25", title: "Depart from Tokyo Narita (NRT)",
+        detail: "Cathay Pacific via Hong Kong (connection only), arriving in Boston (BOS) at 23:05 the same day."
+      },
       items: [
         linkedRow("06:30–07:10", "Sit-down hotel breakfast by Shinjuku Station before the bus.", "Southern Tower Dining", tokyoBreakfast,
           "shinjuku", "Check breakfast hours against your bus ticket and leave time to find the coach departure floor.", "shinjuku"),
@@ -890,6 +898,9 @@
   }).join(" / ");
   const bookingList = day => `<section class="day-bookings" aria-label="What to book for ${esc(day.date)}"><h4>What to book</h4><ul>${day.bookings.map(item => `<li><strong>${esc(item.status)}:</strong> ${esc(item.text)}${item.url ? ` ${externalLink(item.label, new URL(item.url, location.href).href)}` : ""}</li>`).join("")}</ul></section>`;
   const plainActivity = item => `${esc(item.text)}${item.food ? `: ${foodLinks(item)}` : ""}${rowLink(item)}`;
+  const dayItems = day => day.riesFlight
+    ? [{ time: day.riesFlight.time, text: `Ries (confirmed): ${day.riesFlight.title}. ${day.riesFlight.detail}` }, ...day.items]
+    : day.items;
   const imageCredit = photo => `${externalLink(photo.author, photo.source)} &middot; ${externalLink(photo.licence, photo.licenceUrl)}`;
   function activityToggle(item) {
     const photo = typeof tripPhotos === "undefined" ? null : tripPhotos[item.photo];
@@ -912,25 +923,26 @@
   }
 
   function dayTable(day, interactive = false) {
-    const rows = day.backup ? [...day.items, day.backup] : day.items;
+    const items = dayItems(day);
+    const rows = day.backup ? [...items, day.backup] : items;
     const [weekday, date] = day.date.split(", ");
     return `<table class="day-table" aria-label="${esc(day.date)}: ${esc(day.title)}">
       <thead><tr><th scope="col" class="table-date">Date</th><th scope="col">Time</th><th scope="col">Meals &amp; Activities</th></tr></thead>
       <tbody>${rows.map((item, i) => `<tr>
         ${i === 0 ? `<td rowspan="${rows.length}" class="table-date">${esc(date)} (${esc(weekday)})<br>${esc(day.title)}<br><br>Sleep: ${esc(day.sleep)}</td>` : ""}
         <td class="table-time">${esc(item.time)}</td>
-        ${interactive ? `<td class="activity-cell">${activityToggle(item)}</td>` : `<td>${plainActivity(item)}</td>`}
+        ${interactive && item.detail ? `<td class="activity-cell">${activityToggle(item)}</td>` : `<td>${plainActivity(item)}</td>`}
       </tr>`).join("")}</tbody>
     </table>`;
   }
-  const plainDay = day => `${day.date.toUpperCase()}, 2027 - ${day.title}\nOvernight: ${day.sleep}\n${day.items.map(item => `- ${item.time} ${item.text}${mealChoices(item, spot => `${spot.dish} at ${spot.name} (${foodMapsUrl(spot)})`)}${item.link ? ` ${item.link.label}: ${item.link.url}` : ""}`).join("\n")}${day.backup ? `\n${day.backup.time}: ${day.backup.text}` : ""}\nWhat to book:\n${day.bookings.map(item => `- ${item.status}: ${item.text}${item.url ? ` ${item.label}: ${new URL(item.url, location.href).href}` : ""}`).join("\n")}`;
+  const plainDay = day => `${day.date.toUpperCase()}, 2027 - ${day.title}\nOvernight: ${day.sleep}\n${dayItems(day).map(item => `- ${item.time} ${item.text}${mealChoices(item, spot => `${spot.dish} at ${spot.name} (${foodMapsUrl(spot)})`)}${item.link ? ` ${item.link.label}: ${item.link.url}` : ""}`).join("\n")}${day.backup ? `\n${day.backup.time}: ${day.backup.text}` : ""}\nWhat to book:\n${day.bookings.map(item => `- ${item.status}: ${item.text}${item.url ? ` ${item.label}: ${new URL(item.url, location.href).href}` : ""}`).join("\n")}`;
   const tripSections = [
     { title: "Hong Kong: first stay", days: days.filter(day => day.id < "may12") },
     { title: "Japan", days: days.filter(day => day.country === "Japan") },
     { title: "Hong Kong: return stopover", days: days.filter(day => day.id >= "may23") }
   ];
   const mapUrl = new URL(`${location.pathname}#map-panel`, location.href);
-  const wholeText = () => `HONG KONG + JAPAN | MAY 8-25 OR 26, 2027\nMay 8: planned CX831 from JFK to Hong Kong, arriving May 9.\nAll times are local. Recheck provisional flights and transfers before booking.\nSlashes are choices, not several meals.\n\n${tripSections.map(section => `${section.title.toUpperCase()}\n\n${section.days.map(plainDay).join("\n\n")}`).join("\n\n")}\n\nMap: ${mapUrl.href}\n`;
+  const wholeText = () => `HONG KONG + JAPAN | MAY 8-25 OR 26, 2027\nMay 8 group flight: planned CX831 from JFK to Hong Kong, arriving May 9.\nAll times are local. Recheck provisional flights and transfers before booking.\nSlashes are choices, not several meals.\n\n${tripSections.map(section => `${section.title.toUpperCase()}\n\n${section.days.map(plainDay).join("\n\n")}`).join("\n\n")}\n\nMap: ${mapUrl.href}\n`;
   const params = new URLSearchParams(location.search);
   const linkedView = params.get("map");
   const linkedSection = document.getElementById(location.hash.slice(1));
@@ -962,6 +974,8 @@
 
   travelMaps.innerHTML = Object.entries(travelViews).map(([name, view]) => `<button type="button" data-view="${name}" aria-pressed="false"><span>${esc(dayById(view.day).date.split(", ")[1])}</span> ${esc(view.mapTab)}</button>`).join("");
 
+  document.querySelector("[data-ries-flights]").innerHTML = days.filter(day => day.riesFlight).map(({ id, date, riesFlight }) =>
+    `<li><a href="?day=${esc(id)}#day-plan">${esc(date.split(", ")[1])}: ${esc(riesFlight.title)} at ${esc(riesFlight.time)}</a></li>`).join("");
   picker.innerHTML = days.map(day => `<button type="button" data-day="${day.id}" aria-pressed="false">${esc(day.date.split(", ")[0])} ${esc(day.short)}<span>${esc(day.tab)}</span>${day.tabDetail ? `<small>${esc(day.tabDetail)}</small>` : ""}</button>`).join("");
   const overnightStops = [
     ["hk", "May 9-11"], ["osaka", "May 12"], ["yunomineso", "May 13"], ["koguchi", "May 14"], ["katsuura", "May 15"],
@@ -1061,7 +1075,8 @@
     renderDailyScene(!zoom && scenes.includes(currentView) ? currentView : scenes[0]);
     dayExtras.forEach(section => { section.hidden = section.dataset.dayExtra !== id; });
     dayHeading.innerHTML = `<h3 id="day-title" tabindex="-1">${esc(day.title)}</h3>
-      <p class="caption day-overnight">${esc(day.date)}, 2027 &middot; <strong>Sleep:</strong> ${esc(day.sleep)}</p>`;
+      <p class="caption day-overnight">${esc(day.date)}, 2027 &middot; <strong>Sleep:</strong> ${esc(day.sleep)}</p>
+      ${day.riesFlight ? `<p class="day-flight-note"><strong>Ries (confirmed):</strong> ${esc(day.riesFlight.title)} at ${esc(day.riesFlight.time)}.</p>` : ""}`;
     panel.innerHTML = `<div class="day-copy-actions">
         <button type="button" class="primary-action" data-copy-table="rows">Copy time + activities</button>
         <button type="button" class="quiet-action" data-copy-table="full">Copy table + bookings</button>
@@ -1261,7 +1276,7 @@
     try {
       await navigator.clipboard.writeText(text);
       document.querySelector("[data-manual-copy]").hidden = true;
-      status.textContent = `Copied all ${days.length} days and booking checklists for ${route.name}.`;
+      status.textContent = `Copied all ${days.length} days and booking checklists.`;
     } catch {
       const fallback = document.querySelector("[data-manual-copy]");
       fallback.hidden = false;
